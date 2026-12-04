@@ -2,3 +2,4 @@
 @media(max-width:850px){.pathway-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.faculty-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.pathway-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pathway-tile{min-height:170px;padding:12px}.faculty-grid{grid-template-columns:1fr}.guidance-cta{padding:30px 6%;display:block}.guidance-cta .button{margin-top:10px}.portal-dialog,.admin-dialog{padding:23px 16px}.portal-form,.admin-add{grid-template-columns:1fr}.admin-add textarea{grid-column:auto}.admin-list article>b{flex-basis:100%}}
 .pathway-guidance{margin-top:12px}
+.path-switcher{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}.path-switcher button{border:1px solid #e2e7f0;background:#fff;border-radius:18px;padding:7px 12px;font-size:10px;color:#52617a}.path-switcher button.selected{background:#182744;border-color:#182744;color:#fff}
