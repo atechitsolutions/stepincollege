@@ -28,7 +28,7 @@ public class ApiController {
         Enquiry saved=enquiries.save(new Enquiry(id,college,request.studentName(),request.email(),request.phone(),request.state(),request.city(),request.qualification(),request.passingYear(),request.preferredAdmissionYear(),request.message()));
         return ResponseEntity.status(HttpStatus.CREATED).body(Map.of("enquiryId",saved.getPublicId(),"status",saved.getStatus(),"createdAt",saved.getCreatedAt()));
     }
-    @GetMapping("/meta") public Map<String,Object> meta(){return Map.of("name","STEP IN COLLEGE","apiVersion","v1","integrations",Map.of("payments","not_configured","authentication","not_configured","messaging","not_configured"));}
+    @GetMapping("/meta") public Map<String,Object> meta(){return Map.of("name","STEP IN COLLEGE","apiVersion","v1","integrations",Map.of("payments","not_configured","authentication","email_password","messaging","not_configured"));}
     private static String blank(String s){return s==null||s.isBlank()?null:s.trim();}
     public record EnquiryRequest(@NotNull Long collegeId,@NotBlank @Size(max=160) String studentName,@NotBlank @Email @Size(max=254) String email,@NotBlank @Pattern(regexp="[+0-9 ()-]{8,20}") String phone,@Size(max=100) String state,@Size(max=100) String city,@Size(max=120) String qualification,@Min(1950) @Max(2100) Integer passingYear,@Min(2020) @Max(2100) Integer preferredAdmissionYear,@Size(max=2000) String message){}
 }
