@@ -1,0 +1,19 @@
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: stepincollege
+      MYSQL_USER: stepincollege
+      MYSQL_PASSWORD: ${DB_PASSWORD:-stepincollege}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-localroot}
+    ports:
+      - "3306:3306"
+    volumes:
+      - sic_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+volumes:
+  sic_mysql_data:
