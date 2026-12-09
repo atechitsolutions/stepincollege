@@ -1,0 +1,44 @@
+.site-footer{position:relative;padding:clamp(44px,6vw,78px) clamp(20px,7vw,104px) 22px;background:linear-gradient(135deg,#f7f9ff,#fff 48%,#f4f6ff);border-top:1px solid #e8ecf5;color:#182641}
+.site-footer__main,.site-footer__bottom{max-width:1240px;margin:0 auto}
+.site-footer__main{display:grid;grid-template-columns:minmax(185px,1.1fr) minmax(125px,.72fr) minmax(155px,.9fr) minmax(300px,1.7fr);gap:clamp(24px,4vw,56px);align-items:start;padding-bottom:38px;border-bottom:1px solid #e5e9f2}
+.site-footer__logo{display:inline-block;width:min(100%,205px);text-decoration:none}
+.site-footer__logo-image{display:block;width:100%;height:auto}
+.site-footer__brand>p{max-width:240px;margin:17px 0 15px;color:#69758a;font-size:13px;line-height:1.75}
+.site-footer__text-link,.site-footer__links a,.site-footer__links button{display:inline-flex;align-items:center;gap:7px;color:#5a6fd0;text-decoration:none;font-size:12px;font-weight:700}
+.site-footer__text-link{min-height:38px}
+.site-footer__links{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.site-footer__links h2{margin:5px 0 12px;color:#1b2942;font:750 13px/1.3 Manrope,sans-serif}
+.site-footer__links a,.site-footer__links button{min-height:34px;color:#657188;font-weight:500;transition:color .18s ease,transform .18s ease}
+.site-footer__links button{padding:0;border:0;background:transparent;cursor:pointer}
+.site-footer__links a:hover,.site-footer__links button:hover,.site-footer__text-link:hover{color:#4d63d5}
+.site-footer__links a:hover,.site-footer__links button:hover{transform:translateX(2px)}
+.site-footer__contact h2{margin:5px 0 15px;color:#1b2942;font:750 13px/1.3 Manrope,sans-serif}
+.site-footer__contact-methods{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.site-footer__contact-item{display:flex;align-items:flex-start;gap:9px;min-width:0}
+.site-footer__contact-icon{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border-radius:9px;background:#eef0ff;color:#6175e4}
+.site-footer__contact-item>div{display:flex;min-width:0;flex-direction:column;align-items:flex-start;gap:4px}
+.site-footer__contact-item>div>span{margin:1px 0 2px;color:#8a94a5;font-size:11px;font-weight:700}
+.site-footer__contact-item a{color:#5369c9;font-size:12px;line-height:1.5;text-decoration:none;overflow-wrap:anywhere}
+.site-footer__contact-item a:hover{color:#354eb9;text-decoration:underline}
+.site-footer__offices{display:grid;grid-template-columns:1.5fr .8fr;gap:20px;margin-top:18px;padding-top:16px;border-top:1px solid #e5e9f2}
+.site-footer__offices address{display:flex;align-items:flex-start;gap:8px;color:#748096;font-size:11px;font-style:normal;line-height:1.6}
+.site-footer__offices address svg{flex:0 0 15px;margin-top:2px;color:#7888df}
+.site-footer__offices address span{display:block}
+.site-footer__offices address b{display:block;margin-bottom:3px;color:#263550;font-size:12px}
+.site-footer__bottom{display:flex;align-items:center;gap:18px;padding-top:18px;color:#8490a2;font-size:11px}
+.site-footer__tagline{margin-right:auto}
+.site-footer__legal{display:flex;gap:16px}
+.site-footer__legal details{position:relative}
+.site-footer__legal summary{min-height:32px;display:flex;align-items:center;cursor:pointer;list-style:none;color:#68758a}
+.site-footer__legal summary::-webkit-details-marker{display:none}
+.site-footer__legal details[open] summary{color:#5269d7}
+.site-footer__legal details p{position:absolute;right:0;bottom:calc(100% + 10px);z-index:2;width:min(300px,80vw);margin:0;padding:14px;border:1px solid #e5e9f2;border-radius:12px;background:white;box-shadow:0 12px 32px #1f2c481a;color:#667187;font-size:11px;line-height:1.6}
+.site-footer__top{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 11px;border:1px solid #e2e7f1;border-radius:9px;background:#fff;color:#5f6e86;font-size:11px;cursor:pointer;transition:color .18s ease,border-color .18s ease}
+.site-footer__top:hover{color:#5269d7;border-color:#cdd4f5}
+.brand--image{width:165px;flex:0 0 auto;gap:0}
+.brand--image img{display:block;width:100%;height:auto}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+@media(max-width:1000px){.site-footer__main{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}.site-footer__contact{grid-column:1/-1}}
+@media(max-width:700px){.brand--image{width:138px}.site-footer{padding:40px 6% 18px}.site-footer__main{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 22px;padding-bottom:28px}.site-footer__brand,.site-footer__contact{grid-column:1/-1}.site-footer__links h2{margin-bottom:8px}.site-footer__links a,.site-footer__links button{min-height:40px}.site-footer__offices{grid-template-columns:1fr}.site-footer__bottom{flex-wrap:wrap;gap:10px 16px;font-size:10px}.site-footer__tagline{margin-right:0}.site-footer__legal{order:3;flex:1 0 100%;gap:20px}.site-footer__top{margin-left:auto}}
+@media(max-width:370px){.site-footer{padding-right:5%;padding-left:5%}.site-footer__main{gap:22px 14px}.site-footer__contact-methods{grid-template-columns:1fr}.site-footer__bottom{gap:8px 12px}.site-footer__tagline{display:none}}

@@ -1,4 +1,5 @@
 com\stepincollege\config\LocalCollegeCsvSeeder.class
+com\stepincollege\news\NewsArticleRepository.class
 com\stepincollege\auth\StudentProfile.class
 com\stepincollege\college\CollegeImportController$CollegeInput.class
 com\stepincollege\StepInCollegeApplication.class
@@ -13,6 +14,7 @@ com\stepincollege\auth\UserAccountRepository.class
 com\stepincollege\enquiry\Enquiry.class
 com\stepincollege\auth\UserAccount.class
 com\stepincollege\college\CollegeImportController.class
+com\stepincollege\news\NewsArticle.class
 com\stepincollege\auth\AuthSessionRepository.class
 com\stepincollege\config\WebConfig.class
 com\stepincollege\auth\AuthService.class

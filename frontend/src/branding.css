@@ -1,0 +1,96 @@
+.branding-section{--brand-ink:#17253e;--brand-muted:#758198;--brand-line:#e4e9f2;--brand-accent:#526ce5;--brand-bg:#f7f8fc;--brand-card:#fff;position:relative;overflow:hidden;background:radial-gradient(ellipse at 82% 7%,#edf0ff 0,transparent 30%),var(--brand-bg);color:var(--brand-ink);padding:clamp(54px,7vw,92px) max(5%,calc((100% - 1180px)/2)) 82px}
+.branding-section *{box-sizing:border-box}
+.branding-shell{width:100%;max-width:1180px;margin:0 auto}
+.branding-heading{max-width:760px;margin:0 auto 34px;text-align:center}
+.brand-badge,.brand-kicker{display:inline-flex;align-items:center;gap:7px;color:var(--brand-accent);font-size:10px;font-weight:800;letter-spacing:1.5px}
+.brand-badge{border:1px solid #dfe4ff;border-radius:20px;background:#fff;padding:7px 11px}
+.branding-heading h2{margin:17px 0 12px;color:var(--brand-ink);font:800 clamp(32px,5vw,52px)/1.08 Manrope,'DM Sans',sans-serif;letter-spacing:-1.6px}
+.branding-heading h2 em{color:var(--brand-accent);font-style:normal}
+.branding-heading>p{max-width:660px;margin:0 auto;color:var(--brand-muted);font-size:14px;line-height:1.75}
+.branding-services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.brand-service-card{position:relative;overflow:hidden;border:1px solid #e1e6f4;border-radius:17px;background:linear-gradient(140deg,#ffffffed,#f8f9ffed);box-shadow:0 12px 35px #20345d0b;padding:23px}
+.brand-service-offline{background:linear-gradient(140deg,#fff,#f8fbff)}
+.brand-service-top{display:flex;align-items:center;gap:10px}
+.brand-service-icon{display:grid;width:44px;height:44px;place-items:center;border:1px solid #e3e7ff;border-radius:13px;background:linear-gradient(145deg,#f0f2ff,#fff);color:var(--brand-accent)}
+.brand-service-eyebrow{color:#7b86a0;font-size:9px;font-weight:800;letter-spacing:1.25px}
+.brand-service-card h3{margin:16px 0 6px;color:var(--brand-ink);font:750 22px Manrope,'DM Sans',sans-serif}
+.brand-service-description{min-height:36px;margin:0;color:var(--brand-muted);font-size:11px;line-height:1.6}
+.brand-service-card ul,.brand-plan-card ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 15px;list-style:none;margin:19px 0 21px;padding:0}
+.brand-service-card li,.brand-plan-card li{display:flex;align-items:center;gap:7px;color:#4f5c74;font-size:10px;line-height:1.4}
+.brand-service-card li svg,.brand-plan-card li svg{flex:none;color:#526ce5}
+.brand-button{display:inline-flex;min-height:44px;align-items:center;justify-content:center;gap:9px;border:1px solid transparent;border-radius:9px;padding:0 16px;font-size:11px;font-weight:800;transition:box-shadow .2s,transform .2s,background .2s}
+.brand-button:hover{box-shadow:0 8px 18px #526ce52b}
+.brand-button-outline{border-color:#dfe4f0;background:#fff;color:#2d3d5b}
+.brand-button-outline:hover{border-color:#bbc6f4;background:#f8f9ff}
+.brand-button-primary{background:linear-gradient(110deg,#526ce5,#735fe4);color:#fff}
+.brand-button-primary:hover{background:linear-gradient(110deg,#455fd7,#674fda)}
+.brand-pricing-section{margin-top:57px}
+.brand-subsection-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:17px}
+.brand-subsection-heading h3{margin:7px 0 0;color:var(--brand-ink);font:750 24px/1.2 Manrope,'DM Sans',sans-serif;letter-spacing:-.6px}
+.brand-billing-toggle{display:flex;gap:3px;border:1px solid var(--brand-line);border-radius:9px;background:#fff;padding:4px}
+.brand-billing-toggle button{min-height:33px;border:0;border-radius:6px;background:transparent;color:var(--brand-muted);padding:0 12px;font-size:10px;font-weight:700}
+.brand-billing-toggle button.selected{background:#edf0ff;color:#4c62d1}
+.brand-plan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;align-items:stretch}
+.brand-plan-card{position:relative;display:flex;min-width:0;flex-direction:column;border:1px solid var(--brand-line);border-radius:14px;background:var(--brand-card);padding:20px;box-shadow:0 8px 28px #20345d08}
+.brand-plan-featured{border:1.5px solid #7d89ee;box-shadow:0 13px 35px #526ce51c}
+.brand-plan-badge{display:flex;position:absolute;top:-11px;right:15px;align-items:center;gap:5px;border-radius:18px;background:#596ee5;color:#fff;padding:5px 9px;font-size:8px;font-weight:800;letter-spacing:.5px}
+.brand-plan-name{color:var(--brand-ink);font:800 14px Manrope,'DM Sans',sans-serif;text-transform:uppercase;letter-spacing:.8px}
+.brand-plan-card>p{min-height:32px;margin:7px 0 11px;color:var(--brand-muted);font-size:10px;line-height:1.5}
+.brand-plan-price{display:flex;align-items:baseline;gap:5px;min-height:41px}
+.brand-plan-price strong{color:var(--brand-ink);font:800 27px Manrope,'DM Sans',sans-serif;letter-spacing:-.7px}
+.brand-plan-price span{color:var(--brand-muted);font-size:10px}
+.brand-billing-note{min-height:13px;color:var(--brand-muted);font-size:9px}
+.brand-plan-card ul{grid-template-columns:1fr;gap:10px;flex:1;margin:14px 0 18px}
+.brand-plan-card .brand-button{width:100%}
+.brand-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:55px 0 0;border:1px solid #e1e6fb;border-radius:15px;background:linear-gradient(110deg,#eef1ff,#f7f8ff 55%,#f0f7ff);padding:22px}
+.brand-metric{text-align:center}
+.brand-metric>div{display:flex;align-items:baseline;justify-content:center;gap:2px;color:#536be3;font:800 clamp(23px,3vw,34px) Manrope,'DM Sans',sans-serif;letter-spacing:-1px}
+.brand-metric p{margin:5px 0 0;color:var(--brand-muted);font-size:10px;font-weight:600}
+.brand-case-section{margin-top:57px}
+.brand-case-caption{display:flex;align-items:center;gap:6px;color:var(--brand-muted);font-size:9px}
+.brand-case-caption svg{color:#536ce5}
+.brand-case-card{display:grid;grid-template-columns:.75fr 1fr;overflow:hidden;border:1px solid var(--brand-line);border-radius:15px;background:#fff;box-shadow:0 10px 32px #20345d0c}
+.brand-case-visual{position:relative;display:grid;min-height:238px;place-items:center;overflow:hidden;background:linear-gradient(135deg,#253a75,#526ce5 58%,#8c76ee);color:#fff}
+.brand-case-visual:before,.brand-case-visual:after{position:absolute;width:220px;height:220px;border:1px solid #ffffff24;border-radius:50%;content:""}
+.brand-case-visual:after{width:310px;height:310px}
+.brand-case-visual>span:first-child{z-index:1;display:grid;width:76px;height:76px;place-items:center;border:1px solid #ffffff55;border-radius:23px;background:#ffffff1a;backdrop-filter:blur(8px)}
+.brand-case-stamp{position:absolute;top:17px;left:18px;color:#e3e8ff;font-size:8px;font-weight:800;letter-spacing:1.4px}
+.brand-case-content{padding:24px}
+.brand-case-content h3{margin:8px 0;color:var(--brand-ink);font:750 22px Manrope,'DM Sans',sans-serif}
+.brand-case-result{margin:0;color:#526ce5;font:750 17px/1.4 Manrope,'DM Sans',sans-serif}
+.brand-case-meta{display:flex;flex-wrap:wrap;gap:9px 18px;margin:14px 0;color:var(--brand-muted);font-size:10px}
+.brand-case-meta span{display:flex;align-items:center;gap:6px}
+.brand-case-meta svg{color:#526ce5}
+.brand-text-button{display:inline-flex;align-items:center;gap:7px;border:0;background:transparent;color:#526ce5;padding:6px 0;font-size:10px;font-weight:800}
+.brand-form-layout{display:grid;grid-template-columns:.82fr 1.18fr;gap:34px;margin-top:58px;border:1px solid #dfe5fb;border-radius:17px;background:linear-gradient(125deg,#f1f3ff,#fff 58%,#f3f8ff);padding:25px;scroll-margin-top:90px}
+.brand-form-intro h3{margin:9px 0;color:var(--brand-ink);font:750 25px/1.2 Manrope,'DM Sans',sans-serif;letter-spacing:-.5px}
+.brand-form-intro>p{margin:0;color:var(--brand-muted);font-size:11px;line-height:1.7}
+.brand-form-proof{display:grid;gap:9px;margin-top:20px}
+.brand-form-proof span{display:flex;align-items:center;gap:7px;color:#56637b;font-size:10px}
+.brand-form-proof svg{color:#526ce5}
+.brand-lead-form{border:1px solid #e8ebf3;border-radius:12px;background:#ffffffd9;padding:16px}
+.brand-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.brand-form-grid label{display:grid;gap:5px;color:#56637b;font-size:9px;font-weight:750}
+.brand-form-grid input,.brand-form-grid select{width:100%;height:39px;min-width:0;border:1px solid #e1e5ed;border-radius:7px;outline:0;background:#fff;color:#24324a;padding:0 10px;font-size:10px}
+.brand-form-grid input:focus,.brand-form-grid select:focus{border-color:#7484e9;box-shadow:0 0 0 3px #526ce51a}
+.brand-form-grid input::placeholder{color:#9aa3b3}
+.brand-submit{width:100%;margin-top:13px}
+.brand-lead-form>small{display:block;margin-top:8px;color:#8a94a7;font-size:8px;line-height:1.5}
+.brand-form-error,.brand-form-success{display:flex;align-items:center;gap:6px;margin:10px 0 0;font-size:10px}
+.brand-form-error{color:#a72936}
+.brand-form-success{color:#26815a}
+.brand-sticky-cta{display:none}
+.brand-modal-backdrop{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:#111a2bb5;padding:18px}
+.brand-case-modal{position:relative;width:min(470px,100%);border:1px solid #e5e9f0;border-radius:16px;background:#fff;padding:25px;box-shadow:0 25px 80px #06112c40}
+.brand-case-modal h2{margin:9px 0;color:#182744;font:750 25px Manrope,'DM Sans',sans-serif}
+.brand-case-modal>p:not(.brand-case-result){color:#68758c;font-size:12px;line-height:1.7}
+.brand-case-modal small{display:block;margin:12px 0;color:#8993a5;font-size:9px;line-height:1.5}
+.brand-case-modal .brand-button{width:100%}
+.brand-case-modal-meta{display:flex;gap:10px;border-top:1px solid #e8ebf1;padding-top:12px;color:#526078;font-size:10px}
+.brand-modal-close{position:absolute;top:12px;right:12px;display:grid;width:32px;height:32px;place-items:center;border:0;border-radius:50%;background:#f1f3f7;color:#526078}
+@media(max-width:768px){.branding-section{padding:49px 0 88px}.branding-heading{margin:0 auto 25px;padding:0 20px}.branding-heading h2{font-size:clamp(30px,8vw,39px);letter-spacing:-1px}.branding-heading>p{font-size:12px;line-height:1.65}.branding-services{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 18px 12px}.branding-services::-webkit-scrollbar{display:none}.brand-service-card{flex:0 0 min(86vw,350px);scroll-snap-align:center;padding:19px}.brand-service-card h3{font-size:20px}.brand-service-card ul{gap:10px 9px}.brand-service-card li{font-size:9px}.brand-service-card .brand-button{width:100%;min-height:48px}.brand-pricing-section,.brand-case-section,.brand-form-layout{margin-right:18px;margin-left:18px}.brand-pricing-section{margin-top:39px}.brand-subsection-heading{align-items:flex-start;flex-direction:column}.brand-subsection-heading h3{font-size:21px}.brand-billing-toggle{align-self:flex-start}.brand-plan-grid{display:flex;gap:11px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:10px 2px 13px}.brand-plan-grid::-webkit-scrollbar{display:none}.brand-plan-card{flex:0 0 min(82vw,300px);scroll-snap-align:center;padding:18px}.brand-plan-card>p{min-height:auto}.brand-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:21px 10px;margin:35px 18px 0;padding:19px 12px}.brand-metric>div{font-size:27px}.brand-metric p{font-size:9px}.brand-case-section{margin-top:39px}.brand-case-caption{font-size:8px}.brand-case-card{grid-template-columns:1fr}.brand-case-visual{min-height:160px}.brand-case-content{padding:19px}.brand-case-content h3{font-size:20px}.brand-case-result{font-size:15px}.brand-form-layout{grid-template-columns:1fr;gap:17px;margin-top:39px;padding:18px}.brand-form-intro h3{font-size:22px}.brand-form-proof{grid-template-columns:1fr 1fr;gap:8px}.brand-form-proof span{font-size:9px}.brand-lead-form{padding:13px}.brand-form-grid{gap:9px}.brand-form-grid input,.brand-form-grid select{height:44px;font-size:11px}.brand-sticky-cta{position:fixed;right:14px;bottom:calc(10px + env(safe-area-inset-bottom));left:14px;z-index:50;display:flex;min-height:49px;align-items:center;justify-content:center;gap:8px;border:1px solid #ffffff5c;border-radius:12px;background:linear-gradient(105deg,#526ce5,#705dde);box-shadow:0 8px 26px #152b6a45;color:#fff;font-size:11px;font-weight:800}.brand-sticky-cta svg:last-child{display:none}}
+@media(max-width:425px){.brand-service-card{flex-basis:min(88vw,350px)}.brand-plan-card{flex-basis:min(86vw,300px)}.brand-form-grid{grid-template-columns:1fr}.brand-form-proof{grid-template-columns:1fr}.brand-case-caption{align-items:flex-start}.brand-sticky-cta{min-height:50px}}
+@media(max-width:375px){.branding-heading h2{font-size:30px}.brand-service-card ul{grid-template-columns:1fr 1fr}.brand-metric>div{font-size:24px}.brand-form-layout{padding:14px}}
+@media(max-width:320px){.branding-heading{padding-right:14px;padding-left:14px}.branding-heading h2{font-size:28px}.brand-service-card{flex-basis:90vw}.brand-plan-card{flex-basis:88vw}.brand-service-card ul{gap:8px 6px}.brand-service-card li{font-size:8px}.brand-form-grid label{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.branding-section *{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
