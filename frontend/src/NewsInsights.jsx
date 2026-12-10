@@ -583,7 +583,7 @@ export function NewsInsights({ toast = () => {} }) {
               <form className="news-newsletter-form" onSubmit={submitNewsletter}>
                 <label className="visually-hidden" htmlFor="news-newsletter-email">Email address</label>
                 <input id="news-newsletter-email" type="email" placeholder="Your email address" value={newsletterEmail} onChange={(event) => setNewsletterEmail(event.target.value)} required />
-                <button type="Submit">                {newsletterMessage ? <><Check size={15} /> Got it</> : <>Subscribe <ArrowRight size={15} /></>}</button>
+                <button type="submit">                {newsletterMessage ? <><Check size={15} /> Got it</> : <>Subscribe <ArrowRight size={15} /></>}</button>
                 {newsletterMessage && <span className="news-newsletter-status" role="status">{newsletterMessage}</span>}
               </form>
             </section>
