@@ -17,6 +17,7 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import { newsArticles, newsCategories, scholarshipUpdates, upcomingUpdates } from './newsData.js';
+import { updatePageMetadata } from './seo.js';
 import './news.css';
 
 function readStoredArray(key) {
@@ -61,6 +62,16 @@ function formatDate(value) {
   }).format(new Date(`${value}T12:00:00`));
 }
 
+function articleHref(article) {
+  return `/?article=${encodeURIComponent(article.slug)}#news`;
+}
+
+function followArticleLink(event, article, onOpen) {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  onOpen(article);
+}
+
 function ArticleImage({ article, className = '' }) {
   return (
     <img
@@ -95,9 +106,9 @@ function NewsCard({ article, saved, liked, views, likes, onOpen, onSave, onLike,
       </div>
       <div className="news-card-content">
         <div className="news-university">{article.university}</div>
-        <button className="news-card-title" type="button" onClick={() => onOpen(article)}>
+        <a className="news-card-title" href={articleHref(article)} onClick={(event) => followArticleLink(event, article, onOpen)}>
           {article.title}
-        </button>
+        </a>
         <p>{article.summary}</p>
         <div className="news-card-stats">
           <span><CalendarDays size={13} />{formatDate(article.publishDate)}</span>
@@ -117,9 +128,9 @@ function NewsCard({ article, saved, liked, views, likes, onOpen, onSave, onLike,
             <Heart size={15} fill={liked ? 'currentColor' : 'none'} />
             <span>{Number(likes).toLocaleString('en-IN')}</span>
           </button>
-          <button className="news-read-link" type="button" onClick={() => onOpen(article)}>
+          <a className="news-read-link" href={articleHref(article)} onClick={(event) => followArticleLink(event, article, onOpen)}>
             Read more <ArrowRight size={14} />
-          </button>
+          </a>
         </div>
       </div>
     </motion.article>
@@ -152,10 +163,10 @@ function NewsDiscoveryPanels({ onOpen }) {
       <section className="news-sidebar-panel">
         <div className="news-sidebar-heading"><TrendingUp size={16} /><h3>Trending articles</h3></div>
         {trending.map((article, index) => (
-          <button className="news-trending-link" type="button" key={article.id} onClick={() => onOpen(article)}>
+          <a className="news-trending-link" href={articleHref(article)} key={article.id} onClick={(event) => followArticleLink(event, article, onOpen)}>
             <span className="news-trending-index">0{index + 1}</span>
             <span><b>{article.title}</b><small>{article.category} · {article.readTime}</small></span>
-          </button>
+          </a>
         ))}
       </section>
       <section className="news-sidebar-panel">
@@ -242,12 +253,12 @@ function ArticleDetails({ article, related, views, saved, liked, likes, onBack, 
         <div className="news-related-heading"><div><span className="news-kicker">KEEP EXPLORING</span><h2>Related articles</h2></div><button type="button" onClick={onBack}>All updates <ArrowRight size={14} /></button></div>
         <div className="news-related-grid">
           {related.slice(0, 3).map((relatedArticle) => (
-            <button type="button" className="news-related-card" onClick={() => onOpen(relatedArticle)} key={relatedArticle.id}>
+            <a className="news-related-card" href={articleHref(relatedArticle)} onClick={(event) => followArticleLink(event, relatedArticle, onOpen)} key={relatedArticle.id}>
               <ArticleImage article={relatedArticle} />
               <span className="news-category">{relatedArticle.category}</span>
               <b>{relatedArticle.title}</b>
               <small>{relatedArticle.readTime}</small>
-            </button>
+            </a>
           ))}
         </div>
       </section>
@@ -324,22 +335,7 @@ export function NewsInsights({ toast = () => {} }) {
   }, []);
 
   useEffect(() => {
-    if (!selectedArticle) return undefined;
-    const previousTitle = document.title;
-    const descriptionMeta = document.querySelector('meta[name="description"]');
-    const previousDescription = descriptionMeta?.getAttribute('content');
-    const meta = descriptionMeta || document.createElement('meta');
-    if (!descriptionMeta) {
-      meta.setAttribute('name', 'description');
-      document.head.appendChild(meta);
-    }
-    document.title = `${selectedArticle.title} | Step In College`;
-    meta.setAttribute('content', selectedArticle.summary);
-    return () => {
-      document.title = previousTitle;
-      if (previousDescription === null || previousDescription === undefined) meta.remove();
-      else meta.setAttribute('content', previousDescription);
-    };
+    updatePageMetadata(selectedArticle);
   }, [selectedArticle]);
 
   function setArticleRoute(article, { replace = false } = {}) {
