@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Check, Sparkles } from 'lucide-react';
 import { pricingPlans } from './brandingData.js';
 
-export function PricingPlans({ onChoose }) {
+export function PricingPlans({ onChoose, plans = pricingPlans }) {
   const [annual, setAnnual] = useState(false);
 
   return (
@@ -16,7 +16,7 @@ export function PricingPlans({ onChoose }) {
         </div>
       </div>
       <div className="brand-plan-grid">
-        {pricingPlans.map((plan) => {
+        {plans.map((plan) => {
           const price = annual ? plan.annualPrice : plan.monthlyPrice;
           return (
             <motion.article className={`brand-plan-card${plan.featured ? ' brand-plan-featured' : ''}`} key={plan.id} whileHover={{ y: -4 }} transition={{ duration: 0.2 }}>

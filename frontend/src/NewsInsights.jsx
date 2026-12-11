@@ -17,8 +17,11 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import { newsArticles, newsCategories, scholarshipUpdates, upcomingUpdates } from './newsData.js';
+import { useCmsCollection } from './cms.js';
 import { updatePageMetadata } from './seo.js';
 import './news.css';
+
+const defaultNewsCategoryItems = newsCategories.slice(1).map((title) => ({ title }));
 
 function readStoredArray(key) {
   try {
@@ -49,9 +52,9 @@ function persistArray(key, value, toast) {
   }
 }
 
-function articleFromUrl() {
+function articleFromUrl(articles = newsArticles) {
   const slug = new URLSearchParams(window.location.search).get('article');
-  return newsArticles.find((article) => article.slug === slug) || null;
+  return articles.find((article) => article.slug === slug) || null;
 }
 
 function formatDate(value) {
@@ -154,9 +157,9 @@ function NewsSkeleton() {
   );
 }
 
-function NewsDiscoveryPanels({ onOpen }) {
-  const trending = [...newsArticles].sort((a, b) => b.likes - a.likes).slice(0, 3);
-  const mostRead = [...newsArticles].sort((a, b) => b.views - a.views).slice(0, 3);
+function NewsDiscoveryPanels({ onOpen, articles, upcoming, scholarships }) {
+  const trending = [...articles].sort((a, b) => b.likes - a.likes).slice(0, 3);
+  const mostRead = [...articles].sort((a, b) => b.views - a.views).slice(0, 3);
 
   return (
     <aside className="news-discovery-grid" aria-label="Trending and student updates">
@@ -179,7 +182,7 @@ function NewsDiscoveryPanels({ onOpen }) {
       </section>
       <section className="news-sidebar-panel news-deadline-panel">
         <div className="news-sidebar-heading"><CalendarDays size={16} /><h3>Upcoming admission deadlines</h3></div>
-        {upcomingUpdates.map((update) => (
+        {upcoming.map((update) => (
           <a className="news-update-link" href={update.url} target="_blank" rel="noreferrer" key={update.title}>
             <b>{update.title}</b><span>{update.detail}</span>
           </a>
@@ -188,7 +191,7 @@ function NewsDiscoveryPanels({ onOpen }) {
       </section>
       <section className="news-sidebar-panel news-scholarship-panel">
         <div className="news-sidebar-heading"><span className="news-scholarship-spark">✦</span><h3>Scholarship alerts</h3></div>
-        {scholarshipUpdates.map((update) => (
+        {scholarships.map((update) => (
           <a className="news-update-link" href={update.url} target="_blank" rel="noreferrer" key={update.title}>
             <b>{update.title}</b><span>{update.detail}</span>
           </a>
@@ -266,9 +269,14 @@ function ArticleDetails({ article, related, views, saved, liked, likes, onBack, 
   );
 }
 
-export function NewsInsights({ toast = () => {} }) {
+export function NewsInsights({ api, toast = () => {} }) {
   const reduceMotion = useReducedMotion();
-  const [selectedArticle, setSelectedArticle] = useState(articleFromUrl);
+  const articles = useCmsCollection(api, 'news', newsArticles);
+  const categoriesFromCms = useCmsCollection(api, 'news-categories', defaultNewsCategoryItems);
+  const upcoming = useCmsCollection(api, 'upcoming-updates', upcomingUpdates);
+  const scholarships = useCmsCollection(api, 'scholarship-updates', scholarshipUpdates);
+  const categories = ['All', ...categoriesFromCms.map((category) => category.title || category)];
+  const [selectedArticle, setSelectedArticle] = useState(null);
   const [activeCategory, setActiveCategory] = useState('All');
   const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(true);
@@ -285,17 +293,17 @@ export function NewsInsights({ toast = () => {} }) {
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const filteredArticles = useMemo(() => {
     const term = search.trim().toLowerCase();
-    return newsArticles.filter((article) => {
+    return articles.filter((article) => {
       const matchesCategory = activeCategory === 'All' || article.category === activeCategory;
       const searchableText = [article.title, article.summary, article.category, article.university, article.author, ...article.tags].join(' ').toLowerCase();
       return matchesCategory && (!term || searchableText.includes(term));
     });
-  }, [activeCategory, search]);
+  }, [activeCategory, articles, search]);
 
   const carouselArticles = filteredArticles.length > visibleCardCount
     ? [...filteredArticles, ...filteredArticles.slice(0, visibleCardCount)]
     : filteredArticles;
-  const relatedArticles = newsArticles.filter((article) => article.id !== selectedArticle?.id && article.category === selectedArticle?.category);
+  const relatedArticles = articles.filter((article) => article.id !== selectedArticle?.id && article.category === selectedArticle?.category);
   const articleViews = (article) => Number(views[article.id] ?? article.views);
   const articleLikes = (article) => Number(likes[article.id] ?? article.likes);
 
@@ -303,6 +311,10 @@ export function NewsInsights({ toast = () => {} }) {
     const timer = window.setTimeout(() => setLoading(false), 420);
     return () => window.clearTimeout(timer);
   }, []);
+
+  useEffect(() => {
+    setSelectedArticle(articleFromUrl(articles));
+  }, [articles]);
 
   useEffect(() => {
     const updateVisibleCardCount = () => {
@@ -329,10 +341,10 @@ export function NewsInsights({ toast = () => {} }) {
   }, [carouselPaused, filteredArticles.length, loading, reduceMotion, selectedArticle, visibleCardCount]);
 
   useEffect(() => {
-    const handlePopState = () => setSelectedArticle(articleFromUrl());
+    const handlePopState = () => setSelectedArticle(articleFromUrl(articles));
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
-  }, []);
+  }, [articles]);
 
   useEffect(() => {
     updatePageMetadata(selectedArticle);
@@ -377,7 +389,8 @@ export function NewsInsights({ toast = () => {} }) {
     const nextIds = isLiked ? likedIds.filter((likedId) => likedId !== id) : [...likedIds, id];
     setLikedIds(nextIds);
     persistArray('sic.news.liked', nextIds, toast);
-    const article = newsArticles.find((item) => item.id === id);
+    const article = articles.find((item) => item.id === id);
+    if (!article) return;
     const nextLikes = { ...likes, [id]: Math.max(0, articleLikes(article) + (isLiked ? -1 : 1)) };
     setLikes(nextLikes);
     try {
@@ -490,7 +503,7 @@ export function NewsInsights({ toast = () => {} }) {
               </button>
             </motion.div>
 
-            <NewsDiscoveryPanels onOpen={openArticle} />
+            <NewsDiscoveryPanels onOpen={openArticle} articles={articles} upcoming={upcoming} scholarships={scholarships} />
 
             <div className="news-feed-heading" id="news-articles">
               <div>
@@ -511,7 +524,7 @@ export function NewsInsights({ toast = () => {} }) {
 
             <div className="news-filter-row">
               <div className="news-category-filters" role="group" aria-label="Filter by news category">
-                {newsCategories.map((category) => (
+                {categories.map((category) => (
                   <button
                     className={activeCategory === category ? 'is-selected' : ''}
                     type="button"

@@ -5,7 +5,7 @@ import { ArrowRight, Building2, Check, Globe } from 'lucide-react';
 const icons = { globe: Globe, building: Building2 };
 
 export function BrandingCard({ service, onChoose }) {
-  const Icon = icons[service.icon];
+  const Icon = icons[service.icon] || Globe;
 
   return (
     <motion.article

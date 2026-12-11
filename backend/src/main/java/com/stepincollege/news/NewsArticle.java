@@ -4,6 +4,8 @@ import jakarta.persistence.*;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.sql.Types;
+import org.hibernate.annotations.JdbcTypeCode;
 
 @Entity
 @Table(name = "news_articles")
@@ -21,8 +23,8 @@ public class NewsArticle {
     @Column(nullable = false, columnDefinition = "TEXT")
     private String summary;
 
-    @Lob
-    @Column(nullable = false)
+    @JdbcTypeCode(Types.LONGVARCHAR)
+    @Column(nullable = false, columnDefinition = "LONGTEXT")
     private String content;
 
     @Column(nullable = false, length = 80)

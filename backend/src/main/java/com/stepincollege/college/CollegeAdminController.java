@@ -1,0 +1,122 @@
+package com.stepincollege.college;
+
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
+import org.springframework.context.annotation.Profile;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.time.Instant;
+import java.util.List;
+
+@RestController
+@Profile("local")
+@RequestMapping("/api/v1/admin/colleges")
+public class CollegeAdminController {
+    private final CollegeRepository colleges;
+
+    public CollegeAdminController(CollegeRepository colleges) {
+        this.colleges = colleges;
+    }
+
+    @GetMapping
+    public List<College> list() {
+        return colleges.findAll().stream()
+                .sorted(java.util.Comparator.comparing(College::getName, String.CASE_INSENSITIVE_ORDER))
+                .toList();
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public College create(@Valid @RequestBody CollegeDraft draft) {
+        if (colleges.findBySlug(draft.slug().trim()).isPresent()) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "A college with this slug already exists");
+        }
+        return colleges.save(apply(new College(), draft));
+    }
+
+    @PutMapping("/{id}")
+    public College update(@PathVariable long id, @Valid @RequestBody CollegeDraft draft) {
+        College college = colleges.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "College not found"));
+        colleges.findBySlug(draft.slug().trim()).filter(existing -> !existing.getId().equals(id)).ifPresent(existing -> {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "A college with this slug already exists");
+        });
+        return colleges.save(apply(college, draft));
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable long id) {
+        College college = colleges.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "College not found"));
+        college.setDeletedAt(Instant.now());
+        colleges.save(college);
+    }
+
+    private static College apply(College college, CollegeDraft draft) {
+        college.setName(draft.name().trim());
+        college.setSlug(draft.slug().trim());
+        college.setInstitutionType(draft.institutionType().trim());
+        college.setOwnership(blankToNull(draft.ownership()));
+        college.setCity(draft.city().trim());
+        college.setDistrict(draft.district());
+        college.setState(draft.state().trim());
+        college.setAddress(draft.address());
+        college.setDescription(draft.description());
+        college.setOfficialWebsite(draft.officialWebsite());
+        college.setSourceUrl(draft.sourceUrl());
+        college.setVerificationStatus(draft.verificationStatus() == null ? "UNVERIFIED" : draft.verificationStatus());
+        college.setAdmissionStatus(draft.admissionStatus() == null ? "UNKNOWN" : draft.admissionStatus());
+        college.setCollegeCategory(draft.collegeCategory());
+        college.setPlaceArea(draft.placeArea());
+        college.setRankNote(draft.rankNote());
+        college.setEntranceExam(draft.entranceExam());
+        college.setMainCourses(draft.mainCourses());
+        college.setDataNote(draft.dataNote());
+        college.setCampusImageUrl(draft.campusImageUrl());
+        college.setImageSourceUrl(draft.imageSourceUrl());
+        if (draft.deleted() != null) college.setDeletedAt(draft.deleted() ? Instant.now() : null);
+        return college;
+    }
+
+    private static String blankToNull(String value) {
+        return value == null || value.isBlank() ? null : value;
+    }
+
+    public record CollegeDraft(
+            @NotBlank @Size(max = 240) String name,
+            @NotBlank @Pattern(regexp = "[a-z0-9-]{1,280}") String slug,
+            @NotBlank @Size(max = 80) String institutionType,
+            @Pattern(regexp = "GOVERNMENT|PRIVATE|OTHER|") String ownership,
+            @NotBlank @Size(max = 100) String city,
+            @Size(max = 100) String district,
+            @NotBlank @Size(max = 100) String state,
+            @Size(max = 500) String address,
+            @Size(max = 60000) String description,
+            @Size(max = 500) String officialWebsite,
+            @Size(max = 500) String sourceUrl,
+            @Pattern(regexp = "UNVERIFIED|REVIEWED|VERIFIED") String verificationStatus,
+            @Pattern(regexp = "UNKNOWN|OPEN|CLOSED") String admissionStatus,
+            @Size(max = 100) String collegeCategory,
+            @Size(max = 300) String placeArea,
+            @Size(max = 300) String rankNote,
+            @Size(max = 500) String entranceExam,
+            @Size(max = 1000) String mainCourses,
+            @Size(max = 1000) String dataNote,
+            @Size(max = 1000) String campusImageUrl,
+            @Size(max = 1000) String imageSourceUrl,
+            Boolean deleted
+    ) {}
+}

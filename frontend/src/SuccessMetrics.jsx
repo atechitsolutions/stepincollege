@@ -26,7 +26,7 @@ function AnimatedMetric({ metric, reduceMotion }) {
   );
 }
 
-export function SuccessMetrics() {
+export function SuccessMetrics({ metrics = brandingMetrics }) {
   const reduceMotion = useReducedMotion();
   return (
     <motion.div
@@ -37,7 +37,7 @@ export function SuccessMetrics() {
       transition={{ duration: reduceMotion ? 0 : 0.35 }}
       aria-label="Institution branding results"
     >
-      {brandingMetrics.map((metric) => <AnimatedMetric key={metric.label} metric={metric} reduceMotion={reduceMotion} />)}
+      {metrics.map((metric) => <AnimatedMetric key={metric.id || metric.label} metric={metric} reduceMotion={reduceMotion} />)}
     </motion.div>
   );
 }

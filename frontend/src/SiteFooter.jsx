@@ -1,7 +1,13 @@
 import React from 'react';
 import { ArrowUp, ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
+import { useCmsCollection } from './cms.js';
+import { defaultSiteCopy } from './siteContentData.js';
 
-export function SiteFooter() {
+export function SiteFooter({ api }) {
+  const siteCopy = useCmsCollection(api, 'site-copy', defaultSiteCopy);
+  const footerRecord = siteCopy.find((item) => item.slug === 'footer');
+  const footer = footerRecord?.data || footerRecord || {};
+
   function backToTop() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -13,8 +19,7 @@ export function SiteFooter() {
           <a className="site-footer__logo" href="#home" aria-label="Step In College home">
             <img className="site-footer__logo-image" src="/brand/step-in-college-logo.png" alt="" />
           </a>
-          <p>Step In College is a Education Discovery Platform for college insights, career pathways, faculty networking, and academic updates.
-            Empowering students with informed choices while helping institutions grow through branding, advertising, and marketing solutions.</p>
+          <p>{footer.description}</p>
           <a className="site-footer__text-link" href="#experts">Find your next step <ArrowUpRight size={15} /></a>
         </div>
 
@@ -40,31 +45,31 @@ export function SiteFooter() {
           <div className="site-footer__contact-methods">
             <div className="site-footer__contact-item">
               <span className="site-footer__contact-icon"><Phone size={16} /></span>
-              <div><span>Call us</span><a href="tel:+919799986456">+91 9799986456</a><a href="tel:+919799688845">+91 9799688845</a></div>
+              <div><span>Call us</span>{(footer.phoneNumbers || []).map((phone) => <a href={`tel:${phone.replace(/[^+0-9]/g, '')}`} key={phone}>{phone}</a>)}</div>
             </div>
             <div className="site-footer__contact-item">
               <span className="site-footer__contact-icon"><Mail size={16} /></span>
-              <div><span>Email us</span><a href="mailto:info@stepincollege.com">Info@stepincollege.com</a><a href="mailto:enquiry@stepincollege.com">Enquiry@stepincollege.com</a></div>
+              <div><span>Email us</span>{(footer.emails || []).map((email) => <a href={`mailto:${email}`} key={email}>{email}</a>)}</div>
             </div>
           </div>
           <div className="site-footer__offices">
-            <address><MapPin size={15} /><span><b>Jaipur</b>Shop Nos. 1–2, Pashavnath Colony, Om Plaza, Second Floor, near Punjabi Dhabha, Nirman Nagar, Ajmer Road, Jaipur – 302021.</span></address>
-            <address><MapPin size={15} /><span><b>Hyderabad</b>Malakpet, Hyderabad – 500036.</span></address>
+            <address><MapPin size={15} /><span><b>Jaipur</b>{footer.jaipurAddress}</span></address>
+            <address><MapPin size={15} /><span><b>Hyderabad</b>{footer.hyderabadAddress}</span></address>
           </div>
         </section>
       </div>
 
       <div className="site-footer__bottom">
         <span>© {new Date().getFullYear()} Step In College</span>
-        <span className="site-footer__tagline">Made for the choices that matter.</span>
+        <span className="site-footer__tagline">{footer.tagline}</span>
         <div className="site-footer__legal">
           <details>
             <summary>Privacy</summary>
-            <p>Some demo preferences, bookmarks, and consultation details may be stored in this browser. Phone and email links open your device’s calling or email app.</p>
+            <p>{footer.privacy}</p>
           </details>
           <details>
             <summary>Terms</summary>
-            <p>Use this site to explore options. Confirm current admissions, exam, and scholarship requirements with official institutions and exam authorities.</p>
+            <p>{footer.terms}</p>
           </details>
         </div>
         <button className="site-footer__top" type="button" onClick={backToTop} aria-label="Back to top"><ArrowUp size={17} /> <span>Back to top</span></button>
