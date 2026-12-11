@@ -2,7 +2,7 @@
 
 ## Start on Windows
 
-Install Node.js 20+ and Maven 3.9+. Run `START-WINDOWS.bat`. It starts a Vite frontend and Spring Boot API using a file-backed H2 database. The frontend includes a 114-record local fallback directory. The local profile is for development and seeds its directory from the supplied CSV. Students can create accounts and sign in with email and password; passwords are PBKDF2-HMAC-SHA-256-hashed and the API issues revocable, HTTP-only sessions. New passwords must be at least 10 characters. College enquiry submission uses the API and requires a matching institution record in the database.
+Install Node.js 20+, Maven 3.9+, and MySQL 8. Create the `stepincollege` database and grant the `stepincollege` user access, then run `START-WINDOWS.bat`. It starts a Vite frontend and Spring Boot API connected to MySQL at `localhost:3306`. The frontend includes a 114-record local fallback directory. The `local` profile seeds its directory from the supplied CSV. Students can create accounts and sign in with email and password; passwords are PBKDF2-HMAC-SHA-256-hashed and the API issues revocable, HTTP-only sessions. New passwords must be at least 10 characters. College enquiry submission uses the API and requires a matching institution record in the database.
 
 To add a reviewed directory record during local development, POST JSON to `http://localhost:8080/api/v1/admin/import/colleges` (this endpoint exists only in the `local` profile):
 
@@ -14,7 +14,7 @@ This inserts a `REVIEWED` record. Public API search only displays records marked
 
 ## Production database
 
-MySQL 8 schema is managed by Flyway in `backend/src/main/resources/db/migration`. Configure `DB_URL`, `DB_USER`, and `DB_PASSWORD` before starting without the `local` profile. `docker-compose.yml` starts MySQL for local deployment work if Docker is installed.
+MySQL 8 schema is managed by Flyway in `backend/src/main/resources/db/migration`. The default connection uses `jdbc:mysql://localhost:3306/stepincollege` with user `stepincollege`. Override these values with `DB_URL`, `DB_USER`, and `DB_PASSWORD` when needed. `docker-compose.yml` can start MySQL if Docker is installed.
 
 ## Scope status
 
