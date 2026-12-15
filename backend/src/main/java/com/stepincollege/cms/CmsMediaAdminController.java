@@ -2,7 +2,6 @@ package com.stepincollege.cms;
 
 import com.stepincollege.auth.AuthService;
 import jakarta.servlet.http.HttpServletRequest;
-import org.springframework.context.annotation.Profile;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -21,7 +20,6 @@ import java.util.Locale;
 import java.util.Map;
 
 @RestController
-@Profile("local")
 @RequestMapping("/api/v1/admin/media")
 public class CmsMediaAdminController {
     private static final long MAX_IMAGE_BYTES = 5 * 1024 * 1024;

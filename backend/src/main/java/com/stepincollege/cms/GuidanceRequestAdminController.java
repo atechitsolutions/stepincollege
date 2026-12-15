@@ -3,7 +3,6 @@ package com.stepincollege.cms;
 import com.stepincollege.auth.AuthService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
-import org.springframework.context.annotation.Profile;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -18,7 +17,6 @@ import org.springframework.web.server.ResponseStatusException;
 import java.util.List;
 
 @RestController
-@Profile("local")
 @RequestMapping("/api/v1/admin/guidance-requests")
 public class GuidanceRequestAdminController {
     private final GuidanceRequestRepository requests;

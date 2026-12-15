@@ -141,9 +141,15 @@ export function ContentAdmin({ api, defaults, sections, close }) {
         setItems(result);
       }
     } catch (loadError) {
-      setStorageMode('browser');
-      setError('API unavailable. Showing browser-saved content.');
-      setItems(localItems(current));
+      if (loadError.status === 401 || loadError.status === 403) {
+        setStorageMode('mysql');
+        setError(loadError.status === 401 ? 'Sign in with an administrator account to manage MySQL content.' : 'This account does not have administrator access.');
+        setItems([]);
+      } else {
+        setStorageMode('browser');
+        setError('API unavailable. Showing browser-saved content.');
+        setItems(localItems(current));
+      }
       setRequests([]);
     }
   }

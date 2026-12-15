@@ -7,7 +7,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
-import org.springframework.context.annotation.Profile;
 import org.springframework.http.HttpStatus;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -88,7 +87,6 @@ public class FacultyProfileController {
     }
 
     @RestController
-    @Profile("local")
     @RequestMapping("/api/v1/admin/faculty")
     public static class LocalAdminController {
         private final FacultyProfileRepository profiles; private final UserAccountRepository users; private final AuthService auth; private final JdbcTemplate jdbc;

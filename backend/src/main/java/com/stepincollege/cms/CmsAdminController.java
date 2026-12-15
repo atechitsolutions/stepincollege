@@ -2,7 +2,6 @@ package com.stepincollege.cms;
 
 import com.stepincollege.auth.AuthService;
 import jakarta.servlet.http.HttpServletRequest;
-import org.springframework.context.annotation.Profile;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -18,7 +17,6 @@ import java.util.List;
 import java.util.Map;
 
 @RestController
-@Profile("local")
 @RequestMapping("/api/v1/admin/content")
 public class CmsAdminController {
     private final CmsContentService content;
@@ -33,6 +31,12 @@ public class CmsAdminController {
     public List<CmsContentService.ContentItem> list(@PathVariable String section,HttpServletRequest request) {
         auth.requireRole(request,"ADMIN");
         return content.listAdmin(section);
+    }
+
+    @GetMapping("/bootstrap")
+    public Map<String,List<String>> bootstrapStatus(HttpServletRequest request) {
+        auth.requireRole(request,"ADMIN");
+        return Map.of("seededSections", content.seededSections());
     }
 
     @PostMapping("/bootstrap")
