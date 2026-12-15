@@ -5,35 +5,54 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="6fd35c8a-419f-4b28-abc9-92df9fd58672" name="Changes" comment="new update">
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/stepincollege/api/ApiController.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/stepincollege/api/ApiController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/stepincollege/college/College.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/stepincollege/college/College.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/stepincollege/college/CollegeRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/stepincollege/college/CollegeRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/stepincollege/enquiry/Enquiry.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/stepincollege/enquiry/Enquiry.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/stepincollege/enquiry/EnquiryRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/stepincollege/enquiry/EnquiryRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/stepincollege/news/NewsArticle.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/stepincollege/news/NewsArticle.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/backend/pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/backend/src/main/java/com/stepincollege/StepInCollegeApplication.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/backend/src/main/java/com/stepincollege/api/ApiController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/backend/src/main/java/com/stepincollege/api/ApiErrors.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/backend/src/main/java/com/stepincollege/college/College.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/backend/src/main/java/com/stepincollege/college/CollegeImportController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/backend/src/main/java/com/stepincollege/college/CollegeRepository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/backend/src/main/java/com/stepincollege/config/WebConfig.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/backend/src/main/java/com/stepincollege/enquiry/Enquiry.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/backend/src/main/java/com/stepincollege/enquiry/EnquiryRepository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/backend/src/main/resources/application.yml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/backend/src/main/resources/db/migration/V1__foundation.sql" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/backend/target/classes/application.yml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/backend/target/classes/com/stepincollege/StepInCollegeApplication.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/backend/target/classes/com/stepincollege/api/ApiController$EnquiryRequest.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/backend/target/classes/com/stepincollege/api/ApiController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/backend/target/classes/com/stepincollege/api/ApiErrors.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/backend/target/classes/com/stepincollege/college/College.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/backend/target/classes/com/stepincollege/college/CollegeImportController$CollegeInput.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/backend/target/classes/com/stepincollege/college/CollegeImportController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/backend/target/classes/com/stepincollege/college/CollegeRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/backend/target/classes/com/stepincollege/config/WebConfig.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/backend/target/classes/com/stepincollege/enquiry/Enquiry.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/backend/target/classes/com/stepincollege/enquiry/EnquiryRepository.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/backend/target/classes/db/migration/V1__foundation.sql" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/backend/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/backend/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/backend/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/stepincollege/api/ApiErrors.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/stepincollege/api/ApiErrors.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/stepincollege/auth/AuthService.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/stepincollege/auth/AuthService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/resources/application.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/target/classes/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/application.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/stepincollege/api/ApiController.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/stepincollege/api/ApiController.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/stepincollege/college/College.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/stepincollege/college/College.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/stepincollege/college/CollegeRepository.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/stepincollege/college/CollegeRepository.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/stepincollege/enquiry/Enquiry.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/stepincollege/enquiry/Enquiry.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/stepincollege/enquiry/EnquiryRepository.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/stepincollege/enquiry/EnquiryRepository.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/stepincollege/api/ApiErrors.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/stepincollege/api/ApiErrors.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/target/stepincollege-api-0.1.0.jar" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/stepincollege-api-0.1.0.jar" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/target/stepincollege-api-0.1.0.jar.original" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/stepincollege-api-0.1.0.jar.original" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/dist/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/dist/index.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/BrandingCard.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/BrandingCard.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/BrandingSection.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/BrandingSection.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/CaseStudyCard.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/CaseStudyCard.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/NewsInsights.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/NewsInsights.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/node_modules/.vite/deps/_metadata.json" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/node_modules/.vite/deps/_metadata.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/ContentAdmin.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/ContentAdmin.jsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/src/PlatformExperience.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/PlatformExperience.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/PricingPlans.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/PricingPlans.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/SiteFooter.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/SiteFooter.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/SuccessMetrics.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/SuccessMetrics.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/cms.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/cms.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/cmsDefaults.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/cmsDefaults.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/src/main.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/main.jsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/src/platform.css" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/platform.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/siteContentData.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/siteContentData.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -57,61 +76,61 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.464079702812751" />
-      <entry key="MS500" value="2.454293144756087" />
-      <entry key="S2" value="3.063166548449174" />
-      <entry key="S5" value="4.749286376180568" />
-      <entry key="S10" value="7.226472136303081" />
-      <entry key="S30" value="10.916207627510339" />
-      <entry key="S60" value="12.3189162207885" />
-      <entry key="M2" value="13.121132213569787" />
-      <entry key="M5" value="13.638758450317043" />
-      <entry key="M10" value="13.817720117002386" />
-      <entry key="M15" value="13.878108099762192" />
-      <entry key="M30" value="13.938867231509816" />
-      <entry key="H1" value="13.969386906494567" />
-      <entry key="H2" value="13.985719576018063" />
-      <entry key="H4" value="14.081976355675243" />
-      <entry key="D1" value="17.774159424656563" />
-      <entry key="W1" value="21.185628465215313" />
+      <entry key="MS100" value="1.1035326748735073" />
+      <entry key="MS500" value="2.536528225283808" />
+      <entry key="S2" value="6.675973772260465" />
+      <entry key="S5" value="11.352403771625895" />
+      <entry key="S10" value="16.4336778925329" />
+      <entry key="S30" value="26.02570404568381" />
+      <entry key="S60" value="30.64618212089498" />
+      <entry key="M2" value="33.56355587261183" />
+      <entry key="M5" value="35.556576458072755" />
+      <entry key="M10" value="36.2662152189415" />
+      <entry key="M15" value="36.50808089007228" />
+      <entry key="M30" value="36.75266402402664" />
+      <entry key="H1" value="36.875985827206705" />
+      <entry key="H2" value="36.938941714876144" />
+      <entry key="H4" value="37.058474995209025" />
+      <entry key="D1" value="40.76959056117293" />
+      <entry key="W1" value="44.18488986065467" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.5145838215032996E-15" />
-      <entry key="MS500" value="0.0010865723882173574" />
-      <entry key="S2" value="0.18304045634882002" />
-      <entry key="S5" value="0.5792290426617974" />
-      <entry key="S10" value="0.982668754673904" />
-      <entry key="S30" value="1.5402310591458843" />
-      <entry key="S60" value="1.7495409588313187" />
-      <entry key="M2" value="1.8690854632556155" />
-      <entry key="M5" value="1.9461936222011014" />
-      <entry key="M10" value="1.9728500606278105" />
-      <entry key="M15" value="1.9818447023888057" />
-      <entry key="M30" value="1.9908945549026829" />
-      <entry key="H1" value="1.9954403044073146" />
-      <entry key="H2" value="1.9977184059368913" />
-      <entry key="H4" value="1.9988587660254469" />
-      <entry key="D1" value="1.9998097336190797" />
-      <entry key="W1" value="1.9999728176010398" />
+      <entry key="MS100" value="1.169730100630495E-81" />
+      <entry key="MS500" value="6.510541852574356E-17" />
+      <entry key="S2" value="9.056006123228015E-5" />
+      <entry key="S5" value="0.027580756647681712" />
+      <entry key="S10" value="0.21442976557447224" />
+      <entry key="S30" value="0.9272820465064827" />
+      <entry key="S60" value="1.3574914457002185" />
+      <entry key="M2" value="1.6464011221263473" />
+      <entry key="M5" value="1.8499016615343675" />
+      <entry key="M10" value="1.9234255389406223" />
+      <entry key="M15" value="1.9486050299366486" />
+      <entry key="M30" value="1.9741282273664469" />
+      <entry key="H1" value="1.9870202347195034" />
+      <entry key="H2" value="1.993499108991987" />
+      <entry key="H4" value="1.9967467975603683" />
+      <entry key="D1" value="1.999457416273838" />
+      <entry key="W1" value="1.9999224786463277" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.4035272530938967" />
-      <entry key="MS500" value="2.4347059866207874" />
-      <entry key="S2" value="3.1546364531087034" />
-      <entry key="S5" value="5.182357354261653" />
-      <entry key="S10" value="8.066865304237457" />
-      <entry key="S30" value="12.37388170299326" />
-      <entry key="S60" value="14.020306306919796" />
-      <entry key="M2" value="14.96415491052479" />
-      <entry key="M5" value="15.574010811611323" />
-      <entry key="M10" value="15.785010035971498" />
-      <entry key="M15" value="15.856225883244347" />
-      <entry key="M30" value="15.927888180639972" />
-      <entry key="H1" value="15.963887858649494" />
-      <entry key="H2" value="15.982967438166495" />
-      <entry key="H4" value="16.080590052426267" />
-      <entry key="D1" value="19.773862230546076" />
-      <entry key="W1" value="23.185577308282223" />
+      <entry key="MS100" value="1.0446832828332877" />
+      <entry key="MS500" value="2.508057445335757" />
+      <entry key="S2" value="6.634287335804595" />
+      <entry key="S5" value="11.271620837420164" />
+      <entry key="S10" value="16.480542537720936" />
+      <entry key="S30" value="26.808642740444423" />
+      <entry key="S60" value="31.90912088240519" />
+      <entry key="M2" value="35.15553668824668" />
+      <entry key="M5" value="37.38274739903869" />
+      <entry key="M10" value="38.17742510819162" />
+      <entry key="M15" value="38.44846249466967" />
+      <entry key="M30" value="38.722640245084165" />
+      <entry key="H1" value="38.860919897300235" />
+      <entry key="H2" value="38.93139496186234" />
+      <entry key="H4" value="39.0546885951292" />
+      <entry key="D1" value="42.768892971856836" />
+      <entry key="W1" value="46.184781493625785" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{

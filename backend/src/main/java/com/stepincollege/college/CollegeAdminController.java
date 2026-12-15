@@ -1,5 +1,7 @@
 package com.stepincollege.college;
 
+import com.stepincollege.auth.AuthService;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
@@ -25,13 +27,16 @@ import java.util.List;
 @RequestMapping("/api/v1/admin/colleges")
 public class CollegeAdminController {
     private final CollegeRepository colleges;
+    private final AuthService auth;
 
-    public CollegeAdminController(CollegeRepository colleges) {
+    public CollegeAdminController(CollegeRepository colleges, AuthService auth) {
         this.colleges = colleges;
+        this.auth = auth;
     }
 
     @GetMapping
-    public List<College> list() {
+    public List<College> list(HttpServletRequest request) {
+        auth.requireRole(request,"ADMIN");
         return colleges.findAll().stream()
                 .sorted(java.util.Comparator.comparing(College::getName, String.CASE_INSENSITIVE_ORDER))
                 .toList();
@@ -39,7 +44,8 @@ public class CollegeAdminController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public College create(@Valid @RequestBody CollegeDraft draft) {
+    public College create(@Valid @RequestBody CollegeDraft draft,HttpServletRequest request) {
+        auth.requireRole(request,"ADMIN");
         if (colleges.findBySlug(draft.slug().trim()).isPresent()) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "A college with this slug already exists");
         }
@@ -47,7 +53,8 @@ public class CollegeAdminController {
     }
 
     @PutMapping("/{id}")
-    public College update(@PathVariable long id, @Valid @RequestBody CollegeDraft draft) {
+    public College update(@PathVariable long id, @Valid @RequestBody CollegeDraft draft,HttpServletRequest request) {
+        auth.requireRole(request,"ADMIN");
         College college = colleges.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "College not found"));
         colleges.findBySlug(draft.slug().trim()).filter(existing -> !existing.getId().equals(id)).ifPresent(existing -> {
@@ -58,7 +65,8 @@ public class CollegeAdminController {
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void delete(@PathVariable long id) {
+    public void delete(@PathVariable long id,HttpServletRequest request) {
+        auth.requireRole(request,"ADMIN");
         College college = colleges.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "College not found"));
         college.setDeletedAt(Instant.now());

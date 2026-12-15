@@ -1,5 +1,7 @@
 package com.stepincollege.cms;
 
+import com.stepincollege.auth.AuthService;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.context.annotation.Profile;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -31,13 +33,16 @@ public class CmsMediaAdminController {
     );
 
     private final CmsMediaRepository media;
+    private final AuthService auth;
 
-    public CmsMediaAdminController(CmsMediaRepository media) {
+    public CmsMediaAdminController(CmsMediaRepository media,AuthService auth) {
         this.media = media;
+        this.auth=auth;
     }
 
     @PostMapping
-    public Map<String, String> upload(@RequestPart("file") MultipartFile file) throws IOException {
+    public Map<String, String> upload(@RequestPart("file") MultipartFile file,HttpServletRequest request) throws IOException {
+        auth.requireRole(request,"ADMIN");
         if (file.isEmpty()) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Choose an image to upload");
         if (file.getSize() > MAX_IMAGE_BYTES) throw new ResponseStatusException(HttpStatus.PAYLOAD_TOO_LARGE, "Images must be 5 MB or smaller");
         String contentType = file.getContentType();

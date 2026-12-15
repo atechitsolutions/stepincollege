@@ -14,6 +14,15 @@ spring:
   flyway:
     enabled: ${FLYWAY_ENABLED:true}
     locations: classpath:db/migration
+consultation:
+  free-seconds: ${CONSULTATION_FREE_SECONDS:180}
+platform:
+  commission-percent: ${PLATFORM_COMMISSION_PERCENT:30}
+payment:
+  razorpay:
+    key-id: ${RAZORPAY_KEY_ID:}
+    key-secret: ${RAZORPAY_KEY_SECRET:}
+    webhook-secret: ${RAZORPAY_WEBHOOK_SECRET:}
   servlet:
     multipart:
       max-file-size: 5MB

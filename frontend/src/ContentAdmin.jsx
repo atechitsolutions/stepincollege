@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ImagePlus, Plus, Save, Trash2, Upload, X } from 'lucide-react';
-import { apiRequest, notifyCmsUpdated } from './cms.js';
+import { apiRequest, canUseLocalFallback, clearLocalContent, hasLocalContent, notifyCmsUpdated, readLocalContent, writeLocalContent } from './cms.js';
+import localColleges from './data/colleges.json';
 
 const collegeTemplate = {
   name: '', slug: '', institutionType: 'College', ownership: '', city: '', district: '', state: '',
@@ -83,6 +84,20 @@ export function ContentAdmin({ api, defaults, sections, close }) {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [newField, setNewField] = useState('');
+  const [storageMode, setStorageMode] = useState('mysql');
+
+  function localItems(current) {
+    if (current === 'colleges') return readLocalContent('colleges', localColleges);
+    if (current === 'faculty') return [];
+    return readLocalContent(current, defaults[current] || []);
+  }
+
+  function saveLocally(current, rows) {
+    writeLocalContent(current, rows);
+    setStorageMode('browser');
+    setItems(rows);
+    setError('API unavailable. Changes are saved in this browser until MySQL is available.');
+  }
 
   const sectionName = useMemo(() => sections.find(([key]) => key === section)?.[1] || section, [section, sections]);
 
@@ -114,13 +129,21 @@ export function ContentAdmin({ api, defaults, sections, close }) {
     }
     const url = current === 'colleges'
       ? `${api}/admin/colleges`
-      : `${api}/admin/content/${encodeURIComponent(current)}`;
+      : current === 'faculty' ? `${api}/admin/faculty` : `${api}/admin/content/${encodeURIComponent(current)}`;
     try {
       const result = await apiRequest(url);
-      setItems(result);
+      if (hasLocalContent(current)) {
+        setStorageMode('browser');
+        setItems(localItems(current));
+        setError('Browser-saved changes are active for this section.');
+      } else {
+        setStorageMode('mysql');
+        setItems(result);
+      }
     } catch (loadError) {
-      setError(displayError(loadError));
-      setItems([]);
+      setStorageMode('browser');
+      setError('API unavailable. Showing browser-saved content.');
+      setItems(localItems(current));
       setRequests([]);
     }
   }
@@ -136,9 +159,8 @@ export function ContentAdmin({ api, defaults, sections, close }) {
         notifyCmsUpdated();
         loadSection('colleges');
       }
-    }).catch((bootstrapError) => {
+    }).catch(() => {
       if (active) {
-        setError(displayError(bootstrapError));
         loadSection('colleges');
       }
     });
@@ -236,18 +258,40 @@ export function ContentAdmin({ api, defaults, sections, close }) {
         if (!payload.slug.trim()) throw new Error('Slug is required.');
         const method = selected.creating ? 'POST' : 'PUT';
         const url = selected.creating ? `${api}/admin/colleges` : `${api}/admin/colleges/${selected.id}`;
-        await apiRequest(url, { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        try {
+          await apiRequest(url, { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+          clearLocalContent(section);
+          setStorageMode('mysql');
+        } catch (saveError) {
+          if (!canUseLocalFallback(saveError)) throw saveError;
+          const rows = localItems(section);
+          const saved = selected.creating
+            ? [...rows, { ...payload, id: `local-${crypto.randomUUID()}`, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() }]
+            : rows.map((item) => String(item.id) === String(selected.id) ? { ...item, ...payload, updatedAt: new Date().toISOString() } : item);
+          saveLocally(section, saved);
+        }
       } else {
         const payload = { ...draft, data: parsedDraftData() };
         if (!payload.slug.trim() || !payload.title.trim()) throw new Error('Title and slug are required.');
         const method = selected.creating ? 'POST' : 'PUT';
         const url = selected.creating ? `${api}/admin/content/${section}` : `${api}/admin/content/${section}/${selected.id}`;
-        await apiRequest(url, { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        try {
+          await apiRequest(url, { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+          clearLocalContent(section);
+          setStorageMode('mysql');
+        } catch (saveError) {
+          if (!canUseLocalFallback(saveError)) throw saveError;
+          const rows = localItems(section);
+          const saved = selected.creating
+            ? [...rows, { ...payload, id: `local-${crypto.randomUUID()}`, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() }]
+            : rows.map((item) => String(item.id) === String(selected.id) ? { ...item, ...payload, updatedAt: new Date().toISOString() } : item);
+          saveLocally(section, saved);
+        }
       }
       setSelected(null);
       setDraft(null);
       notifyCmsUpdated();
-      await loadSection();
+      if (storageMode === 'mysql') await loadSection();
     } catch (saveError) {
       setError(displayError(saveError));
     } finally {
@@ -263,9 +307,16 @@ export function ContentAdmin({ api, defaults, sections, close }) {
       const url = section === 'colleges'
         ? `${api}/admin/colleges/${item.id}`
         : `${api}/admin/content/${section}/${item.id}`;
-      await apiRequest(url, { method: 'DELETE' });
-      notifyCmsUpdated();
-      await loadSection();
+      try {
+        await apiRequest(url, { method: 'DELETE' });
+        clearLocalContent(section);
+        notifyCmsUpdated();
+        setStorageMode('mysql');
+        await loadSection();
+      } catch (deleteError) {
+        if (!canUseLocalFallback(deleteError)) throw deleteError;
+        saveLocally(section, localItems(section).filter((row) => String(row.id) !== String(item.id)));
+      }
     } catch (deleteError) {
       setError(displayError(deleteError));
     }
@@ -290,6 +341,21 @@ export function ContentAdmin({ api, defaults, sections, close }) {
     } finally {
       setBusy(false);
     }
+  }
+
+  async function updateFacultyStatus(item, status) {
+    setBusy(true);
+    setError('');
+    try {
+      await apiRequest(`${api}/admin/faculty/${item.id}/status`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status, notes: item.verificationNotes || '' }),
+      });
+      await loadSection('faculty');
+      notifyCmsUpdated();
+    } catch (statusError) {
+      setError(displayError(statusError));
+    } finally { setBusy(false); }
   }
 
   async function deleteRequest(request) {
@@ -337,7 +403,7 @@ export function ContentAdmin({ api, defaults, sections, close }) {
         <button type="button" className="portal-close" onClick={close} aria-label="Close admin"><X /></button>
         <div className="eyebrow">LOCAL MYSQL CONTENT WORKSPACE</div>
         <h2 id="cms-admin-title">Manage public content</h2>
-        <p className="cms-admin-intro">Changes are saved to MySQL. Uploaded images are stored in the database.</p>
+        <p className="cms-admin-intro">{storageMode === 'mysql' ? 'Changes are saved to MySQL. Uploaded images are stored in the database.' : 'Local mode: changes are saved in this browser until the API and MySQL are available.'}</p>
         <nav className="admin-tabs cms-tabs" aria-label="Content sections">
           {[['colleges', 'Colleges'], ...sections, ['requests', 'Guidance requests']].map(([key, label]) => (
             <button type="button" className={section === key ? 'selected' : ''} onClick={() => { setSection(key); setSelected(null); setDraft(null); }} key={key}>{label}</button>
@@ -361,17 +427,23 @@ export function ContentAdmin({ api, defaults, sections, close }) {
           </div>
         ) : (
           <>
-            <div className="cms-list-heading"><h3>{sectionName}</h3><button type="button" className="button button-blue" onClick={startCreate}><Plus size={15} /> Add item</button></div>
+            <div className="cms-list-heading"><h3>{sectionName}</h3>{section !== 'faculty' && <button type="button" className="button button-blue" onClick={startCreate}><Plus size={15} /> Add item</button>}</div>
             <div className="admin-list cms-record-list">
               {items.map((item) => {
-                const title = section === 'colleges' ? item.name : item.title;
-                const subtitle = section === 'colleges' ? `${item.city || ''}, ${item.state || ''}${item.deletedAt ? ' · archived' : ''}` : `${item.slug}${item.published ? '' : ' · draft'}`;
+                const title = section === 'colleges' || section === 'faculty' ? item.name : item.title;
+                const subtitle = section === 'colleges' ? `${item.city || ''}, ${item.state || ''}${item.deletedAt ? ' · archived' : ''}` : section === 'faculty' ? `${item.institutionName} · ${item.department} · ₹${(item.consultationRatePaise / 100).toFixed(0)}/15m · ${item.verificationStatus}` : `${item.slug}${item.published ? '' : ' · draft'}`;
                 return (
                   <article key={item.id} className="cms-record">
                     <div className="cms-record-details"><b>{title}</b><span>{subtitle}</span></div>
                     {section === 'colleges' && item.campusImageUrl && <img className="cms-record-image" src={item.campusImageUrl} alt="" />}
-                    <button type="button" onClick={() => startEdit(item)}>Edit</button>
-                    <button type="button" className="cms-delete-button" onClick={() => remove(item)} aria-label={`Delete ${title}`}><Trash2 size={15} /></button>
+                    {section === 'faculty' ? <>
+                      {item.verificationStatus !== 'APPROVED' && <button type="button" disabled={busy} onClick={() => updateFacultyStatus(item, 'APPROVED')}>Approve</button>}
+                      {item.verificationStatus === 'PENDING' && <button type="button" disabled={busy} onClick={() => updateFacultyStatus(item, 'UNDER_REVIEW')}>Review</button>}
+                      {item.verificationStatus !== 'REJECTED' && <button type="button" disabled={busy} onClick={() => updateFacultyStatus(item, 'REJECTED')}>Reject</button>}
+                    </> : <>
+                      <button type="button" onClick={() => startEdit(item)}>Edit</button>
+                      <button type="button" className="cms-delete-button" onClick={() => remove(item)} aria-label={`Delete ${title}`}><Trash2 size={15} /></button>
+                    </>}
                   </article>
                 );
               })}

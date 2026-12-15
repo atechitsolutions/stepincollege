@@ -1,7 +1,9 @@
 package com.stepincollege.enquiry;
 
+import com.stepincollege.auth.AuthService;
 import com.stepincollege.college.College;
 import com.stepincollege.college.CollegeRepository;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -28,19 +30,23 @@ import java.util.List;
 public class EnquiryAdminController {
     private final EnquiryRepository enquiries;
     private final CollegeRepository colleges;
+    private final AuthService auth;
 
-    public EnquiryAdminController(EnquiryRepository enquiries, CollegeRepository colleges) {
+    public EnquiryAdminController(EnquiryRepository enquiries, CollegeRepository colleges,AuthService auth) {
         this.enquiries = enquiries;
         this.colleges = colleges;
+        this.auth=auth;
     }
 
     @GetMapping
-    public List<Enquiry> list() {
+    public List<Enquiry> list(HttpServletRequest request) {
+        auth.requireRole(request,"ADMIN");
         return enquiries.findAllByOrderByCreatedAtDesc();
     }
 
     @PutMapping("/{id}")
-    public Enquiry update(@PathVariable long id, @Valid @RequestBody EnquiryDraft draft) {
+    public Enquiry update(@PathVariable long id, @Valid @RequestBody EnquiryDraft draft,HttpServletRequest request) {
+        auth.requireRole(request,"ADMIN");
         Enquiry enquiry = enquiries.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Enquiry not found"));
         College college = colleges.findById(draft.collegeId())
@@ -53,7 +59,8 @@ public class EnquiryAdminController {
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void delete(@PathVariable long id) {
+    public void delete(@PathVariable long id,HttpServletRequest request) {
+        auth.requireRole(request,"ADMIN");
         if (!enquiries.existsById(id)) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Enquiry not found");
         enquiries.deleteById(id);
     }

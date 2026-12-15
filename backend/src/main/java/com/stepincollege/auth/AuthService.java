@@ -20,6 +20,7 @@ import java.util.HexFormat;
 import java.util.Locale;
 import javax.crypto.SecretKeyFactory;
 import javax.crypto.spec.PBEKeySpec;
+import org.springframework.jdbc.core.JdbcTemplate;
 
 @Service
 public class AuthService {
@@ -28,14 +29,39 @@ public class AuthService {
     private final UserAccountRepository users;
     private final AuthSessionRepository sessions;
     private final StudentProfileRepository profiles;
+    private final JdbcTemplate jdbc;
     private static final int PASSWORD_ITERATIONS = 210_000;
     private static final int PASSWORD_KEY_BITS = 256;
     private final SecureRandom random = new SecureRandom();
 
-    public AuthService(UserAccountRepository users, AuthSessionRepository sessions, StudentProfileRepository profiles) {
+    public AuthService(UserAccountRepository users, AuthSessionRepository sessions, StudentProfileRepository profiles, JdbcTemplate jdbc) {
         this.users = users;
         this.sessions = sessions;
         this.profiles = profiles;
+        this.jdbc = jdbc;
+    }
+
+    @Transactional
+    public Long registerFaculty(String fullName, String email, String phone, String password,
+                                HttpServletRequest request, HttpServletResponse response) {
+        String normalizedEmail = normalizeEmail(email);
+        if (users.existsByEmail(normalizedEmail)) throw new ResponseStatusException(HttpStatus.CONFLICT, "email_already_registered");
+        UserAccount user = users.saveAndFlush(new UserAccount(normalizedEmail, hashPassword(password), fullName.trim()));
+        Integer roleId = jdbc.queryForObject("SELECT id FROM roles WHERE code='FACULTY'", Integer.class);
+        jdbc.update("INSERT INTO user_roles(user_id, role_id) VALUES (?, ?)", user.getId(), roleId);
+        issueSession(user, request, response);
+        return user.getId();
+    }
+
+    @Transactional(readOnly = true)
+    public Long requireUserId(HttpServletRequest request) { return userForCookie(request).getId(); }
+
+    @Transactional(readOnly = true)
+    public Long requireRole(HttpServletRequest request, String roleCode) {
+        Long userId = userForCookie(request).getId();
+        Integer assigned = jdbc.queryForObject("SELECT COUNT(*) FROM user_roles ur JOIN roles r ON r.id=ur.role_id WHERE ur.user_id=? AND r.code=?", Integer.class, userId, roleCode);
+        if (assigned == null || assigned == 0) throw new ResponseStatusException(HttpStatus.FORBIDDEN, "role_required");
+        return userId;
     }
 
     @Transactional
@@ -46,6 +72,8 @@ public class AuthService {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "email_already_registered");
         }
         UserAccount user = users.saveAndFlush(new UserAccount(normalizedEmail, hashPassword(password), fullName.trim()));
+        Integer roleId = jdbc.queryForObject("SELECT id FROM roles WHERE code='STUDENT'", Integer.class);
+        jdbc.update("INSERT INTO user_roles(user_id, role_id) VALUES (?, ?)", user.getId(), roleId);
         profiles.save(new StudentProfile(user.getId(), goal == null ? null : goal.trim()));
         issueSession(user, request, response);
         return account(user);
@@ -92,7 +120,8 @@ public class AuthService {
 
     private AccountResponse account(UserAccount user) {
         String goal = profiles.findById(user.getId()).map(StudentProfile::getPreferredFields).orElse("");
-        return new AccountResponse(user.getId(), user.getFullName(), user.getEmail(), goal);
+        var roles = jdbc.queryForList("SELECT r.code FROM user_roles ur JOIN roles r ON r.id=ur.role_id WHERE ur.user_id=? ORDER BY r.code", String.class, user.getId());
+        return new AccountResponse(user.getId(), user.getFullName(), user.getEmail(), goal, roles);
     }
 
     private void issueSession(UserAccount user, HttpServletRequest request, HttpServletResponse response) {
@@ -164,5 +193,5 @@ public class AuthService {
         }
     }
 
-    public record AccountResponse(Long id, String name, String email, String goal) {}
+    public record AccountResponse(Long id, String name, String email, String goal, java.util.List<String> roles) {}
 }

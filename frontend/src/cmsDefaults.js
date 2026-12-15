@@ -1,6 +1,6 @@
 import { brandingCaseStudy, brandingMetrics, brandingServices, pricingPlans } from './brandingData.js';
 import { newsArticles, newsCategories, scholarshipUpdates, upcomingUpdates } from './newsData.js';
-import { basePaths, sampleFaculty } from './PlatformExperience.jsx';
+import { basePaths } from './PlatformExperience.jsx';
 import { defaultCourseCards, defaultSiteCopy } from './siteContentData.js';
 
 const records = (items) => items.map((item, index) => {
@@ -21,7 +21,8 @@ export const cmsDefaults = {
     data: { intro, steps, source },
     sortOrder: index,
   }))),
-  faculty: records(sampleFaculty.map((item) => ({ ...item, slug: item.id, title: item.name }))),
+  // Faculty are real user-submitted records. Never seed fictional faculty into MySQL.
+  faculty: [],
   experts: records([
     { slug: 'mohit-mangal', title: 'Mohit Mangal', data: { name: 'Mohit Mangal', role: 'Career counsellor', city: 'Ahmedabad', description: 'Career choices, aptitude and post-school pathways.', imageUrl: 'https://iquefoundation.org/images/mohit-mangal-n.jpg', profileUrl: 'https://new.mohitmangal.com/' } },
     { slug: 'anjana-kanwal', title: 'Dr. Anjana Kanwal', data: { name: 'Dr. Anjana Kanwal', role: 'Career counsellor', city: 'Bengaluru', description: 'Career assessments and one-to-one course and career guidance.', imageUrl: 'https://www.edumilestones.com/create_channel/createpage/counsellor_images/trails1.jpg', profileUrl: 'https://trails-careerguidance.in/about/' } },
