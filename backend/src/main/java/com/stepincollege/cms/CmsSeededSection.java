@@ -22,4 +22,6 @@ public class CmsSeededSection {
     public CmsSeededSection(String section) {
         this.section = section;
     }
+
+    public String getSection() { return section; }
 }

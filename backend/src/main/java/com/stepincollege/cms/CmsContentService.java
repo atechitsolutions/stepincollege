@@ -44,6 +44,11 @@ public class CmsContentService {
                 .stream().map(this::toItem).toList();
     }
 
+    @Transactional(readOnly = true)
+    public List<String> seededSections() {
+        return seededSections.findAll().stream().map(CmsSeededSection::getSection).sorted().toList();
+    }
+
     @Transactional
     public ContentItem create(String section, ContentDraft draft) {
         validateSection(section);
