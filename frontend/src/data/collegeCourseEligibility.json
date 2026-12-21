@@ -1,0 +1,2660 @@
+[
+  {
+    "Institution": "University of Rajasthan",
+    "Course": "BBA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (usually any stream)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "University of Rajasthan",
+    "Course": "BCA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (some require Maths)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "University of Rajasthan",
+    "Course": "BA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "University of Rajasthan",
+    "Course": "B.Com",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "University of Rajasthan",
+    "Course": "B.Sc",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (Science subjects)",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "MNIT Jaipur",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 PCM; 75% (65% SC/ST/PwD) or top-20 percentile",
+    "Entrance": "JEE Main (JoSAA)"
+  },
+  {
+    "Institution": "MNIT Jaipur",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "Dr. Bhim Rao Ambedkar Law University",
+    "Course": "LLB",
+    "General eligibility (not institute cutoff)": "5-year: Class 12 with 45% (40% SC/ST). 3-year: bachelor's degree",
+    "Entrance": "CLAT / university test / merit"
+  },
+  {
+    "Institution": "IIS (Deemed) University",
+    "Course": "BBA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (usually any stream)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "IIS (Deemed) University",
+    "Course": "BCA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (some require Maths)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "IIS (Deemed) University",
+    "Course": "BA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "IIS (Deemed) University",
+    "Course": "B.Com",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "IIS (Deemed) University",
+    "Course": "B.Sc",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (Science subjects)",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "IIS (Deemed) University",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "IIS (Deemed) University",
+    "Course": "MCA",
+    "General eligibility (not institute cutoff)": "BCA or CS degree, or BSc/BCom/BA with Maths at 10+2 or graduation; commonly 50% (45% reserved)",
+    "Entrance": "NIMCET / CUET PG / institute test"
+  },
+  {
+    "Institution": "IIS (Deemed) University",
+    "Course": "B.Des",
+    "General eligibility (not institute cutoff)": "Class 12 (stream rules vary)",
+    "Entrance": "UCEED / NID / institute design test"
+  },
+  {
+    "Institution": "Manipal University Jaipur",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry, Maths; minimum % varies",
+    "Entrance": "JEE Main / state counselling / institute test"
+  },
+  {
+    "Institution": "Manipal University Jaipur",
+    "Course": "BBA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (usually any stream)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "Manipal University Jaipur",
+    "Course": "BCA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (some require Maths)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "Manipal University Jaipur",
+    "Course": "BA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Manipal University Jaipur",
+    "Course": "B.Com",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Manipal University Jaipur",
+    "Course": "B.Sc",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (Science subjects)",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Manipal University Jaipur",
+    "Course": "LLB",
+    "General eligibility (not institute cutoff)": "5-year: Class 12 with 45% (40% SC/ST). 3-year: bachelor's degree",
+    "Entrance": "CLAT / university test / merit"
+  },
+  {
+    "Institution": "Manipal University Jaipur",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "Manipal University Jaipur",
+    "Course": "MCA",
+    "General eligibility (not institute cutoff)": "BCA or CS degree, or BSc/BCom/BA with Maths at 10+2 or graduation; commonly 50% (45% reserved)",
+    "Entrance": "NIMCET / CUET PG / institute test"
+  },
+  {
+    "Institution": "Manipal University Jaipur",
+    "Course": "B.Des",
+    "General eligibility (not institute cutoff)": "Class 12 (stream rules vary)",
+    "Entrance": "UCEED / NID / institute design test"
+  },
+  {
+    "Institution": "Manipal University Jaipur",
+    "Course": "B.Pharm",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry and Maths or Biology; minimum % varies",
+    "Entrance": "State counselling / institute test"
+  },
+  {
+    "Institution": "LNMIIT",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry, Maths; minimum % varies",
+    "Entrance": "JEE Main / state counselling / institute test"
+  },
+  {
+    "Institution": "LNMIIT",
+    "Course": "B.Sc",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (Science subjects)",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "LNMIIT",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "JK Lakshmipat University",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry, Maths; minimum % varies",
+    "Entrance": "JEE Main / state counselling / institute test"
+  },
+  {
+    "Institution": "JK Lakshmipat University",
+    "Course": "BBA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (usually any stream)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "JK Lakshmipat University",
+    "Course": "LLB",
+    "General eligibility (not institute cutoff)": "5-year: Class 12 with 45% (40% SC/ST). 3-year: bachelor's degree",
+    "Entrance": "CLAT / university test / merit"
+  },
+  {
+    "Institution": "JK Lakshmipat University",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "JK Lakshmipat University",
+    "Course": "B.Des",
+    "General eligibility (not institute cutoff)": "Class 12 (stream rules vary)",
+    "Entrance": "UCEED / NID / institute design test"
+  },
+  {
+    "Institution": "JECRC University",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry, Maths; minimum % varies",
+    "Entrance": "JEE Main / state counselling / institute test"
+  },
+  {
+    "Institution": "JECRC University",
+    "Course": "BBA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (usually any stream)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "JECRC University",
+    "Course": "BCA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (some require Maths)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "JECRC University",
+    "Course": "BA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "JECRC University",
+    "Course": "B.Com",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "JECRC University",
+    "Course": "B.Sc",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (Science subjects)",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "JECRC University",
+    "Course": "LLB",
+    "General eligibility (not institute cutoff)": "5-year: Class 12 with 45% (40% SC/ST). 3-year: bachelor's degree",
+    "Entrance": "CLAT / university test / merit"
+  },
+  {
+    "Institution": "JECRC University",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "JECRC University",
+    "Course": "MCA",
+    "General eligibility (not institute cutoff)": "BCA or CS degree, or BSc/BCom/BA with Maths at 10+2 or graduation; commonly 50% (45% reserved)",
+    "Entrance": "NIMCET / CUET PG / institute test"
+  },
+  {
+    "Institution": "JECRC University",
+    "Course": "B.Des",
+    "General eligibility (not institute cutoff)": "Class 12 (stream rules vary)",
+    "Entrance": "UCEED / NID / institute design test"
+  },
+  {
+    "Institution": "Poornima University",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry, Maths; minimum % varies",
+    "Entrance": "JEE Main / state counselling / institute test"
+  },
+  {
+    "Institution": "Poornima University",
+    "Course": "BBA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (usually any stream)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "Poornima University",
+    "Course": "BCA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (some require Maths)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "Poornima University",
+    "Course": "BA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Poornima University",
+    "Course": "B.Com",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Poornima University",
+    "Course": "B.Sc",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (Science subjects)",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Poornima University",
+    "Course": "LLB",
+    "General eligibility (not institute cutoff)": "5-year: Class 12 with 45% (40% SC/ST). 3-year: bachelor's degree",
+    "Entrance": "CLAT / university test / merit"
+  },
+  {
+    "Institution": "Poornima University",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "Poornima University",
+    "Course": "MCA",
+    "General eligibility (not institute cutoff)": "BCA or CS degree, or BSc/BCom/BA with Maths at 10+2 or graduation; commonly 50% (45% reserved)",
+    "Entrance": "NIMCET / CUET PG / institute test"
+  },
+  {
+    "Institution": "Poornima University",
+    "Course": "B.Des",
+    "General eligibility (not institute cutoff)": "Class 12 (stream rules vary)",
+    "Entrance": "UCEED / NID / institute design test"
+  },
+  {
+    "Institution": "Amity University Rajasthan",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry, Maths; minimum % varies",
+    "Entrance": "JEE Main / state counselling / institute test"
+  },
+  {
+    "Institution": "Amity University Rajasthan",
+    "Course": "BBA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (usually any stream)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "Amity University Rajasthan",
+    "Course": "BCA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (some require Maths)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "Amity University Rajasthan",
+    "Course": "BA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Amity University Rajasthan",
+    "Course": "B.Com",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Amity University Rajasthan",
+    "Course": "B.Sc",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (Science subjects)",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Amity University Rajasthan",
+    "Course": "LLB",
+    "General eligibility (not institute cutoff)": "5-year: Class 12 with 45% (40% SC/ST). 3-year: bachelor's degree",
+    "Entrance": "CLAT / university test / merit"
+  },
+  {
+    "Institution": "Amity University Rajasthan",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "Amity University Rajasthan",
+    "Course": "MCA",
+    "General eligibility (not institute cutoff)": "BCA or CS degree, or BSc/BCom/BA with Maths at 10+2 or graduation; commonly 50% (45% reserved)",
+    "Entrance": "NIMCET / CUET PG / institute test"
+  },
+  {
+    "Institution": "Amity University Rajasthan",
+    "Course": "B.Des",
+    "General eligibility (not institute cutoff)": "Class 12 (stream rules vary)",
+    "Entrance": "UCEED / NID / institute design test"
+  },
+  {
+    "Institution": "Amity University Rajasthan",
+    "Course": "B.Pharm",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry and Maths or Biology; minimum % varies",
+    "Entrance": "State counselling / institute test"
+  },
+  {
+    "Institution": "Vivekananda Global University",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry, Maths; minimum % varies",
+    "Entrance": "JEE Main / state counselling / institute test"
+  },
+  {
+    "Institution": "Vivekananda Global University",
+    "Course": "BBA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (usually any stream)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "Vivekananda Global University",
+    "Course": "BCA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (some require Maths)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "Vivekananda Global University",
+    "Course": "BA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Vivekananda Global University",
+    "Course": "B.Com",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Vivekananda Global University",
+    "Course": "B.Sc",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (Science subjects)",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Vivekananda Global University",
+    "Course": "LLB",
+    "General eligibility (not institute cutoff)": "5-year: Class 12 with 45% (40% SC/ST). 3-year: bachelor's degree",
+    "Entrance": "CLAT / university test / merit"
+  },
+  {
+    "Institution": "Vivekananda Global University",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "Vivekananda Global University",
+    "Course": "MCA",
+    "General eligibility (not institute cutoff)": "BCA or CS degree, or BSc/BCom/BA with Maths at 10+2 or graduation; commonly 50% (45% reserved)",
+    "Entrance": "NIMCET / CUET PG / institute test"
+  },
+  {
+    "Institution": "Vivekananda Global University",
+    "Course": "B.Des",
+    "General eligibility (not institute cutoff)": "Class 12 (stream rules vary)",
+    "Entrance": "UCEED / NID / institute design test"
+  },
+  {
+    "Institution": "Jaipur National University",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry, Maths; minimum % varies",
+    "Entrance": "JEE Main / state counselling / institute test"
+  },
+  {
+    "Institution": "Jaipur National University",
+    "Course": "BBA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (usually any stream)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "Jaipur National University",
+    "Course": "BCA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (some require Maths)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "Jaipur National University",
+    "Course": "BA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Jaipur National University",
+    "Course": "B.Com",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Jaipur National University",
+    "Course": "B.Sc",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (Science subjects)",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Jaipur National University",
+    "Course": "LLB",
+    "General eligibility (not institute cutoff)": "5-year: Class 12 with 45% (40% SC/ST). 3-year: bachelor's degree",
+    "Entrance": "CLAT / university test / merit"
+  },
+  {
+    "Institution": "Jaipur National University",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "Jaipur National University",
+    "Course": "MCA",
+    "General eligibility (not institute cutoff)": "BCA or CS degree, or BSc/BCom/BA with Maths at 10+2 or graduation; commonly 50% (45% reserved)",
+    "Entrance": "NIMCET / CUET PG / institute test"
+  },
+  {
+    "Institution": "Jaipur National University",
+    "Course": "B.Des",
+    "General eligibility (not institute cutoff)": "Class 12 (stream rules vary)",
+    "Entrance": "UCEED / NID / institute design test"
+  },
+  {
+    "Institution": "Suresh Gyan Vihar University",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry, Maths; minimum % varies",
+    "Entrance": "JEE Main / state counselling / institute test"
+  },
+  {
+    "Institution": "Suresh Gyan Vihar University",
+    "Course": "BBA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (usually any stream)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "Suresh Gyan Vihar University",
+    "Course": "BCA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (some require Maths)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "Suresh Gyan Vihar University",
+    "Course": "BA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Suresh Gyan Vihar University",
+    "Course": "B.Com",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Suresh Gyan Vihar University",
+    "Course": "B.Sc",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (Science subjects)",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Suresh Gyan Vihar University",
+    "Course": "LLB",
+    "General eligibility (not institute cutoff)": "5-year: Class 12 with 45% (40% SC/ST). 3-year: bachelor's degree",
+    "Entrance": "CLAT / university test / merit"
+  },
+  {
+    "Institution": "Suresh Gyan Vihar University",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "Suresh Gyan Vihar University",
+    "Course": "MCA",
+    "General eligibility (not institute cutoff)": "BCA or CS degree, or BSc/BCom/BA with Maths at 10+2 or graduation; commonly 50% (45% reserved)",
+    "Entrance": "NIMCET / CUET PG / institute test"
+  },
+  {
+    "Institution": "Suresh Gyan Vihar University",
+    "Course": "B.Des",
+    "General eligibility (not institute cutoff)": "Class 12 (stream rules vary)",
+    "Entrance": "UCEED / NID / institute design test"
+  },
+  {
+    "Institution": "Jagannath University",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry, Maths; minimum % varies",
+    "Entrance": "JEE Main / state counselling / institute test"
+  },
+  {
+    "Institution": "Jagannath University",
+    "Course": "BBA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (usually any stream)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "Jagannath University",
+    "Course": "BCA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (some require Maths)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "Jagannath University",
+    "Course": "BA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Jagannath University",
+    "Course": "B.Com",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Jagannath University",
+    "Course": "B.Sc",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (Science subjects)",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Jagannath University",
+    "Course": "LLB",
+    "General eligibility (not institute cutoff)": "5-year: Class 12 with 45% (40% SC/ST). 3-year: bachelor's degree",
+    "Entrance": "CLAT / university test / merit"
+  },
+  {
+    "Institution": "Jagannath University",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "Jagannath University",
+    "Course": "MCA",
+    "General eligibility (not institute cutoff)": "BCA or CS degree, or BSc/BCom/BA with Maths at 10+2 or graduation; commonly 50% (45% reserved)",
+    "Entrance": "NIMCET / CUET PG / institute test"
+  },
+  {
+    "Institution": "Jagannath University",
+    "Course": "B.Des",
+    "General eligibility (not institute cutoff)": "Class 12 (stream rules vary)",
+    "Entrance": "UCEED / NID / institute design test"
+  },
+  {
+    "Institution": "Anand International College of Engineering",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry, Maths; minimum % varies",
+    "Entrance": "JEE Main / state counselling / institute test"
+  },
+  {
+    "Institution": "SKIT",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry, Maths; minimum % varies",
+    "Entrance": "JEE Main / state counselling / institute test"
+  },
+  {
+    "Institution": "SKIT",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "SKIT",
+    "Course": "MCA",
+    "General eligibility (not institute cutoff)": "BCA or CS degree, or BSc/BCom/BA with Maths at 10+2 or graduation; commonly 50% (45% reserved)",
+    "Entrance": "NIMCET / CUET PG / institute test"
+  },
+  {
+    "Institution": "JECRC Foundation",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry, Maths; minimum % varies",
+    "Entrance": "JEE Main / state counselling / institute test"
+  },
+  {
+    "Institution": "JECRC Foundation",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "JECRC Foundation",
+    "Course": "MCA",
+    "General eligibility (not institute cutoff)": "BCA or CS degree, or BSc/BCom/BA with Maths at 10+2 or graduation; commonly 50% (45% reserved)",
+    "Entrance": "NIMCET / CUET PG / institute test"
+  },
+  {
+    "Institution": "Poornima College of Engineering",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry, Maths; minimum % varies",
+    "Entrance": "JEE Main / state counselling / institute test"
+  },
+  {
+    "Institution": "Arya College of Engineering and IT",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry, Maths; minimum % varies",
+    "Entrance": "JEE Main / state counselling / institute test"
+  },
+  {
+    "Institution": "Arya College of Engineering and IT",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "Arya College of Engineering and IT",
+    "Course": "MCA",
+    "General eligibility (not institute cutoff)": "BCA or CS degree, or BSc/BCom/BA with Maths at 10+2 or graduation; commonly 50% (45% reserved)",
+    "Entrance": "NIMCET / CUET PG / institute test"
+  },
+  {
+    "Institution": "Global Institute of Technology",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry, Maths; minimum % varies",
+    "Entrance": "JEE Main / state counselling / institute test"
+  },
+  {
+    "Institution": "JECRC Kukas",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry, Maths; minimum % varies",
+    "Entrance": "JEE Main / state counselling / institute test"
+  },
+  {
+    "Institution": "JECRC Kukas",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "JECRC Kukas",
+    "Course": "MCA",
+    "General eligibility (not institute cutoff)": "BCA or CS degree, or BSc/BCom/BA with Maths at 10+2 or graduation; commonly 50% (45% reserved)",
+    "Entrance": "NIMCET / CUET PG / institute test"
+  },
+  {
+    "Institution": "JIET",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry, Maths; minimum % varies",
+    "Entrance": "JEE Main / state counselling / institute test"
+  },
+  {
+    "Institution": "JIET",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "JIET",
+    "Course": "MCA",
+    "General eligibility (not institute cutoff)": "BCA or CS degree, or BSc/BCom/BA with Maths at 10+2 or graduation; commonly 50% (45% reserved)",
+    "Entrance": "NIMCET / CUET PG / institute test"
+  },
+  {
+    "Institution": "RIET",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry, Maths; minimum % varies",
+    "Entrance": "JEE Main / state counselling / institute test"
+  },
+  {
+    "Institution": "RIET",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "RIET",
+    "Course": "MCA",
+    "General eligibility (not institute cutoff)": "BCA or CS degree, or BSc/BCom/BA with Maths at 10+2 or graduation; commonly 50% (45% reserved)",
+    "Entrance": "NIMCET / CUET PG / institute test"
+  },
+  {
+    "Institution": "RCERT",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry, Maths; minimum % varies",
+    "Entrance": "JEE Main / state counselling / institute test"
+  },
+  {
+    "Institution": "Maharishi Arvind Institute of Engineering and Technology",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry, Maths; minimum % varies",
+    "Entrance": "JEE Main / state counselling / institute test"
+  },
+  {
+    "Institution": "Maharishi Arvind Institute of Engineering and Technology",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "Maharishi Arvind Institute of Engineering and Technology",
+    "Course": "MCA",
+    "General eligibility (not institute cutoff)": "BCA or CS degree, or BSc/BCom/BA with Maths at 10+2 or graduation; commonly 50% (45% reserved)",
+    "Entrance": "NIMCET / CUET PG / institute test"
+  },
+  {
+    "Institution": "Rajasthan College of Engineering for Women",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry, Maths; minimum % varies",
+    "Entrance": "JEE Main / state counselling / institute test"
+  },
+  {
+    "Institution": "Kautilya Institute of Technology and Engineering",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry, Maths; minimum % varies",
+    "Entrance": "JEE Main / state counselling / institute test"
+  },
+  {
+    "Institution": "SMS Medical College",
+    "Course": "MBBS",
+    "General eligibility (not institute cutoff)": "10+2 with PCB + English; PCB 50% (General), 40% (SC/ST/OBC); age 17 by 31 Dec of admission year",
+    "Entrance": "NEET UG"
+  },
+  {
+    "Institution": "Mahatma Gandhi Medical College",
+    "Course": "MBBS",
+    "General eligibility (not institute cutoff)": "10+2 with PCB + English; PCB 50% (General), 40% (SC/ST/OBC); age 17 by 31 Dec of admission year",
+    "Entrance": "NEET UG"
+  },
+  {
+    "Institution": "NIMS Medical College",
+    "Course": "MBBS",
+    "General eligibility (not institute cutoff)": "10+2 with PCB + English; PCB 50% (General), 40% (SC/ST/OBC); age 17 by 31 Dec of admission year",
+    "Entrance": "NEET UG"
+  },
+  {
+    "Institution": "JNU Institute of Medical Sciences",
+    "Course": "MBBS",
+    "General eligibility (not institute cutoff)": "10+2 with PCB + English; PCB 50% (General), 40% (SC/ST/OBC); age 17 by 31 Dec of admission year",
+    "Entrance": "NEET UG"
+  },
+  {
+    "Institution": "Rajasthan College of Pharmacy",
+    "Course": "B.Pharm",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry and Maths or Biology; minimum % varies",
+    "Entrance": "State counselling / institute test"
+  },
+  {
+    "Institution": "Jaipur College of Pharmacy",
+    "Course": "B.Pharm",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry and Maths or Biology; minimum % varies",
+    "Entrance": "State counselling / institute test"
+  },
+  {
+    "Institution": "Maharishi Arvind Institute of Pharmacy",
+    "Course": "B.Pharm",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry and Maths or Biology; minimum % varies",
+    "Entrance": "State counselling / institute test"
+  },
+  {
+    "Institution": "Maharaja College",
+    "Course": "BCA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (some require Maths)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "Maharaja College",
+    "Course": "BA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Maharaja College",
+    "Course": "B.Sc",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (Science subjects)",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Maharani College",
+    "Course": "BBA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (usually any stream)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "Maharani College",
+    "Course": "BCA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (some require Maths)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "Maharani College",
+    "Course": "BA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Maharani College",
+    "Course": "B.Sc",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (Science subjects)",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Rajasthan College",
+    "Course": "BA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Commerce College",
+    "Course": "BBA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (usually any stream)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "Commerce College",
+    "Course": "BCA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (some require Maths)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "Commerce College",
+    "Course": "B.Com",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "St. Xavier's College",
+    "Course": "BBA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (usually any stream)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "St. Xavier's College",
+    "Course": "BCA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (some require Maths)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "St. Xavier's College",
+    "Course": "BA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "St. Xavier's College",
+    "Course": "B.Com",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "St. Xavier's College",
+    "Course": "B.Sc",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (Science subjects)",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "S.S. Jain Subodh PG College",
+    "Course": "BBA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (usually any stream)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "S.S. Jain Subodh PG College",
+    "Course": "BCA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (some require Maths)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "S.S. Jain Subodh PG College",
+    "Course": "BA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "S.S. Jain Subodh PG College",
+    "Course": "B.Com",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "S.S. Jain Subodh PG College",
+    "Course": "B.Sc",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (Science subjects)",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "S.S. Jain Subodh PG College",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "S.S. Jain Subodh PG College",
+    "Course": "MCA",
+    "General eligibility (not institute cutoff)": "BCA or CS degree, or BSc/BCom/BA with Maths at 10+2 or graduation; commonly 50% (45% reserved)",
+    "Entrance": "NIMCET / CUET PG / institute test"
+  },
+  {
+    "Institution": "Kanoria PG Mahila Mahavidyalaya",
+    "Course": "BBA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (usually any stream)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "Kanoria PG Mahila Mahavidyalaya",
+    "Course": "BCA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (some require Maths)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "Kanoria PG Mahila Mahavidyalaya",
+    "Course": "BA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Kanoria PG Mahila Mahavidyalaya",
+    "Course": "B.Com",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Kanoria PG Mahila Mahavidyalaya",
+    "Course": "B.Sc",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (Science subjects)",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Agrawal PG College",
+    "Course": "BBA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (usually any stream)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "Agrawal PG College",
+    "Course": "BCA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (some require Maths)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "Agrawal PG College",
+    "Course": "BA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Agrawal PG College",
+    "Course": "B.Com",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Agrawal PG College",
+    "Course": "B.Sc",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (Science subjects)",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Agrawal PG College",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "Arya PG College",
+    "Course": "BBA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (usually any stream)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "Arya PG College",
+    "Course": "BCA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (some require Maths)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "Arya PG College",
+    "Course": "BA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Arya PG College",
+    "Course": "B.Com",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Arya PG College",
+    "Course": "B.Sc",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (Science subjects)",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Arya PG College",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "Biyani Group of Colleges",
+    "Course": "BBA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (usually any stream)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "Biyani Group of Colleges",
+    "Course": "BCA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (some require Maths)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "Biyani Group of Colleges",
+    "Course": "BA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Biyani Group of Colleges",
+    "Course": "B.Com",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Biyani Group of Colleges",
+    "Course": "B.Sc",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (Science subjects)",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Biyani Group of Colleges",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "Jaipuria Institute of Management",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "IBS Jaipur",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "Poddar Institute of Management",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "Pearl Academy Jaipur",
+    "Course": "B.Des",
+    "General eligibility (not institute cutoff)": "Class 12 (stream rules vary)",
+    "Entrance": "UCEED / NID / institute design test"
+  },
+  {
+    "Institution": "IIT Madras",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 PCM; 75% (65% SC/ST/PwD) or top-20 percentile",
+    "Entrance": "JEE Advanced"
+  },
+  {
+    "Institution": "IIT Madras",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "IISc",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry, Maths; minimum % varies",
+    "Entrance": "JEE Advanced (confirm IISc criteria)"
+  },
+  {
+    "Institution": "IISc",
+    "Course": "B.Sc",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (Science subjects)",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "IIT Bombay",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 PCM; 75% (65% SC/ST/PwD) or top-20 percentile",
+    "Entrance": "JEE Advanced"
+  },
+  {
+    "Institution": "IIT Bombay",
+    "Course": "B.Sc",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (Science subjects)",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "IIT Bombay",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "IIT Bombay",
+    "Course": "B.Des",
+    "General eligibility (not institute cutoff)": "Class 12, any stream",
+    "Entrance": "UCEED"
+  },
+  {
+    "Institution": "IIT Delhi",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 PCM; 75% (65% SC/ST/PwD) or top-20 percentile",
+    "Entrance": "JEE Advanced"
+  },
+  {
+    "Institution": "IIT Delhi",
+    "Course": "B.Sc",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (Science subjects)",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "IIT Delhi",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "IIT Delhi",
+    "Course": "B.Des",
+    "General eligibility (not institute cutoff)": "Class 12, any stream",
+    "Entrance": "UCEED"
+  },
+  {
+    "Institution": "IIT Kanpur",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 PCM; 75% (65% SC/ST/PwD) or top-20 percentile",
+    "Entrance": "JEE Advanced"
+  },
+  {
+    "Institution": "IIT Kanpur",
+    "Course": "BA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "IIT Kanpur",
+    "Course": "B.Sc",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (Science subjects)",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "IIT Kanpur",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "IIT Kharagpur",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 PCM; 75% (65% SC/ST/PwD) or top-20 percentile",
+    "Entrance": "JEE Advanced"
+  },
+  {
+    "Institution": "IIT Kharagpur",
+    "Course": "B.Sc",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (Science subjects)",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "IIT Kharagpur",
+    "Course": "LLB",
+    "General eligibility (not institute cutoff)": "5-year: Class 12 with 45% (40% SC/ST). 3-year: bachelor's degree",
+    "Entrance": "CLAT / university test / merit"
+  },
+  {
+    "Institution": "IIT Kharagpur",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "IIT Roorkee",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 PCM; 75% (65% SC/ST/PwD) or top-20 percentile",
+    "Entrance": "JEE Advanced"
+  },
+  {
+    "Institution": "IIT Roorkee",
+    "Course": "B.Sc",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (Science subjects)",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "IIT Roorkee",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "IIT Roorkee",
+    "Course": "B.Des",
+    "General eligibility (not institute cutoff)": "Class 12 with Physics, Chemistry, Maths",
+    "Entrance": "UCEED / NID / institute design test"
+  },
+  {
+    "Institution": "AIIMS Delhi",
+    "Course": "MBBS",
+    "General eligibility (not institute cutoff)": "10+2 with PCB + English; PCB 50% (General), 40% (SC/ST/OBC); age 17 by 31 Dec of admission year",
+    "Entrance": "NEET UG"
+  },
+  {
+    "Institution": "Jawaharlal Nehru University",
+    "Course": "BBA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (usually any stream)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "Jawaharlal Nehru University",
+    "Course": "BA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Jawaharlal Nehru University",
+    "Course": "B.Com",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Jawaharlal Nehru University",
+    "Course": "B.Sc",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (Science subjects)",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Jawaharlal Nehru University",
+    "Course": "LLB",
+    "General eligibility (not institute cutoff)": "5-year: Class 12 with 45% (40% SC/ST). 3-year: bachelor's degree",
+    "Entrance": "CLAT / university test / merit"
+  },
+  {
+    "Institution": "Jawaharlal Nehru University",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "Banaras Hindu University",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry, Maths; minimum % varies",
+    "Entrance": "JEE Main / state counselling / institute test"
+  },
+  {
+    "Institution": "Banaras Hindu University",
+    "Course": "BBA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (usually any stream)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "Banaras Hindu University",
+    "Course": "BCA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (some require Maths)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "Banaras Hindu University",
+    "Course": "BA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Banaras Hindu University",
+    "Course": "B.Com",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Banaras Hindu University",
+    "Course": "B.Sc",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (Science subjects)",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Banaras Hindu University",
+    "Course": "MBBS",
+    "General eligibility (not institute cutoff)": "10+2 with PCB + English; PCB 50% (General), 40% (SC/ST/OBC); age 17 by 31 Dec of admission year",
+    "Entrance": "NEET UG"
+  },
+  {
+    "Institution": "Banaras Hindu University",
+    "Course": "LLB",
+    "General eligibility (not institute cutoff)": "5-year: Class 12 with 45% (40% SC/ST). 3-year: bachelor's degree",
+    "Entrance": "CLAT / university test / merit"
+  },
+  {
+    "Institution": "Banaras Hindu University",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "Banaras Hindu University",
+    "Course": "MCA",
+    "General eligibility (not institute cutoff)": "BCA or CS degree, or BSc/BCom/BA with Maths at 10+2 or graduation; commonly 50% (45% reserved)",
+    "Entrance": "NIMCET / CUET PG / institute test"
+  },
+  {
+    "Institution": "IIT Guwahati",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 PCM; 75% (65% SC/ST/PwD) or top-20 percentile",
+    "Entrance": "JEE Advanced"
+  },
+  {
+    "Institution": "IIT Guwahati",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "IIT Guwahati",
+    "Course": "B.Des",
+    "General eligibility (not institute cutoff)": "Class 12 with Physics, Chemistry, Maths",
+    "Entrance": "UCEED / NID / institute design test"
+  },
+  {
+    "Institution": "IIT Hyderabad",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 PCM; 75% (65% SC/ST/PwD) or top-20 percentile",
+    "Entrance": "JEE Advanced"
+  },
+  {
+    "Institution": "IIT Hyderabad",
+    "Course": "B.Sc",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (Science subjects)",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "IIT Hyderabad",
+    "Course": "B.Des",
+    "General eligibility (not institute cutoff)": "Class 12, any stream",
+    "Entrance": "UCEED"
+  },
+  {
+    "Institution": "Jamia Millia Islamia",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry, Maths; minimum % varies",
+    "Entrance": "JEE Main / state counselling / institute test"
+  },
+  {
+    "Institution": "Jamia Millia Islamia",
+    "Course": "BBA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (usually any stream)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "Jamia Millia Islamia",
+    "Course": "BCA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (some require Maths)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "Jamia Millia Islamia",
+    "Course": "BA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Jamia Millia Islamia",
+    "Course": "B.Com",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Jamia Millia Islamia",
+    "Course": "B.Sc",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (Science subjects)",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Jamia Millia Islamia",
+    "Course": "LLB",
+    "General eligibility (not institute cutoff)": "5-year: Class 12 with 45% (40% SC/ST). 3-year: bachelor's degree",
+    "Entrance": "CLAT / university test / merit"
+  },
+  {
+    "Institution": "Jamia Millia Islamia",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "Jamia Millia Islamia",
+    "Course": "MCA",
+    "General eligibility (not institute cutoff)": "BCA or CS degree, or BSc/BCom/BA with Maths at 10+2 or graduation; commonly 50% (45% reserved)",
+    "Entrance": "NIMCET / CUET PG / institute test"
+  },
+  {
+    "Institution": "MAHE",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry, Maths; minimum % varies",
+    "Entrance": "JEE Main / state counselling / institute test"
+  },
+  {
+    "Institution": "MAHE",
+    "Course": "BBA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (usually any stream)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "MAHE",
+    "Course": "BCA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (some require Maths)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "MAHE",
+    "Course": "BA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "MAHE",
+    "Course": "B.Com",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "MAHE",
+    "Course": "B.Sc",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (Science subjects)",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "MAHE",
+    "Course": "MBBS",
+    "General eligibility (not institute cutoff)": "10+2 with PCB + English; PCB 50% (General), 40% (SC/ST/OBC); age 17 by 31 Dec of admission year",
+    "Entrance": "NEET UG"
+  },
+  {
+    "Institution": "MAHE",
+    "Course": "LLB",
+    "General eligibility (not institute cutoff)": "5-year: Class 12 with 45% (40% SC/ST). 3-year: bachelor's degree",
+    "Entrance": "CLAT / university test / merit"
+  },
+  {
+    "Institution": "MAHE",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "MAHE",
+    "Course": "MCA",
+    "General eligibility (not institute cutoff)": "BCA or CS degree, or BSc/BCom/BA with Maths at 10+2 or graduation; commonly 50% (45% reserved)",
+    "Entrance": "NIMCET / CUET PG / institute test"
+  },
+  {
+    "Institution": "MAHE",
+    "Course": "B.Des",
+    "General eligibility (not institute cutoff)": "Class 12 (stream rules vary)",
+    "Entrance": "UCEED / NID / institute design test"
+  },
+  {
+    "Institution": "MAHE",
+    "Course": "B.Pharm",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry and Maths or Biology; minimum % varies",
+    "Entrance": "State counselling / institute test"
+  },
+  {
+    "Institution": "University of Delhi",
+    "Course": "BBA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (usually any stream)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "University of Delhi",
+    "Course": "BCA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (some require Maths)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "University of Delhi",
+    "Course": "BA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "University of Delhi",
+    "Course": "B.Com",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "University of Delhi",
+    "Course": "B.Sc",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (Science subjects)",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "University of Delhi",
+    "Course": "LLB",
+    "General eligibility (not institute cutoff)": "5-year: Class 12 with 45% (40% SC/ST). 3-year: bachelor's degree",
+    "Entrance": "CLAT / university test / merit"
+  },
+  {
+    "Institution": "University of Delhi",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "University of Delhi",
+    "Course": "MCA",
+    "General eligibility (not institute cutoff)": "BCA or CS degree, or BSc/BCom/BA with Maths at 10+2 or graduation; commonly 50% (45% reserved)",
+    "Entrance": "NIMCET / CUET PG / institute test"
+  },
+  {
+    "Institution": "BITS Pilani",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry, Maths; minimum % varies",
+    "Entrance": "JEE Main / state counselling / institute test"
+  },
+  {
+    "Institution": "BITS Pilani",
+    "Course": "B.Sc",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (Science subjects)",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "BITS Pilani",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "BITS Pilani",
+    "Course": "B.Pharm",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry and Maths or Biology; minimum % varies",
+    "Entrance": "State counselling / institute test"
+  },
+  {
+    "Institution": "Amrita Vishwa Vidyapeetham",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry, Maths; minimum % varies",
+    "Entrance": "JEE Main / state counselling / institute test"
+  },
+  {
+    "Institution": "Amrita Vishwa Vidyapeetham",
+    "Course": "BBA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (usually any stream)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "Amrita Vishwa Vidyapeetham",
+    "Course": "BCA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (some require Maths)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "Amrita Vishwa Vidyapeetham",
+    "Course": "BA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Amrita Vishwa Vidyapeetham",
+    "Course": "B.Com",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Amrita Vishwa Vidyapeetham",
+    "Course": "B.Sc",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (Science subjects)",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Amrita Vishwa Vidyapeetham",
+    "Course": "MBBS",
+    "General eligibility (not institute cutoff)": "10+2 with PCB + English; PCB 50% (General), 40% (SC/ST/OBC); age 17 by 31 Dec of admission year",
+    "Entrance": "NEET UG"
+  },
+  {
+    "Institution": "Amrita Vishwa Vidyapeetham",
+    "Course": "LLB",
+    "General eligibility (not institute cutoff)": "5-year: Class 12 with 45% (40% SC/ST). 3-year: bachelor's degree",
+    "Entrance": "CLAT / university test / merit"
+  },
+  {
+    "Institution": "Amrita Vishwa Vidyapeetham",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "Amrita Vishwa Vidyapeetham",
+    "Course": "MCA",
+    "General eligibility (not institute cutoff)": "BCA or CS degree, or BSc/BCom/BA with Maths at 10+2 or graduation; commonly 50% (45% reserved)",
+    "Entrance": "NIMCET / CUET PG / institute test"
+  },
+  {
+    "Institution": "Jadavpur University",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry, Maths; minimum % varies",
+    "Entrance": "JEE Main / state counselling / institute test"
+  },
+  {
+    "Institution": "Jadavpur University",
+    "Course": "BA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Jadavpur University",
+    "Course": "B.Sc",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (Science subjects)",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Jadavpur University",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "Jadavpur University",
+    "Course": "MCA",
+    "General eligibility (not institute cutoff)": "BCA or CS degree, or BSc/BCom/BA with Maths at 10+2 or graduation; commonly 50% (45% reserved)",
+    "Entrance": "NIMCET / CUET PG / institute test"
+  },
+  {
+    "Institution": "Jadavpur University",
+    "Course": "B.Pharm",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry and Maths or Biology; minimum % varies",
+    "Entrance": "State counselling / institute test"
+  },
+  {
+    "Institution": "Aligarh Muslim University",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry, Maths; minimum % varies",
+    "Entrance": "JEE Main / state counselling / institute test"
+  },
+  {
+    "Institution": "Aligarh Muslim University",
+    "Course": "BBA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (usually any stream)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "Aligarh Muslim University",
+    "Course": "BCA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (some require Maths)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "Aligarh Muslim University",
+    "Course": "BA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Aligarh Muslim University",
+    "Course": "B.Com",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Aligarh Muslim University",
+    "Course": "B.Sc",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (Science subjects)",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Aligarh Muslim University",
+    "Course": "MBBS",
+    "General eligibility (not institute cutoff)": "10+2 with PCB + English; PCB 50% (General), 40% (SC/ST/OBC); age 17 by 31 Dec of admission year",
+    "Entrance": "NEET UG"
+  },
+  {
+    "Institution": "Aligarh Muslim University",
+    "Course": "LLB",
+    "General eligibility (not institute cutoff)": "5-year: Class 12 with 45% (40% SC/ST). 3-year: bachelor's degree",
+    "Entrance": "CLAT / university test / merit"
+  },
+  {
+    "Institution": "Aligarh Muslim University",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "Aligarh Muslim University",
+    "Course": "MCA",
+    "General eligibility (not institute cutoff)": "BCA or CS degree, or BSc/BCom/BA with Maths at 10+2 or graduation; commonly 50% (45% reserved)",
+    "Entrance": "NIMCET / CUET PG / institute test"
+  },
+  {
+    "Institution": "VIT",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry, Maths; minimum % varies",
+    "Entrance": "JEE Main / state counselling / institute test"
+  },
+  {
+    "Institution": "VIT",
+    "Course": "BBA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (usually any stream)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "VIT",
+    "Course": "BCA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (some require Maths)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "VIT",
+    "Course": "BA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "VIT",
+    "Course": "B.Com",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "VIT",
+    "Course": "B.Sc",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (Science subjects)",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "VIT",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "VIT",
+    "Course": "B.Pharm",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry and Maths or Biology; minimum % varies",
+    "Entrance": "State counselling / institute test"
+  },
+  {
+    "Institution": "SRMIST",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry, Maths; minimum % varies",
+    "Entrance": "JEE Main / state counselling / institute test"
+  },
+  {
+    "Institution": "SRMIST",
+    "Course": "BBA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (usually any stream)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "SRMIST",
+    "Course": "BCA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (some require Maths)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "SRMIST",
+    "Course": "BA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "SRMIST",
+    "Course": "B.Com",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "SRMIST",
+    "Course": "B.Sc",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (Science subjects)",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "SRMIST",
+    "Course": "MBBS",
+    "General eligibility (not institute cutoff)": "10+2 with PCB + English; PCB 50% (General), 40% (SC/ST/OBC); age 17 by 31 Dec of admission year",
+    "Entrance": "NEET UG"
+  },
+  {
+    "Institution": "SRMIST",
+    "Course": "LLB",
+    "General eligibility (not institute cutoff)": "5-year: Class 12 with 45% (40% SC/ST). 3-year: bachelor's degree",
+    "Entrance": "CLAT / university test / merit"
+  },
+  {
+    "Institution": "SRMIST",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "SRMIST",
+    "Course": "MCA",
+    "General eligibility (not institute cutoff)": "BCA or CS degree, or BSc/BCom/BA with Maths at 10+2 or graduation; commonly 50% (45% reserved)",
+    "Entrance": "NIMCET / CUET PG / institute test"
+  },
+  {
+    "Institution": "SRMIST",
+    "Course": "B.Des",
+    "General eligibility (not institute cutoff)": "Class 12 (stream rules vary)",
+    "Entrance": "UCEED / NID / institute design test"
+  },
+  {
+    "Institution": "SRMIST",
+    "Course": "B.Pharm",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry and Maths or Biology; minimum % varies",
+    "Entrance": "State counselling / institute test"
+  },
+  {
+    "Institution": "SIMATS",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry, Maths; minimum % varies",
+    "Entrance": "JEE Main / state counselling / institute test"
+  },
+  {
+    "Institution": "SIMATS",
+    "Course": "B.Sc",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (Science subjects)",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "SIMATS",
+    "Course": "MBBS",
+    "General eligibility (not institute cutoff)": "10+2 with PCB + English; PCB 50% (General), 40% (SC/ST/OBC); age 17 by 31 Dec of admission year",
+    "Entrance": "NEET UG"
+  },
+  {
+    "Institution": "SIMATS",
+    "Course": "LLB",
+    "General eligibility (not institute cutoff)": "5-year: Class 12 with 45% (40% SC/ST). 3-year: bachelor's degree",
+    "Entrance": "CLAT / university test / merit"
+  },
+  {
+    "Institution": "SIMATS",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "SIMATS",
+    "Course": "B.Pharm",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry and Maths or Biology; minimum % varies",
+    "Entrance": "State counselling / institute test"
+  },
+  {
+    "Institution": "Siksha O Anusandhan",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry, Maths; minimum % varies",
+    "Entrance": "JEE Main / state counselling / institute test"
+  },
+  {
+    "Institution": "Siksha O Anusandhan",
+    "Course": "BBA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (usually any stream)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "Siksha O Anusandhan",
+    "Course": "BCA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (some require Maths)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "Siksha O Anusandhan",
+    "Course": "B.Sc",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (Science subjects)",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Siksha O Anusandhan",
+    "Course": "MBBS",
+    "General eligibility (not institute cutoff)": "10+2 with PCB + English; PCB 50% (General), 40% (SC/ST/OBC); age 17 by 31 Dec of admission year",
+    "Entrance": "NEET UG"
+  },
+  {
+    "Institution": "Siksha O Anusandhan",
+    "Course": "LLB",
+    "General eligibility (not institute cutoff)": "5-year: Class 12 with 45% (40% SC/ST). 3-year: bachelor's degree",
+    "Entrance": "CLAT / university test / merit"
+  },
+  {
+    "Institution": "Siksha O Anusandhan",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "Siksha O Anusandhan",
+    "Course": "B.Pharm",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry and Maths or Biology; minimum % varies",
+    "Entrance": "State counselling / institute test"
+  },
+  {
+    "Institution": "University of Hyderabad",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry, Maths; minimum % varies",
+    "Entrance": "JEE Main / state counselling / institute test"
+  },
+  {
+    "Institution": "University of Hyderabad",
+    "Course": "BA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "University of Hyderabad",
+    "Course": "B.Sc",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (Science subjects)",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "University of Hyderabad",
+    "Course": "LLB",
+    "General eligibility (not institute cutoff)": "5-year: Class 12 with 45% (40% SC/ST). 3-year: bachelor's degree",
+    "Entrance": "CLAT / university test / merit"
+  },
+  {
+    "Institution": "University of Hyderabad",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "University of Hyderabad",
+    "Course": "MCA",
+    "General eligibility (not institute cutoff)": "BCA or CS degree, or BSc/BCom/BA with Maths at 10+2 or graduation; commonly 50% (45% reserved)",
+    "Entrance": "NIMCET / CUET PG / institute test"
+  },
+  {
+    "Institution": "IIT Indore",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 PCM; 75% (65% SC/ST/PwD) or top-20 percentile",
+    "Entrance": "JEE Advanced"
+  },
+  {
+    "Institution": "IIT Indore",
+    "Course": "B.Sc",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (Science subjects)",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "IIT Indore",
+    "Course": "B.Des",
+    "General eligibility (not institute cutoff)": "Class 12, any stream",
+    "Entrance": "UCEED"
+  },
+  {
+    "Institution": "KIIT",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry, Maths; minimum % varies",
+    "Entrance": "JEE Main / state counselling / institute test"
+  },
+  {
+    "Institution": "KIIT",
+    "Course": "BBA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (usually any stream)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "KIIT",
+    "Course": "BCA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (some require Maths)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "KIIT",
+    "Course": "BA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "KIIT",
+    "Course": "B.Com",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "KIIT",
+    "Course": "B.Sc",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (Science subjects)",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "KIIT",
+    "Course": "MBBS",
+    "General eligibility (not institute cutoff)": "10+2 with PCB + English; PCB 50% (General), 40% (SC/ST/OBC); age 17 by 31 Dec of admission year",
+    "Entrance": "NEET UG"
+  },
+  {
+    "Institution": "KIIT",
+    "Course": "LLB",
+    "General eligibility (not institute cutoff)": "5-year: Class 12 with 45% (40% SC/ST). 3-year: bachelor's degree",
+    "Entrance": "CLAT / university test / merit"
+  },
+  {
+    "Institution": "KIIT",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "KIIT",
+    "Course": "MCA",
+    "General eligibility (not institute cutoff)": "BCA or CS degree, or BSc/BCom/BA with Maths at 10+2 or graduation; commonly 50% (45% reserved)",
+    "Entrance": "NIMCET / CUET PG / institute test"
+  },
+  {
+    "Institution": "KIIT",
+    "Course": "B.Des",
+    "General eligibility (not institute cutoff)": "Class 12 (stream rules vary)",
+    "Entrance": "UCEED / NID / institute design test"
+  },
+  {
+    "Institution": "KIIT",
+    "Course": "B.Pharm",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry and Maths or Biology; minimum % varies",
+    "Entrance": "State counselling / institute test"
+  },
+  {
+    "Institution": "Anna University",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry, Maths; minimum % varies",
+    "Entrance": "JEE Main / state counselling / institute test"
+  },
+  {
+    "Institution": "Anna University",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "Anna University",
+    "Course": "MCA",
+    "General eligibility (not institute cutoff)": "BCA or CS degree, or BSc/BCom/BA with Maths at 10+2 or graduation; commonly 50% (45% reserved)",
+    "Entrance": "NIMCET / CUET PG / institute test"
+  },
+  {
+    "Institution": "NIT Trichy",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 PCM; 75% (65% SC/ST/PwD) or top-20 percentile",
+    "Entrance": "JEE Main (JoSAA)"
+  },
+  {
+    "Institution": "NIT Trichy",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "NIT Trichy",
+    "Course": "MCA",
+    "General eligibility (not institute cutoff)": "BCA or CS degree, or BSc/BCom/BA with Maths at 10+2 or graduation; commonly 50% (45% reserved)",
+    "Entrance": "NIMCET / CUET PG / institute test"
+  },
+  {
+    "Institution": "Chandigarh University",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry, Maths; minimum % varies",
+    "Entrance": "JEE Main / state counselling / institute test"
+  },
+  {
+    "Institution": "Chandigarh University",
+    "Course": "BBA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (usually any stream)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "Chandigarh University",
+    "Course": "BCA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (some require Maths)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "Chandigarh University",
+    "Course": "BA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Chandigarh University",
+    "Course": "B.Com",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Chandigarh University",
+    "Course": "B.Sc",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (Science subjects)",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Chandigarh University",
+    "Course": "MBBS",
+    "General eligibility (not institute cutoff)": "10+2 with PCB + English; PCB 50% (General), 40% (SC/ST/OBC); age 17 by 31 Dec of admission year",
+    "Entrance": "NEET UG"
+  },
+  {
+    "Institution": "Chandigarh University",
+    "Course": "LLB",
+    "General eligibility (not institute cutoff)": "5-year: Class 12 with 45% (40% SC/ST). 3-year: bachelor's degree",
+    "Entrance": "CLAT / university test / merit"
+  },
+  {
+    "Institution": "Chandigarh University",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "Chandigarh University",
+    "Course": "MCA",
+    "General eligibility (not institute cutoff)": "BCA or CS degree, or BSc/BCom/BA with Maths at 10+2 or graduation; commonly 50% (45% reserved)",
+    "Entrance": "NIMCET / CUET PG / institute test"
+  },
+  {
+    "Institution": "Chandigarh University",
+    "Course": "B.Des",
+    "General eligibility (not institute cutoff)": "Class 12 (stream rules vary)",
+    "Entrance": "UCEED / NID / institute design test"
+  },
+  {
+    "Institution": "Chandigarh University",
+    "Course": "B.Pharm",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry and Maths or Biology; minimum % varies",
+    "Entrance": "State counselling / institute test"
+  },
+  {
+    "Institution": "JSS AHER",
+    "Course": "B.Sc",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (Science subjects)",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "JSS AHER",
+    "Course": "MBBS",
+    "General eligibility (not institute cutoff)": "10+2 with PCB + English; PCB 50% (General), 40% (SC/ST/OBC); age 17 by 31 Dec of admission year",
+    "Entrance": "NEET UG"
+  },
+  {
+    "Institution": "JSS AHER",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "JSS AHER",
+    "Course": "B.Pharm",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry and Maths or Biology; minimum % varies",
+    "Entrance": "State counselling / institute test"
+  },
+  {
+    "Institution": "Amity University Noida",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry, Maths; minimum % varies",
+    "Entrance": "JEE Main / state counselling / institute test"
+  },
+  {
+    "Institution": "Amity University Noida",
+    "Course": "BBA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (usually any stream)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "Amity University Noida",
+    "Course": "BCA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (some require Maths)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "Amity University Noida",
+    "Course": "BA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Amity University Noida",
+    "Course": "B.Com",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Amity University Noida",
+    "Course": "B.Sc",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (Science subjects)",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Amity University Noida",
+    "Course": "LLB",
+    "General eligibility (not institute cutoff)": "5-year: Class 12 with 45% (40% SC/ST). 3-year: bachelor's degree",
+    "Entrance": "CLAT / university test / merit"
+  },
+  {
+    "Institution": "Amity University Noida",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "Amity University Noida",
+    "Course": "MCA",
+    "General eligibility (not institute cutoff)": "BCA or CS degree, or BSc/BCom/BA with Maths at 10+2 or graduation; commonly 50% (45% reserved)",
+    "Entrance": "NIMCET / CUET PG / institute test"
+  },
+  {
+    "Institution": "Amity University Noida",
+    "Course": "B.Des",
+    "General eligibility (not institute cutoff)": "Class 12 (stream rules vary)",
+    "Entrance": "UCEED / NID / institute design test"
+  },
+  {
+    "Institution": "Amity University Noida",
+    "Course": "B.Pharm",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry and Maths or Biology; minimum % varies",
+    "Entrance": "State counselling / institute test"
+  },
+  {
+    "Institution": "Andhra University",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry, Maths; minimum % varies",
+    "Entrance": "JEE Main / state counselling / institute test"
+  },
+  {
+    "Institution": "Andhra University",
+    "Course": "BA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Andhra University",
+    "Course": "B.Com",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Andhra University",
+    "Course": "B.Sc",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (Science subjects)",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Andhra University",
+    "Course": "LLB",
+    "General eligibility (not institute cutoff)": "5-year: Class 12 with 45% (40% SC/ST). 3-year: bachelor's degree",
+    "Entrance": "CLAT / university test / merit"
+  },
+  {
+    "Institution": "Andhra University",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "Andhra University",
+    "Course": "MCA",
+    "General eligibility (not institute cutoff)": "BCA or CS degree, or BSc/BCom/BA with Maths at 10+2 or graduation; commonly 50% (45% reserved)",
+    "Entrance": "NIMCET / CUET PG / institute test"
+  },
+  {
+    "Institution": "Andhra University",
+    "Course": "B.Pharm",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry and Maths or Biology; minimum % varies",
+    "Entrance": "State counselling / institute test"
+  },
+  {
+    "Institution": "Symbiosis International",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry, Maths; minimum % varies",
+    "Entrance": "JEE Main / state counselling / institute test"
+  },
+  {
+    "Institution": "Symbiosis International",
+    "Course": "BBA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (usually any stream)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "Symbiosis International",
+    "Course": "BCA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (some require Maths)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "Symbiosis International",
+    "Course": "BA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Symbiosis International",
+    "Course": "B.Com",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Symbiosis International",
+    "Course": "B.Sc",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (Science subjects)",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Symbiosis International",
+    "Course": "MBBS",
+    "General eligibility (not institute cutoff)": "10+2 with PCB + English; PCB 50% (General), 40% (SC/ST/OBC); age 17 by 31 Dec of admission year",
+    "Entrance": "NEET UG"
+  },
+  {
+    "Institution": "Symbiosis International",
+    "Course": "LLB",
+    "General eligibility (not institute cutoff)": "5-year: Class 12 with 45% (40% SC/ST). 3-year: bachelor's degree",
+    "Entrance": "CLAT / university test / merit"
+  },
+  {
+    "Institution": "Symbiosis International",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "Symbiosis International",
+    "Course": "B.Des",
+    "General eligibility (not institute cutoff)": "Class 12 (stream rules vary)",
+    "Entrance": "UCEED / NID / institute design test"
+  },
+  {
+    "Institution": "Kerala University",
+    "Course": "BA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Kerala University",
+    "Course": "B.Com",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Kerala University",
+    "Course": "B.Sc",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (Science subjects)",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Kerala University",
+    "Course": "LLB",
+    "General eligibility (not institute cutoff)": "5-year: Class 12 with 45% (40% SC/ST). 3-year: bachelor's degree",
+    "Entrance": "CLAT / university test / merit"
+  },
+  {
+    "Institution": "Kerala University",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "Kerala University",
+    "Course": "MCA",
+    "General eligibility (not institute cutoff)": "BCA or CS degree, or BSc/BCom/BA with Maths at 10+2 or graduation; commonly 50% (45% reserved)",
+    "Entrance": "NIMCET / CUET PG / institute test"
+  },
+  {
+    "Institution": "Thapar Institute",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry, Maths; minimum % varies",
+    "Entrance": "JEE Main / state counselling / institute test"
+  },
+  {
+    "Institution": "Thapar Institute",
+    "Course": "BBA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (usually any stream)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "Thapar Institute",
+    "Course": "BCA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (some require Maths)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "Thapar Institute",
+    "Course": "B.Sc",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (Science subjects)",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Thapar Institute",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "Thapar Institute",
+    "Course": "B.Des",
+    "General eligibility (not institute cutoff)": "Class 12 (stream rules vary)",
+    "Entrance": "UCEED / NID / institute design test"
+  },
+  {
+    "Institution": "Thapar Institute",
+    "Course": "B.Pharm",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry and Maths or Biology; minimum % varies",
+    "Entrance": "State counselling / institute test"
+  },
+  {
+    "Institution": "KLEF",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry, Maths; minimum % varies",
+    "Entrance": "JEE Main / state counselling / institute test"
+  },
+  {
+    "Institution": "KLEF",
+    "Course": "BBA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (usually any stream)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "KLEF",
+    "Course": "BCA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (some require Maths)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "KLEF",
+    "Course": "B.Com",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "KLEF",
+    "Course": "B.Sc",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (Science subjects)",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "KLEF",
+    "Course": "LLB",
+    "General eligibility (not institute cutoff)": "5-year: Class 12 with 45% (40% SC/ST). 3-year: bachelor's degree",
+    "Entrance": "CLAT / university test / merit"
+  },
+  {
+    "Institution": "KLEF",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "Kalasalingam Academy",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry, Maths; minimum % varies",
+    "Entrance": "JEE Main / state counselling / institute test"
+  },
+  {
+    "Institution": "Kalasalingam Academy",
+    "Course": "BBA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (usually any stream)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "Kalasalingam Academy",
+    "Course": "BCA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (some require Maths)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "Kalasalingam Academy",
+    "Course": "B.Sc",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (Science subjects)",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Kalasalingam Academy",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "Kalasalingam Academy",
+    "Course": "B.Pharm",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry and Maths or Biology; minimum % varies",
+    "Entrance": "State counselling / institute test"
+  },
+  {
+    "Institution": "SASTRA",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry, Maths; minimum % varies",
+    "Entrance": "JEE Main / state counselling / institute test"
+  },
+  {
+    "Institution": "SASTRA",
+    "Course": "BBA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (usually any stream)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "SASTRA",
+    "Course": "BCA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (some require Maths)",
+    "Entrance": "Merit or institute test / CUET"
+  },
+  {
+    "Institution": "SASTRA",
+    "Course": "B.Sc",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (Science subjects)",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "SASTRA",
+    "Course": "LLB",
+    "General eligibility (not institute cutoff)": "5-year: Class 12 with 45% (40% SC/ST). 3-year: bachelor's degree",
+    "Entrance": "CLAT / university test / merit"
+  },
+  {
+    "Institution": "SASTRA",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "SASTRA",
+    "Course": "B.Pharm",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry and Maths or Biology; minimum % varies",
+    "Entrance": "State counselling / institute test"
+  },
+  {
+    "Institution": "Osmania University",
+    "Course": "B.Tech",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry, Maths; minimum % varies",
+    "Entrance": "JEE Main / state counselling / institute test"
+  },
+  {
+    "Institution": "Osmania University",
+    "Course": "BA",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Osmania University",
+    "Course": "B.Com",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Osmania University",
+    "Course": "B.Sc",
+    "General eligibility (not institute cutoff)": "Class 12 pass; minimum % and subjects set by university/college (Science subjects)",
+    "Entrance": "Merit or CUET"
+  },
+  {
+    "Institution": "Osmania University",
+    "Course": "LLB",
+    "General eligibility (not institute cutoff)": "5-year: Class 12 with 45% (40% SC/ST). 3-year: bachelor's degree",
+    "Entrance": "CLAT / university test / merit"
+  },
+  {
+    "Institution": "Osmania University",
+    "Course": "MBA",
+    "General eligibility (not institute cutoff)": "3-year bachelor's degree; commonly 50% (45% reserved)",
+    "Entrance": "CAT / CMAT / MAT / institute test"
+  },
+  {
+    "Institution": "Osmania University",
+    "Course": "MCA",
+    "General eligibility (not institute cutoff)": "BCA or CS degree, or BSc/BCom/BA with Maths at 10+2 or graduation; commonly 50% (45% reserved)",
+    "Entrance": "NIMCET / CUET PG / institute test"
+  },
+  {
+    "Institution": "Osmania University",
+    "Course": "B.Pharm",
+    "General eligibility (not institute cutoff)": "10+2 with Physics, Chemistry and Maths or Biology; minimum % varies",
+    "Entrance": "State counselling / institute test"
+  }
+]
