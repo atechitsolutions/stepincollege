@@ -25,6 +25,7 @@ com\stepincollege\enquiry\EnquiryAdminController.class
 com\stepincollege\faculty\FacultyProfileController$Registration.class
 com\stepincollege\enquiry\Enquiry.class
 com\stepincollege\auth\UserAccount.class
+com\stepincollege\college\CollegeMatchAssistanceController.class
 com\stepincollege\payment\PaymentService$OrderView.class
 com\stepincollege\payment\PaymentService.class
 com\stepincollege\faculty\FacultyProfileController$FacultyView.class
@@ -32,6 +33,7 @@ com\stepincollege\cms\GuidanceRequestRepository.class
 com\stepincollege\cms\CmsContentService.class
 com\stepincollege\cms\GuidanceRequestController$GuidanceRequestDraft.class
 com\stepincollege\consultation\ConsultationService$ConsultationView.class
+com\stepincollege\college\CollegeMatchController$MatchRequest.class
 com\stepincollege\consultation\ConsultationService.class
 com\stepincollege\consultation\ConsultationChatHandler.class
 com\stepincollege\news\NewsArticleRepository.class
@@ -55,6 +57,7 @@ com\stepincollege\consultation\ConsultationController$PaidConsent.class
 com\stepincollege\auth\AuthSession.class
 com\stepincollege\api\ApiErrors.class
 com\stepincollege\auth\AuthController$LoginRequest.class
+com\stepincollege\college\CollegeMatchController$Match.class
 com\stepincollege\payment\PaymentService$WalletTransactionView.class
 com\stepincollege\cms\CmsContentService$ContentItem.class
 com\stepincollege\faculty\FacultyProfileController$LocalAdminController.class
@@ -74,6 +77,8 @@ com\stepincollege\cms\CmsSeededSectionRepository.class
 com\stepincollege\cms\CmsMediaController.class
 com\stepincollege\faculty\FacultyProfileController.class
 com\stepincollege\auth\AuthSessionRepository.class
+com\stepincollege\college\CollegeMatchAssistanceController$AssistanceRequest.class
+com\stepincollege\college\CollegeMatchController.class
 com\stepincollege\auth\AuthService.class
 com\stepincollege\cms\GuidanceRequestController.class
 com\stepincollege\consultation\ConsultationController.class
