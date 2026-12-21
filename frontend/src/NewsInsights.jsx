@@ -58,11 +58,14 @@ function articleFromUrl(articles = newsArticles) {
 }
 
 function formatDate(value) {
+  if (value === null || value === undefined || String(value).trim() === '') return 'Date unavailable';
+  const date = value instanceof Date ? value : new Date(typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value.trim()) ? `${value.trim()}T12:00:00` : value);
+  if (!Number.isFinite(date.getTime())) return 'Date unavailable';
   return new Intl.DateTimeFormat('en-IN', {
     day: 'numeric',
     month: 'short',
     year: 'numeric',
-  }).format(new Date(`${value}T12:00:00`));
+  }).format(date);
 }
 
 function articleHref(article) {
