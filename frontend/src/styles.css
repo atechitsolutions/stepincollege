@@ -13,3 +13,4 @@
 .demo-guide div a{display:inline-flex;align-items:center;gap:4px;margin-top:3px;color:#526ce5;font-size:9px;font-weight:700}.guide-initials{width:52px;height:52px;flex:0 0 52px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#dce5ff,#f3e6df);color:#384d91;font:800 14px Manrope,sans-serif}
 .menu-profile{display:none}
 @media(max-width:700px){.nav-open .menu-profile{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #f0f1f4;background:transparent;padding:13px 0;color:#536078;font-size:13px;font-weight:600}}
+.college-eligibility{margin:18px 0}.college-eligibility h3{font-size:17px;margin:0 0 10px}.college-eligibility article{border:1px solid #e5e9f0;border-radius:10px;padding:12px 14px;margin:8px 0;background:#fafbff}.college-eligibility article>b{font-size:13px}.college-eligibility article p{font-size:12px;line-height:1.55;color:#68738a;margin:6px 0 0}
