@@ -45,7 +45,7 @@ export function SiteFooter({ api }) {
           <div className="site-footer__contact-methods">
             <div className="site-footer__contact-item">
               <span className="site-footer__contact-icon"><Phone size={16} /></span>
-              <div><span>Call us</span>{(footer.phoneNumbers || []).map((phone) => <a href={`tel:${phone.replace(/[^+0-9]/g, '')}`} key={phone}>{phone}</a>)}</div>
+              <div><span>Call us</span>{(footer.phoneNumbers || []).map((phone) => <a href={`tel:${phone.replace(/[^+0-9]/g, '')}`} onClick={()=>window.gtag?.('event','call_click')} key={phone}>{phone}</a>)}</div>
             </div>
             <div className="site-footer__contact-item">
               <span className="site-footer__contact-icon"><Mail size={16} /></span>

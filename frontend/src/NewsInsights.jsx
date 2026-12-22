@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 import { newsArticles, newsCategories, scholarshipUpdates, upcomingUpdates } from './newsData.js';
 import { useCmsCollection } from './cms.js';
-import { updatePageMetadata } from './seo.js';
+import { trackConversion, updatePageMetadata } from './seo.js';
 import './news.css';
 
 const defaultNewsCategoryItems = newsCategories.slice(1).map((title) => ({ title }));
@@ -411,6 +411,7 @@ export function NewsInsights({ api, toast = () => {} }) {
       return;
     }
     if (destination === 'whatsapp') {
+      trackConversion('whatsapp_click', { article_slug: article.slug });
       window.open(`https://wa.me/?text=${encodeURIComponent(`${shareData.title} ${shareData.url}`)}`, '_blank', 'noopener,noreferrer');
       return;
     }

@@ -1,7 +1,9 @@
+import { seoFaqItems } from './SeoFaq.jsx';
+
 const siteUrl = 'https://www.stepincollege.com';
 const siteName = 'Step In College';
-const homeTitle = 'Find Colleges & Courses in India | Step In College';
-const homeDescription = 'Explore colleges and courses across India, compare your options, discover admissions and scholarship updates, and get guidance for your next step.';
+const homeTitle = 'College Admissions & Courses in India | Step In College';
+const homeDescription = 'Explore colleges and courses across India, compare admission options and scholarships, and get personalized guidance. Find your fit with Step In College today.';
 const homeImage = `${siteUrl}/campuses/university-of-delhi.jpg`;
 const organizationId = `${siteUrl}/#organization`;
 
@@ -24,8 +26,10 @@ function absoluteUrl(path) {
 }
 
 export function updatePageMetadata(article = null) {
-  const title = article ? `${article.title} | ${siteName}` : homeTitle;
-  const description = article?.summary || homeDescription;
+  const rawTitle = article ? `${article.title} | ${siteName}` : homeTitle;
+  const title = rawTitle.length > 60 ? `${rawTitle.slice(0, 57).trimEnd()}…` : rawTitle;
+  const rawDescription = article?.summary || homeDescription;
+  const description = (rawDescription.length < 140 ? `${rawDescription} Get practical college admission guidance from Step In College.` : rawDescription).slice(0, 160).trim();
   const pageUrl = new URL('/', `${siteUrl}/`);
   const imageUrl = absoluteUrl(article?.featuredImage || '/campuses/university-of-delhi.jpg');
 
@@ -93,6 +97,19 @@ export function updatePageMetadata(article = null) {
       publisher: { '@id': organizationId },
       inLanguage: 'en-IN',
     },
+    {
+      '@type': 'LocalBusiness',
+      '@id': `${siteUrl}/#jaipur-office`,
+      name: siteName,
+      url: `${siteUrl}/`,
+      telephone: '+91 9799986456',
+      email: 'info@stepincollege.com',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Shop Nos. 1–2, Pashavnath Colony, Om Plaza, Second Floor, near Punjabi Dhabha, Nirman Nagar, Ajmer Road',
+        addressLocality: 'Jaipur', addressRegion: 'Rajasthan', postalCode: '302021', addressCountry: 'IN',
+      },
+    },
   ];
 
   if (article) {
@@ -113,6 +130,14 @@ export function updatePageMetadata(article = null) {
       keywords: article.tags.join(', '),
       inLanguage: 'en-IN',
     });
+    graph.push({
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
+        { '@type': 'ListItem', position: 2, name: 'News & Articles', item: `${siteUrl}/#news` },
+        { '@type': 'ListItem', position: 3, name: article.title, item: pageUrl.toString() },
+      ],
+    });
   } else {
     graph.push({
       '@type': 'WebPage',
@@ -124,6 +149,14 @@ export function updatePageMetadata(article = null) {
       about: { '@id': organizationId },
       inLanguage: 'en-IN',
     });
+    graph.push({
+      '@type': 'FAQPage',
+      mainEntity: seoFaqItems.map(([question, answer]) => ({
+        '@type': 'Question',
+        name: question,
+        acceptedAnswer: { '@type': 'Answer', text: answer },
+      })),
+    });
   }
 
   let structuredData = document.getElementById('site-structured-data');
@@ -134,4 +167,24 @@ export function updatePageMetadata(article = null) {
     document.head.appendChild(structuredData);
   }
   structuredData.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+}
+
+export function initializeSeoIntegrations() {
+  const verification = import.meta.env.VITE_GSC_VERIFICATION;
+  if (verification) setMeta('name', 'google-site-verification', verification);
+  const measurementId = import.meta.env.VITE_GA4_ID;
+  if (!measurementId || window.__sicAnalyticsLoaded) return;
+  window.__sicAnalyticsLoaded = true;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function gtag(){ window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  window.gtag('config', measurementId, { anonymize_ip: true });
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
+  document.head.appendChild(script);
+}
+
+export function trackConversion(eventName, details = {}) {
+  window.gtag?.('event', eventName, details);
 }

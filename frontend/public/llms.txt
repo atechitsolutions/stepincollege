@@ -1,0 +1,12 @@
+# Step In College
+
+Step In College helps students and parents explore colleges and courses across India, with a Rajasthan focus, college admission guidance, news, and a College Match tool.
+
+## Key pages
+- https://www.stepincollege.com/ — college directory, course pathways, College Match, and admission guidance.
+- https://www.stepincollege.com/#explore — searchable college directory.
+- https://www.stepincollege.com/#professional-paths — course and career pathways.
+- https://www.stepincollege.com/#experts — public career guidance profiles.
+- https://www.stepincollege.com/#news — admissions and student guidance articles.
+
+College facts, fees, cutoffs, and eligibility can be incomplete. Confirm current requirements with each institution's official site.
