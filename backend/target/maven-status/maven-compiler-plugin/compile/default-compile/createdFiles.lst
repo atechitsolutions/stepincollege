@@ -3,6 +3,8 @@ com\stepincollege\faculty\FacultyProfile.class
 com\stepincollege\cms\CmsMediaRepository.class
 com\stepincollege\faculty\FacultyProfileRepository.class
 com\stepincollege\auth\AuthController.class
+com\stepincollege\enquiry\EnquiryAdminController$Filter.class
+com\stepincollege\enquiry\EnquiryIntakeService$Lead.class
 com\stepincollege\auth\StudentProfileRepository.class
 com\stepincollege\payment\PaymentController$RechargeDraft.class
 com\stepincollege\cms\CmsPublicController.class
@@ -20,7 +22,6 @@ com\stepincollege\cms\CmsContentRepository.class
 com\stepincollege\payment\PaymentController.class
 com\stepincollege\faculty\FacultyProfileController$ProfileDraft.class
 com\stepincollege\college\CollegeRepository.class
-com\stepincollege\enquiry\EnquiryAdminController$EnquiryDraft.class
 com\stepincollege\enquiry\EnquiryAdminController.class
 com\stepincollege\faculty\FacultyProfileController$Registration.class
 com\stepincollege\enquiry\Enquiry.class
@@ -43,6 +44,7 @@ com\stepincollege\college\CollegeImportController$CollegeInput.class
 com\stepincollege\cms\CmsContentService$ContentDraft.class
 com\stepincollege\payment\SettlementController$ReviewDraft.class
 com\stepincollege\cms\CmsContentService$PublicCollection.class
+com\stepincollege\enquiry\EnquiryIntakeService.class
 com\stepincollege\api\ApiController.class
 com\stepincollege\consultation\ConsultationWebSocketConfig.class
 com\stepincollege\faculty\FacultyProfileController$PricingDraft.class
@@ -70,6 +72,7 @@ com\stepincollege\StepInCollegeApplication.class
 com\stepincollege\cms\CmsMediaAdminController.class
 com\stepincollege\auth\AuthController$RegisterRequest.class
 com\stepincollege\college\College.class
+com\stepincollege\enquiry\EnquiryAdminController$UpdateDraft.class
 com\stepincollege\college\CollegeAdminController.class
 com\stepincollege\cms\CmsContent.class
 com\stepincollege\cms\CmsSeededSection.class

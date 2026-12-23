@@ -1,6 +1,8 @@
 package com.stepincollege.cms;
 
 import jakarta.validation.Valid;
+import jakarta.servlet.http.HttpServletRequest;
+import com.stepincollege.enquiry.EnquiryIntakeService;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
@@ -17,16 +19,16 @@ import org.springframework.web.server.ResponseStatusException;
 @RestController
 @RequestMapping("/api/v1")
 public class GuidanceRequestController {
-    private final GuidanceRequestRepository requests;
+    private final EnquiryIntakeService enquiries;
 
-    public GuidanceRequestController(GuidanceRequestRepository requests) {
-        this.requests = requests;
+    public GuidanceRequestController(EnquiryIntakeService enquiries) {
+        this.enquiries = enquiries;
     }
 
     @PostMapping("/guidance-requests")
     @ResponseStatus(HttpStatus.CREATED)
-    public GuidanceRequest create(@Valid @RequestBody GuidanceRequestDraft draft) {
-        return requests.save(new GuidanceRequest(draft.name(), draft.email(), draft.phone(), draft.interest(), draft.pathway()));
+    public java.util.Map<String,Object> create(@Valid @RequestBody GuidanceRequestDraft draft,HttpServletRequest request) {
+        return enquiries.submit("COUNSELLING",EnquiryIntakeService.Lead.counselling(draft.name(),draft.email(),draft.phone(),draft.interest()+ (draft.pathway()==null?"":" · "+draft.pathway())),request);
     }
 
     public record GuidanceRequestDraft(

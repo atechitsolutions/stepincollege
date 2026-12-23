@@ -1,79 +1,33 @@
 package com.stepincollege.enquiry;
 
 import com.stepincollege.auth.AuthService;
-import com.stepincollege.college.College;
-import com.stepincollege.college.CollegeRepository;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
-import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseStatus;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.*;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
-
-import java.util.List;
+import java.time.*;
+import java.sql.Timestamp;
+import java.util.*;
 
 @RestController
 @RequestMapping("/api/v1/admin/enquiries")
 public class EnquiryAdminController {
-    private final EnquiryRepository enquiries;
-    private final CollegeRepository colleges;
-    private final AuthService auth;
+    private final JdbcTemplate jdbc; private final AuthService auth;
+    public EnquiryAdminController(JdbcTemplate jdbc,AuthService auth){this.jdbc=jdbc;this.auth=auth;}
 
-    public EnquiryAdminController(EnquiryRepository enquiries, CollegeRepository colleges,AuthService auth) {
-        this.enquiries = enquiries;
-        this.colleges = colleges;
-        this.auth=auth;
-    }
-
-    @GetMapping
-    public List<Enquiry> list(HttpServletRequest request) {
-        auth.requireRole(request,"ADMIN");
-        return enquiries.findAllByOrderByCreatedAtDesc();
-    }
-
-    @PutMapping("/{id}")
-    public Enquiry update(@PathVariable long id, @Valid @RequestBody EnquiryDraft draft,HttpServletRequest request) {
-        auth.requireRole(request,"ADMIN");
-        Enquiry enquiry = enquiries.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Enquiry not found"));
-        College college = colleges.findById(draft.collegeId())
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "College not found"));
-        enquiry.update(college, draft.studentName().trim(), draft.email().trim(), draft.phone().trim(),
-                draft.state(), draft.city(), draft.qualification(), draft.passingYear(),
-                draft.preferredAdmissionYear(), draft.message(), draft.status());
-        return enquiries.save(enquiry);
-    }
-
-    @DeleteMapping("/{id}")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void delete(@PathVariable long id,HttpServletRequest request) {
-        auth.requireRole(request,"ADMIN");
-        if (!enquiries.existsById(id)) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Enquiry not found");
-        enquiries.deleteById(id);
-    }
-
-    public record EnquiryDraft(
-            @NotNull Long collegeId,
-            @NotBlank @Size(max = 160) String studentName,
-            @NotBlank @Email @Size(max = 254) String email,
-            @NotBlank @Pattern(regexp = "[+0-9 ()-]{8,20}") String phone,
-            @Size(max = 100) String state,
-            @Size(max = 100) String city,
-            @Size(max = 120) String qualification,
-            Integer passingYear,
-            Integer preferredAdmissionYear,
-            @Size(max = 2000) String message,
-            @NotBlank @Pattern(regexp = "NEW|CONTACTED|FOLLOW_UP|INTERESTED|APPLICATION_STARTED|CONVERTED|CLOSED|REJECTED") String status
-    ) {}
+    @GetMapping public Map<String,Object> list(HttpServletRequest request,@RequestParam(defaultValue="0") int page,@RequestParam(defaultValue="20") int size,@RequestParam(required=false) String status,@RequestParam(required=false) String source,@RequestParam(required=false) String from,@RequestParam(required=false) String to,@RequestParam(required=false) String course,@RequestParam(required=false) String college,@RequestParam(required=false) String search,@RequestParam(defaultValue="created_at") String sort,@RequestParam(defaultValue="desc") String direction){auth.requireRole(request,"ADMIN");Filter f=filter(status,source,from,to,course,college,search);int safePage=Math.max(0,page),safeSize=Math.min(100,Math.max(1,size));String order=Set.of("created_at","student_name","status","source").contains(sort)?sort:"created_at";String dir=direction.equalsIgnoreCase("asc")?"ASC":"DESC";long total=jdbc.queryForObject("SELECT COUNT(*) FROM enquiries e WHERE "+f.sql,Long.class,f.args.toArray());List<Map<String,Object>> rows=jdbc.queryForList("SELECT e.* FROM enquiries e WHERE "+f.sql+" ORDER BY e."+order+" "+dir+" LIMIT ? OFFSET ?",append(f.args,safeSize,(long)safePage*safeSize).toArray());return Map.of("content",rows,"page",safePage,"size",safeSize,"totalElements",total,"totalPages",(int)Math.ceil(total/(double)safeSize));}
+    @GetMapping("/stats") public Map<String,Object> stats(HttpServletRequest request){auth.requireRole(request,"ADMIN");return Map.of("total",scalar("SELECT COUNT(*) FROM enquiries WHERE deleted_at IS NULL"),"new",scalar("SELECT COUNT(*) FROM enquiries WHERE deleted_at IS NULL AND status='NEW'"),"today",scalar("SELECT COUNT(*) FROM enquiries WHERE deleted_at IS NULL AND created_at>=UTC_DATE()"),"week",scalar("SELECT COUNT(*) FROM enquiries WHERE deleted_at IS NULL AND created_at>=DATE_SUB(UTC_DATE(),INTERVAL 7 DAY)"),"month",scalar("SELECT COUNT(*) FROM enquiries WHERE deleted_at IS NULL AND created_at>=DATE_SUB(UTC_DATE(),INTERVAL 30 DAY)"),"byStatus",jdbc.queryForList("SELECT status,COUNT(*) AS count FROM enquiries WHERE deleted_at IS NULL GROUP BY status"),"bySource",jdbc.queryForList("SELECT source,COUNT(*) AS count FROM enquiries WHERE deleted_at IS NULL GROUP BY source"));}
+    @GetMapping("/export") public ResponseEntity<String> export(HttpServletRequest request,@RequestParam(required=false) String status,@RequestParam(required=false) String source,@RequestParam(required=false) String from,@RequestParam(required=false) String to,@RequestParam(required=false) String course,@RequestParam(required=false) String college,@RequestParam(required=false) String search){auth.requireRole(request,"ADMIN");Filter f=filter(status,source,from,to,course,college,search);List<Map<String,Object>> rows=jdbc.queryForList("SELECT id,created_at,source,status,student_name,COALESCE(student_email,email) AS student_email,phone,class10_percentage,class12_percentage,stream,entrance_exam,entrance_score,preferred_course,preferred_location,college_name,university_name,college_location,selected_course,message,admin_notes,email_sent,email_error FROM enquiries e WHERE "+f.sql+" ORDER BY created_at DESC",f.args.toArray());StringBuilder csv=new StringBuilder("id,created_at,source,status,student_name,student_email,phone,class10_percentage,class12_percentage,stream,entrance_exam,entrance_score,preferred_course,preferred_location,college_name,university_name,college_location,selected_course,message,admin_notes,email_sent,email_error\r\n");for(var row:rows){int i=0;for(Object value:row.values()){if(i++>0)csv.append(',');csv.append('"').append(value==null?"":value.toString().replace("\"","\"\"")).append('"');}csv.append("\r\n");}return ResponseEntity.ok().contentType(MediaType.parseMediaType("text/csv; charset=UTF-8")).header(HttpHeaders.CONTENT_DISPOSITION,"attachment; filename=stepincollege-enquiries.csv").body(csv.toString());}
+    @GetMapping("/{id}") public Map<String,Object> detail(@PathVariable long id,HttpServletRequest request){auth.requireRole(request,"ADMIN");Map<String,Object> row=jdbc.query("SELECT e.* FROM enquiries e WHERE e.id=? AND e.deleted_at IS NULL",rs->{if(!rs.next())return null;Map<String,Object> m=new LinkedHashMap<>();var md=rs.getMetaData();for(int i=1;i<=md.getColumnCount();i++)m.put(md.getColumnLabel(i),rs.getObject(i));return m;},id);if(row==null)throw new ResponseStatusException(HttpStatus.NOT_FOUND,"Enquiry not found");row.put("history",jdbc.queryForList("SELECT h.old_status AS oldStatus,h.new_status AS newStatus,h.changed_at AS changedAt,u.full_name AS changedBy FROM enquiry_status_history h LEFT JOIN users u ON u.id=h.changed_by WHERE h.enquiry_id=? ORDER BY h.changed_at DESC",id));return row;}
+    @PatchMapping("/{id}") public Map<String,Object> update(@PathVariable long id,@Valid @RequestBody UpdateDraft body,HttpServletRequest request){long adminId=auth.requireRole(request,"ADMIN");Map<String,Object> old=jdbc.queryForMap("SELECT status,assigned_to FROM enquiries WHERE id=? AND deleted_at IS NULL",id);String status=body.status()==null?(String)old.get("status"):body.status();if(body.status()!=null&&!Objects.equals(old.get("status"),status))jdbc.update("INSERT INTO enquiry_status_history(enquiry_id,old_status,new_status,changed_by) VALUES(?,?,?,?)",id,old.get("status"),status,adminId);jdbc.update("UPDATE enquiries SET status=?,assigned_to=?,admin_notes=? WHERE id=?",status,body.assignedTo()==null?old.get("assigned_to"):body.assignedTo(),body.adminNotes(),id);return detail(id,request);}
+    @DeleteMapping("/{id}") @ResponseStatus(HttpStatus.NO_CONTENT) public void delete(@PathVariable long id,HttpServletRequest request){auth.requireRole(request,"ADMIN");if(jdbc.update("UPDATE enquiries SET deleted_at=UTC_TIMESTAMP() WHERE id=? AND deleted_at IS NULL",id)==0)throw new ResponseStatusException(HttpStatus.NOT_FOUND,"Enquiry not found");}
+    private long scalar(String sql){Long n=jdbc.queryForObject(sql,Long.class);return n==null?0:n;}
+    private Filter filter(String status,String source,String from,String to,String course,String college,String search){List<Object> args=new ArrayList<>();StringBuilder sql=new StringBuilder("e.deleted_at IS NULL");for(var p:List.of(new String[]{"status",status},new String[]{"source",source})){if(p[1]!=null&&!p[1].isBlank()){sql.append(" AND e.").append(p[0]).append("=?");args.add(p[1]);}}if(from!=null&&!from.isBlank()){sql.append(" AND e.created_at>=?");args.add(Timestamp.valueOf(LocalDate.parse(from).atStartOfDay()));}if(to!=null&&!to.isBlank()){sql.append(" AND e.created_at<?");args.add(Timestamp.valueOf(LocalDate.parse(to).plusDays(1).atStartOfDay()));}if(course!=null&&!course.isBlank()){sql.append(" AND (e.preferred_course LIKE ? OR e.selected_course LIKE ?)");args.add("%"+course+"%");args.add("%"+course+"%");}if(college!=null&&!college.isBlank()){sql.append(" AND (e.college_name LIKE ? OR e.university_name LIKE ?)");args.add("%"+college+"%");args.add("%"+college+"%");}if(search!=null&&!search.isBlank()){sql.append(" AND (e.student_name LIKE ? OR e.email LIKE ? OR e.student_email LIKE ? OR e.phone LIKE ?)");for(int i=0;i<4;i++)args.add("%"+search+"%");}return new Filter(sql.toString(),args);}
+    private static List<Object> append(List<Object> args,Object... tail){List<Object> out=new ArrayList<>(args);out.addAll(Arrays.asList(tail));return out;}
+    private record Filter(String sql,List<Object> args){}
+    public record UpdateDraft(@Pattern(regexp="NEW|CONTACTED|IN_PROGRESS|ADMITTED|CLOSED|SPAM|FOLLOW_UP|INTERESTED|APPLICATION_STARTED|CONVERTED|REJECTED") String status,Long assignedTo,@Size(max=10000) String adminNotes){}
 }

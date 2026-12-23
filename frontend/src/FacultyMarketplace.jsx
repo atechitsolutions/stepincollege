@@ -37,7 +37,16 @@ export function FacultyMarketplace({ api, faculty, copy, authUser, onLogin, onRe
         body: JSON.stringify({ facultyId: facultyProfile.id, topic: 'Student consultation' }),
       });
       setConsultation(next);
-    } catch (e) { setError(e.message); }
+    } catch (e) {
+      if (e.message === 'consultation_already_open') {
+        try {
+          const rows = await apiRequest(`${api}/consultations/history`, { credentials: 'include' });
+          const existing = rows.find(row => String(row.facultyId) === String(facultyProfile.id) && ['REQUESTED','ACTIVE_FREE','ACTIVE_PAID','PAYMENT_REQUIRED'].includes(row.status));
+          if (existing) setConsultation(existing);
+          else setError('A consultation with this faculty is already open. Check My consultations to continue.');
+        } catch { setError('A consultation with this faculty is already open. Check My consultations to continue.'); }
+      } else setError(e.message);
+    }
     finally { setBusy(false); }
   }
 

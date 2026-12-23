@@ -6,18 +6,24 @@
   <component name="ChangeListManager">
     <list default="true" id="6fd35c8a-419f-4b28-abc9-92df9fd58672" name="Changes" comment="addmission prediction">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/target/classes/data/all-institutions.csv" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/data/all-institutions.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/target/classes/data/jaipur-colleges.csv" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/data/jaipur-colleges.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/.env.example" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/.env.example" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/stepincollege/api/ApiController.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/stepincollege/api/ApiController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/stepincollege/cms/GuidanceRequestController.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/stepincollege/cms/GuidanceRequestController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/stepincollege/college/CollegeMatchAssistanceController.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/stepincollege/college/CollegeMatchAssistanceController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/stepincollege/enquiry/Enquiry.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/stepincollege/enquiry/Enquiry.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/stepincollege/enquiry/EnquiryAdminController.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/stepincollege/enquiry/EnquiryAdminController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/stepincollege/api/ApiController$EnquiryRequest.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/stepincollege/api/ApiController$EnquiryRequest.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/stepincollege/api/ApiController.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/stepincollege/api/ApiController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/stepincollege/enquiry/Enquiry.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/stepincollege/enquiry/Enquiry.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/stepincollege-api-0.1.0.jar" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/stepincollege-api-0.1.0.jar" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/stepincollege-api-0.1.0.jar.original" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/stepincollege-api-0.1.0.jar.original" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/dist/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/dist/index.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/index.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/public/robots.txt" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/public/robots.txt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/src/CollegeMatch.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/CollegeMatch.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/NewsInsights.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/NewsInsights.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/SiteFooter.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/SiteFooter.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/ContentAdmin.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/ContentAdmin.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/FacultyMarketplace.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/FacultyMarketplace.jsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/src/main.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/main.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/seo.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/seo.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/styles.css" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/styles.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/platform.css" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/platform.css" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { ImagePlus, Plus, Save, Trash2, Upload, X } from 'lucide-react';
 import { apiRequest, canUseLocalFallback, clearLocalContent, hasLocalContent, notifyCmsUpdated, readLocalContent, writeLocalContent } from './cms.js';
 import localColleges from './data/colleges.json';
+import { AdminEnquiries } from './AdminEnquiries.jsx';
 
 const collegeTemplate = {
   name: '', slug: '', institutionType: 'College', ownership: '', city: '', district: '', state: '',
@@ -85,6 +86,7 @@ export function ContentAdmin({ api, defaults, sections, close }) {
   const [busy, setBusy] = useState(false);
   const [newField, setNewField] = useState('');
   const [storageMode, setStorageMode] = useState('mysql');
+  const [newEnquiryCount, setNewEnquiryCount] = useState(0);
 
   function localItems(current) {
     if (current === 'colleges') return readLocalContent('colleges', localColleges);
@@ -104,27 +106,7 @@ export function ContentAdmin({ api, defaults, sections, close }) {
   async function loadSection(current = section) {
     setError('');
     if (current === 'requests') {
-      try {
-        const [guidance, enquiries] = await Promise.all([
-          apiRequest(`${api}/admin/guidance-requests`),
-          apiRequest(`${api}/admin/enquiries`),
-        ]);
-        const rows = [
-          ...guidance.map((request) => ({ ...request, type: 'guidance' })),
-          ...enquiries.map((request) => ({
-            ...request,
-            type: 'enquiry',
-            name: request.studentName,
-            collegeId: request.college.id,
-            collegeName: request.college.name,
-            interest: `College enquiry · ${request.college.name}`,
-          })),
-        ].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-        setRequests(rows);
-      } catch (loadError) {
-        setError(displayError(loadError));
-        setRequests([]);
-      }
+      setRequests([]);
       return;
     }
     const url = current === 'colleges'
@@ -409,28 +391,16 @@ export function ContentAdmin({ api, defaults, sections, close }) {
         <button type="button" className="portal-close" onClick={close} aria-label="Close admin"><X /></button>
         <div className="eyebrow">LOCAL MYSQL CONTENT WORKSPACE</div>
         <h2 id="cms-admin-title">Manage public content</h2>
-        <p className="cms-admin-intro">{storageMode === 'mysql' ? 'Changes are saved to MySQL. Uploaded images are stored in the database.' : 'Local mode: changes are saved in this browser until the API and MySQL are available.'}</p>
+        <p className="cms-admin-intro">{storageMode === 'mysql' ? '' : 'Local mode: changes are saved in this browser until the API and MySQL are available.'}</p>
         <nav className="admin-tabs cms-tabs" aria-label="Content sections">
-          {[['colleges', 'Colleges'], ...sections, ['requests', 'Guidance requests']].map(([key, label]) => (
-            <button type="button" className={section === key ? 'selected' : ''} onClick={() => { setSection(key); setSelected(null); setDraft(null); }} key={key}>{label}</button>
+          {[['colleges', 'Colleges'], ...sections, ['requests', 'Enquiries']].map(([key, label]) => (
+            <button type="button" className={section === key ? 'selected' : ''} onClick={() => { setSection(key); setSelected(null); setDraft(null); }} key={key}>{label}{key==='requests'&&newEnquiryCount>0&&<span className="enquiry-tab-badge">{newEnquiryCount}</span>}</button>
           ))}
         </nav>
         {error && <p className="cms-error" role="alert">{error}</p>}
 
         {section === 'requests' ? (
-          <div className="admin-list cms-record-list">
-            {requests.map((request) => (
-              <article key={request.id} className="cms-record">
-                <div className="cms-record-details"><b>{request.name}</b><span>{request.email} · {request.phone}</span><small>{request.interest}{request.pathway ? ` · ${request.pathway}` : ''}</small></div>
-                <select aria-label={`Request status for ${request.name}`} value={request.status} disabled={busy} onChange={(event) => updateRequest({ ...request, status: event.target.value })}>
-                  {(request.type === 'enquiry' ? ['NEW', 'CONTACTED', 'FOLLOW_UP', 'INTERESTED', 'APPLICATION_STARTED', 'CONVERTED', 'CLOSED', 'REJECTED'] : ['NEW', 'CONTACTED', 'CLOSED']).map((status) => <option value={status} key={status}>{status}</option>)}
-                </select>
-                <button type="button" onClick={() => editRequest(request)}>Edit</button>
-                <button type="button" className="cms-delete-button" onClick={() => deleteRequest(request)} aria-label={`Delete request from ${request.name}`}><Trash2 size={15} /></button>
-              </article>
-            ))}
-            {!requests.length && !error && <p className="cms-empty">No saved guidance requests.</p>}
-          </div>
+          <AdminEnquiries api={api} onNewCount={setNewEnquiryCount}/>
         ) : (
           <>
             <div className="cms-list-heading"><h3>{sectionName}</h3>{section !== 'faculty' && <button type="button" className="button button-blue" onClick={startCreate}><Plus size={15} /> Add item</button>}</div>
