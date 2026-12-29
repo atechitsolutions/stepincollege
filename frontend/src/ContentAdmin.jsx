@@ -3,6 +3,7 @@ import { ImagePlus, Plus, Save, Trash2, Upload, X } from 'lucide-react';
 import { apiRequest, canUseLocalFallback, clearLocalContent, hasLocalContent, notifyCmsUpdated, readLocalContent, writeLocalContent } from './cms.js';
 import localColleges from './data/colleges.json';
 import { AdminEnquiries } from './AdminEnquiries.jsx';
+import { LeadDistribution } from './LeadDistribution.jsx';
 
 const collegeTemplate = {
   name: '', slug: '', institutionType: 'College', ownership: '', city: '', district: '', state: '',
@@ -393,13 +394,15 @@ export function ContentAdmin({ api, defaults, sections, close }) {
         <h2 id="cms-admin-title">Manage public content</h2>
         <p className="cms-admin-intro">{storageMode === 'mysql' ? '' : 'Local mode: changes are saved in this browser until the API and MySQL are available.'}</p>
         <nav className="admin-tabs cms-tabs" aria-label="Content sections">
-          {[['colleges', 'Colleges'], ...sections, ['requests', 'Enquiries']].map(([key, label]) => (
+          {[['colleges', 'Colleges'], ...sections, ['requests', 'Enquiries'], ['lead-distribution', 'Lead distribution']].map(([key, label]) => (
             <button type="button" className={section === key ? 'selected' : ''} onClick={() => { setSection(key); setSelected(null); setDraft(null); }} key={key}>{label}{key==='requests'&&newEnquiryCount>0&&<span className="enquiry-tab-badge">{newEnquiryCount}</span>}</button>
           ))}
         </nav>
         {error && <p className="cms-error" role="alert">{error}</p>}
 
-        {section === 'requests' ? (
+        {section === 'lead-distribution' ? (
+          <LeadDistribution api={api} colleges={items} />
+        ) : section === 'requests' ? (
           <AdminEnquiries api={api} onNewCount={setNewEnquiryCount}/>
         ) : (
           <>

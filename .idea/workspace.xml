@@ -4,25 +4,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="6fd35c8a-419f-4b28-abc9-92df9fd58672" name="Changes" comment="addmission prediction">
+    <list default="true" id="6fd35c8a-419f-4b28-abc9-92df9fd58672" name="Changes" comment="enquiry collection">
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/stepincollege/api/ApiController.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/stepincollege/api/ApiController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/stepincollege/cms/GuidanceRequestController.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/stepincollege/cms/GuidanceRequestController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/stepincollege/college/CollegeMatchAssistanceController.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/stepincollege/college/CollegeMatchAssistanceController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/stepincollege/enquiry/Enquiry.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/stepincollege/enquiry/Enquiry.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/stepincollege/enquiry/EnquiryAdminController.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/stepincollege/enquiry/EnquiryAdminController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/stepincollege/api/ApiController$EnquiryRequest.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/stepincollege/api/ApiController$EnquiryRequest.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/stepincollege/api/ApiController.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/stepincollege/api/ApiController.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/stepincollege/enquiry/Enquiry.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/stepincollege/enquiry/Enquiry.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/target/stepincollege-api-0.1.0.jar" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/stepincollege-api-0.1.0.jar" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/target/stepincollege-api-0.1.0.jar.original" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/stepincollege-api-0.1.0.jar.original" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/dist/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/dist/index.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/CollegeMatch.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/CollegeMatch.jsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/src/ContentAdmin.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/ContentAdmin.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/FacultyMarketplace.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/FacultyMarketplace.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/main.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/main.jsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/src/platform.css" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/platform.css" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -47,61 +35,61 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000000009140275" />
-      <entry key="MS500" value="1.0447761376598144" />
-      <entry key="S2" value="3.4237976524857" />
-      <entry key="S5" value="8.839888327737636" />
-      <entry key="S10" value="14.554555763901437" />
-      <entry key="S30" value="23.097303492876172" />
-      <entry key="S60" value="26.59030454831938" />
-      <entry key="M2" value="28.706519050822664" />
-      <entry key="M5" value="32.61247895025949" />
-      <entry key="M10" value="41.087865152007254" />
-      <entry key="M15" value="47.659564414118094" />
-      <entry key="M30" value="58.15678569273985" />
-      <entry key="H1" value="65.58399952974251" />
-      <entry key="H2" value="70.01355543160534" />
-      <entry key="H4" value="72.51652898520517" />
-      <entry key="D1" value="78.29846662259611" />
-      <entry key="W1" value="82.11241383917762" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0000000000002058" />
+      <entry key="S10" value="1.0000009033654915" />
+      <entry key="S30" value="1.082189816933447" />
+      <entry key="S60" value="2.76531651105688" />
+      <entry key="M2" value="9.364604986157687" />
+      <entry key="M5" value="23.75445484943372" />
+      <entry key="M10" value="38.01270469249857" />
+      <entry key="M15" value="47.299626463729325" />
+      <entry key="M30" value="61.69865335430744" />
+      <entry key="H1" value="71.90445587360139" />
+      <entry key="H2" value="78.03912124245487" />
+      <entry key="H4" value="81.49139443176156" />
+      <entry key="D1" value="88.11445138791288" />
+      <entry key="W1" value="92.08494613267072" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="7.653807160268251E-81" />
-      <entry key="MS500" value="1.0108998766950785E-16" />
-      <entry key="S2" value="1.4876607338999218E-4" />
-      <entry key="S5" value="0.04403575644537518" />
-      <entry key="S10" value="0.2960909673817925" />
-      <entry key="S30" value="1.0574833584161205" />
-      <entry key="S60" value="1.4542004360819034" />
-      <entry key="M2" value="1.706580205727202" />
-      <entry key="M5" value="1.9794834628914977" />
-      <entry key="M10" value="2.391116692286047" />
-      <entry key="M15" value="2.70203274146374" />
-      <entry key="M30" value="3.198763252395728" />
-      <entry key="H1" value="3.5513881755682286" />
-      <entry key="H2" value="3.762169758129204" />
-      <entry key="H4" value="3.8774917905124076" />
-      <entry key="D1" value="3.979063844008613" />
-      <entry key="W1" value="3.996996175407329" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="5.26632349827934E-128" />
+      <entry key="S2" value="1.5148752959563604E-32" />
+      <entry key="S5" value="1.8713839345965704E-13" />
+      <entry key="S10" value="4.3581651286887204E-7" />
+      <entry key="S30" value="0.009907685645911669" />
+      <entry key="S60" value="0.15544051482101112" />
+      <entry key="M2" value="0.6652223154231356" />
+      <entry key="M5" value="1.6878973248665234" />
+      <entry key="M10" value="2.544848364796595" />
+      <entry key="M15" value="3.0537791477991947" />
+      <entry key="M30" value="3.8108053346065422" />
+      <entry key="H1" value="4.335161270900668" />
+      <entry key="H2" value="4.647431142802666" />
+      <entry key="H4" value="4.8183111411386905" />
+      <entry key="D1" value="4.968934492199513" />
+      <entry key="W1" value="4.995542417683212" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.852634892319752" />
-      <entry key="MS500" value="1.010850376389095" />
-      <entry key="S2" value="3.390767972474526" />
-      <entry key="S5" value="8.817678569045142" />
-      <entry key="S10" value="14.747408924887225" />
-      <entry key="S30" value="24.062191923784813" />
-      <entry key="S60" value="27.98371673551481" />
-      <entry key="M2" value="30.378116911939657" />
-      <entry key="M5" value="34.57534581303848" />
-      <entry key="M10" value="43.46810230096406" />
-      <entry key="M15" value="50.35300685559811" />
-      <entry key="M30" value="61.35017770796483" />
-      <entry key="H1" value="69.13231910770264" />
-      <entry key="H2" value="73.77407614638756" />
-      <entry key="H4" value="76.39315584206251" />
-      <entry key="D1" value="82.2773162400114" />
-      <entry key="W1" value="86.10937052472677" />
+      <entry key="MS100" value="0.9659363289248456" />
+      <entry key="MS500" value="0.9930924954370359" />
+      <entry key="S2" value="0.9982686325973925" />
+      <entry key="S5" value="0.9993070929907742" />
+      <entry key="S10" value="0.9996547308413152" />
+      <entry key="S30" value="1.0911142378686713" />
+      <entry key="S60" value="2.913618520196656" />
+      <entry key="M2" value="10.014563285775983" />
+      <entry key="M5" value="25.426662075213425" />
+      <entry key="M10" value="40.545210859481976" />
+      <entry key="M15" value="50.34325191182548" />
+      <entry key="M30" value="65.50289137748315" />
+      <entry key="H1" value="76.23580464497809" />
+      <entry key="H2" value="82.68448681242182" />
+      <entry key="H4" value="86.30862008124386" />
+      <entry key="D1" value="93.08313317273601" />
+      <entry key="W1" value="97.08044350168386" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -219,6 +207,7 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="new update" />
     <MESSAGE value="addmission prediction" />
-    <option name="LAST_COMMIT_MESSAGE" value="addmission prediction" />
+    <MESSAGE value="enquiry collection" />
+    <option name="LAST_COMMIT_MESSAGE" value="enquiry collection" />
   </component>
 </project>
