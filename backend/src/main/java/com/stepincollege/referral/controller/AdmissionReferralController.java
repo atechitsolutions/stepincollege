@@ -42,7 +42,7 @@ public class AdmissionReferralController {
 
   @GetMapping("/api/admission-partners/me")
   public Map<String, Object> dashboard(jakarta.servlet.http.HttpServletRequest request) {
-    Long userId=auth.requireUserId(request); return service.dashboard(auth.currentEmail(userId));
+    Long userId=auth.requireUserId(request); if(!auth.hasRole(userId,"DIRECT_PARTNER")&&!auth.hasRole(userId,"SUBPARTNER")) throw new org.springframework.web.server.ResponseStatusException(HttpStatus.FORBIDDEN,"partner_role_required"); return service.dashboard(auth.currentEmail(userId));
   }
 
   @PostMapping("/api/admission-partners/me/subpartners")

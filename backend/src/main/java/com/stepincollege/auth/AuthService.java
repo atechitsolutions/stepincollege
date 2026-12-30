@@ -52,6 +52,13 @@ public class AuthService {
     }
 
     @Transactional
+    public void setPartnerPassword(Long userId,String password) {
+        UserAccount user=users.findById(userId).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND,"account_not_found"));
+        jdbc.update("UPDATE users SET password_hash=? WHERE id=?",hashPassword(password),userId);
+        sessions.findAll().stream().filter(s->s.getUserId().equals(userId)&&s.getRevokedAt()==null).forEach(s->s.revoke(Instant.now()));
+    }
+
+    @Transactional
     public String loginPartner(String email, String password) {
         String normalizedEmail = normalizeEmail(email);
         UserAccount user = users.findByEmail(normalizedEmail).orElse(null);

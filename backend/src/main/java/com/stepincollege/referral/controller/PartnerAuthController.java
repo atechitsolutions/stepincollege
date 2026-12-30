@@ -15,6 +15,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.PutMapping;
 
 @RestController
 public class PartnerAuthController {
@@ -46,9 +47,15 @@ public class PartnerAuthController {
   }
 
   @PostMapping("/api/partners/logout")
-  public ResponseEntity<Void> logout(HttpServletRequest httpRequest) {
-    return ResponseEntity.noContent().build();
+  public ResponseEntity<Void> logout(HttpServletRequest httpRequest, HttpServletResponse response) {
+    authService.logout(httpRequest,response); return ResponseEntity.noContent().build();
   }
+
+  @PutMapping("/api/partners/password")
+  public ResponseEntity<Void> setPassword(@jakarta.validation.Valid @RequestBody PasswordRequest body,HttpServletRequest request) {
+    Long uid=authService.requireUserId(request); if(!authService.hasRole(uid,"DIRECT_PARTNER")&&!authService.hasRole(uid,"SUBPARTNER")) throw new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.FORBIDDEN,"partner_role_required"); authService.setPartnerPassword(uid,body.password()); return ResponseEntity.noContent().build();
+  }
+  public record PasswordRequest(@jakarta.validation.constraints.NotBlank @jakarta.validation.constraints.Size(min=10,max=72) String password) {}
 
   private boolean isSecureRequest(HttpServletRequest request) {
     return request.isSecure()

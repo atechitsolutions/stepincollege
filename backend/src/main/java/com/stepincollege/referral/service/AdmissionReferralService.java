@@ -112,6 +112,7 @@ public class AdmissionReferralService {
     public Map<String, Object> decide(Long id, PartnerDecisionRequest request, String admin) {
         AdmissionPartner partner = partner(id);
         String status = request.status();
+        String initialPassword = null;
         if ("APPROVED".equals(status)) {
             String accountEmail =
                     (request.userEmail() == null || request.userEmail().isBlank())
@@ -120,9 +121,10 @@ public class AdmissionReferralService {
             if (!accountEmail.equalsIgnoreCase(partner.getEmail()))
                 throw new ResponseStatusException(
                         HttpStatus.BAD_REQUEST, "The partner account email must match the applicant email.");
-            String initialPassword = phoneNumberWithoutCountryCode(partner.getPhone());
             String expectedRole = partner.getParent() == null ? "DIRECT_PARTNER" : "SUBPARTNER";
             Optional<UserAccount> existing = users.findByEmail(accountEmail);
+            if(existing.isPresent() && !authService.hasRole(existing.get().getId(),expectedRole)) throw new ResponseStatusException(HttpStatus.CONFLICT,"This email already belongs to another account. Ask the applicant to use a different email.");
+            if(existing.isEmpty()) initialPassword=java.util.UUID.randomUUID().toString()+"aA1!";
 
             if (partner.getParent() != null
                     && (!"APPROVED".equals(partner.getParent().getStatus())
@@ -146,7 +148,9 @@ public class AdmissionReferralService {
                 id,
                 admin,
                 "subpartnersAllowed=" + partner.isSubpartnersAllowed());
-        return partnerView(partner);
+        Map<String,Object> response=partnerView(partner);
+        if(initialPassword!=null) response.put("initialPassword",initialPassword);
+        return response;
     }
 
     @Transactional
@@ -284,7 +288,7 @@ public class AdmissionReferralService {
         result.put("id", partner.getId());
         result.put("name", partner.getFullName());
         result.put("status", partner.getStatus());
-        result.put("role", partner.getParent() == null ? "SUPER_PARTNER" : "PARTNER");
+        result.put("role", partner.getParent() == null ? "DIRECT_PARTNER" : "SUBPARTNER");
         result.put("collegeName", partner.getCollegeName());
         result.put("referralCode", partner.getReferralCode());
         result.put("referralUrl", "/admission-partners?ref=" + partner.getReferralCode());

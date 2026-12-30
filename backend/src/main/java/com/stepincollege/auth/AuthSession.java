@@ -33,5 +33,6 @@ public class AuthSession {
     }
 
     public Long getUserId() { return userId; }
+    public Instant getRevokedAt() { return revokedAt; }
     public void revoke(Instant at) { this.revokedAt = at; }
 }

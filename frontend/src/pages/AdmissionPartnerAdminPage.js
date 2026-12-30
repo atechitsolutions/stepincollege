@@ -1,4 +1,4 @@
-import { getCurrentUser } from "../services/authService.js";
+import { API_BASE_URL } from "../config/api.js";
 import {
     getAdminAdmissionPartners,
     getAdminAdmissionLeads,
@@ -24,15 +24,15 @@ const money = (v) =>
     new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" }).format(Number(v || 0));
 
 export default function AdmissionPartnerAdminPage() {
-    const u = getCurrentUser();
-    if (!u || u.role !== "ADMIN")
-        return `<main class="ap-workspace"><section class="ap-workspace-panel"><h1>Administrator access required</h1><p>Sign in with an administrator account to review admission referral partners.</p><a href="/">Return home</a></section></main>`;
     return `<main class="ap-workspace" id="ap-admin-workspace"><header class="ap-workspace-head"><div><p class="ap-eyebrow">StepInStudents · OPERATIONS</p><h1>Admission partner review</h1><p>Review applications, attribute student referrals, confirm admissions and reconcile documented commissions.</p></div><div class="ap-admin-link"><a href="/admin/college-partners">College partner management ↗</a></div></header><p class="ap-form-status" id="ap-admin-status" role="status"></p><section class="ap-workspace-panel ap-table-panel"><p class="ap-eyebrow">APPLICATIONS</p><h2>Partner applicants</h2><div class="ap-table-wrap"><table><thead><tr><th>Applicant</th><th>Contact</th><th>College Name</th><th>Parent</th><th>Status</th><th>Review</th></tr></thead><tbody id="ap-applicants-body"><tr><td colspan="6">Loading applications…</td></tr></tbody></table></div></section><section class="ap-workspace-panel ap-table-panel"><p class="ap-eyebrow">REFERRALS & ADMISSIONS</p><h2>Student referral records</h2><p class="ap-workspace-muted">Mark a lead under review before confirming admission. An admission confirmation is a platform status, not an institutional admission guarantee.</p><div class="ap-table-wrap"><table><thead><tr><th>Lead</th><th>Partner</th><th>Interest</th><th>Status</th><th>Action</th></tr></thead><tbody id="ap-admin-leads-body"><tr><td colspan="5">Loading referrals…</td></tr></tbody></table></div></section><section class="ap-workspace-panel"><p class="ap-eyebrow">RECORD ELIGIBLE COMMISSION</p><h2>Institution remittance record</h2><p class="ap-workspace-muted">Enter the institutional amount and the written partner share. These values are snapshotted in a unique ledger entry; no amount is inferred from an admission alone.</p><form class="ap-form" id="ap-commission-form"><label>Confirmed referral lead ID<input name="leadId" type="number" min="1" step="1" required></label><label>Eligible institutional commission (₹)<input name="institutionalAmount" type="number" min="0" step="0.01" required></label><label>Partner share (%)<input name="partnerSharePercent" type="number" min="0" max="100" step="0.01" required></label><label>Direct partner share (%) for subpartner referral<input name="directPartnerSharePercent" type="number" min="0" max="100" step="0.01" value="0" required></label><label>Institution remittance reference<input name="institutionReference" maxlength="120" required></label><label>Unique transaction key<input name="idempotencyKey" maxlength="80" required></label><button class="ap-button ap-button-primary" type="submit">Record pending commission</button><p id="ap-commission-status" class="ap-form-status" role="status"></p></form></section><section class="ap-workspace-panel ap-table-panel"><p class="ap-eyebrow">FINANCE CONTROL</p><h2>Commission ledger</h2><div class="ap-table-wrap"><table><thead><tr><th>Partner</th><th>Referral</th><th>Institution</th><th>Partner share</th><th>Platform share</th><th>Status</th><th>Reconcile</th></tr></thead><tbody id="ap-admin-ledger-body"><tr><td colspan="7">Loading ledger…</td></tr></tbody></table></div></section><section class="ap-workspace-panel ap-table-panel"><p class="ap-eyebrow">ACCOUNTABILITY</p><h2>Recent audit activity</h2><div class="ap-table-wrap"><table><thead><tr><th>Time</th><th>Action</th><th>Record</th><th>Actor</th><th>Details</th></tr></thead><tbody id="ap-audit-body"><tr><td colspan="5">Loading audit log…</td></tr></table></div></section></main>`;
 }
 
-export function initAdmissionPartnerAdminPage() {
+export async function initAdmissionPartnerAdminPage() {
     const root = document.querySelector("#ap-admin-workspace");
     if (!root) return;
+    let account;
+    try { const response=await fetch(`${API_BASE_URL}/api/v1/auth/me`,{credentials:"include"}); account=await response.json(); } catch { account=null; }
+    if (!account?.roles?.includes("ADMIN")) { root.innerHTML='<section class="ap-workspace-panel"><h1>Administrator access required</h1><p>Sign in with an administrator account to review admission referral partners.</p><a href="/">Return home</a></section>'; return; }
     const status = document.querySelector("#ap-admin-status");
     const createExpandableTable = (tbody, emptyRow) => {
         let rows = [];
@@ -84,7 +84,7 @@ export function initAdmissionPartnerAdminPage() {
     const pricingSection = document.createElement("section");
     pricingSection.className = "ap-workspace-panel ap-table-panel";
     pricingSection.innerHTML =
-        '<p class="ap-eyebrow">COLLEGE COMMISSION SETTINGS</p><h2>College commission prices</h2><p class="ap-workspace-muted">Set the default commission amount for each college. All colleges start at ₹1,000; changing a price affects future commission records only.</p><label class="ap-college-price-search">Search colleges<input type="search" data-college-price-search placeholder="Search by college, city or state" aria-label="Search college commission prices"></label><p class="ap-workspace-muted" data-college-price-status role="status">Loading college prices…</p><div class="ap-table-wrap"><table><thead><tr><th>College / University</th><th>Commission amount (₹)</th><th>Action</th></tr></thead><tbody id="ap-college-price-rows" data-college-price-rows><tr><td colspan="3">Loading colleges…</td></tr></tbody></table></div><button type="button" class="ap-table-action ap-college-price-more" data-college-price-more aria-controls="ap-college-price-rows" aria-expanded="false" hidden>Show more</button>';
+        '<p class="ap-eyebrow">COLLEGE COMMISSION SETTINGS</p><h2>College commission prices</h2><p class="ap-workspace-muted">Set an explicit positive amount for each college. Unconfigured colleges cannot accrue commission.</p><label class="ap-college-price-search">Search colleges<input type="search" data-college-price-search placeholder="Search by college, city or state" aria-label="Search college commission prices"></label><p class="ap-workspace-muted" data-college-price-status role="status">Loading college prices…</p><div class="ap-table-wrap"><table><thead><tr><th>College / University</th><th>Commission amount (₹)</th><th>Action</th></tr></thead><tbody id="ap-college-price-rows" data-college-price-rows><tr><td colspan="3">Loading colleges…</td></tr></tbody></table></div><button type="button" class="ap-table-action ap-college-price-more" data-college-price-more aria-controls="ap-college-price-rows" aria-expanded="false" hidden>Show more</button>';
     root.insertBefore(pricingSection, root.querySelector("#ap-audit-body").closest("section"));
     const applicantsTable = root.querySelector("#ap-applicants-body").closest("table");
     const shareHeader = document.createElement("th");
@@ -161,8 +161,8 @@ export function initAdmissionPartnerAdminPage() {
         const input = button.closest("tr").querySelector("[data-college-price-input]");
         const amount = Number(input.value);
         const priceStatus = pricingSection.querySelector("[data-college-price-status]");
-        if (!input.value.trim() || !Number.isFinite(amount) || amount < 0) {
-            priceStatus.textContent = "Enter a valid non-negative commission amount.";
+        if (!input.value.trim() || !Number.isFinite(amount) || amount <= 0) {
+            priceStatus.textContent = "Enter a positive commission amount.";
             return;
         }
         button.disabled = true;
@@ -231,11 +231,12 @@ export function initAdmissionPartnerAdminPage() {
                         "agreement explicitly permit this direct " +
                         "partner to invite subpartners?",
                 );
-                await decideAdmissionPartner(id, {
+                const decision = await decideAdmissionPartner(id, {
                     status: "APPROVED",
                     userEmail: button.dataset.email,
                     subpartnersAllowed: allow,
                 });
+                if (decision.initialPassword) window.alert(`Share this one-time initial password directly with ${button.dataset.email}:\n\n${decision.initialPassword}\n\nIt will not be shown again.`);
             } else if (action === "terms") {
                 const share = window.prompt(
                     "Partner share percentage (0–100):",

@@ -58,7 +58,7 @@ public class CollegeAdminController {
         colleges.findBySlug(draft.slug().trim()).filter(existing -> !existing.getId().equals(id)).ifPresent(existing -> {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "A college with this slug already exists");
         });
-        return colleges.save(apply(college, draft));
+        java.math.BigDecimal configuredCommission=college.getCommissionAmount(); College updated=apply(college, draft); updated.setCommissionAmount(configuredCommission); return colleges.save(updated);
     }
 
     @DeleteMapping("/{id}")
@@ -70,6 +70,19 @@ public class CollegeAdminController {
         college.setDeletedAt(Instant.now());
         colleges.save(college);
     }
+
+    @GetMapping("/commission-prices")
+    public List<java.util.Map<String,Object>> commissionPrices(HttpServletRequest request) {
+        auth.requireRole(request,"ADMIN");
+        return colleges.findAll().stream().sorted(java.util.Comparator.comparing(College::getName,String.CASE_INSENSITIVE_ORDER)).<java.util.Map<String,Object>>map(c -> {var row=new java.util.LinkedHashMap<String,Object>(); row.put("id",c.getId()); row.put("name",c.getName()); row.put("city",c.getCity()); row.put("state",c.getState()); row.put("commissionAmount",c.getCommissionAmount()); return row;}).toList();
+    }
+
+    @PutMapping("/{id}/commission-price")
+    public java.util.Map<String,Object> commissionPrice(@PathVariable long id,@Valid @RequestBody CommissionPriceRequest body,HttpServletRequest request) {
+        auth.requireRole(request,"ADMIN"); College college=colleges.findById(id).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND,"College not found")); college.setCommissionAmount(body.commissionAmount()); colleges.save(college); return java.util.Map.of("id",id,"commissionAmount",body.commissionAmount());
+    }
+
+    public record CommissionPriceRequest(@jakarta.validation.constraints.NotNull @jakarta.validation.constraints.DecimalMin(value="0.01") java.math.BigDecimal commissionAmount) {}
 
     private static College apply(College college, CollegeDraft draft) {
         college.setName(draft.name().trim());

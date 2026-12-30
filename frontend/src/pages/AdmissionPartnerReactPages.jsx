@@ -6,10 +6,19 @@ import AdmissionPartnerAdminPage, {initAdmissionPartnerAdminPage} from './Admiss
 
 function StaticFeaturePage({render, init}) {
   const root=useRef(null);
-  useEffect(()=>{ if(!root.current)return; root.current.innerHTML=render(); init(); return()=>{root.current.innerHTML='';}; },[render,init]);
-  return <div ref={root}/>;
+  useEffect(()=>{ if(root.current && root.current.dataset.featureInitialized!=='true') { root.current.dataset.featureInitialized='true'; init(); } },[init]);
+  return <div ref={root} dangerouslySetInnerHTML={{__html:render()}}/>;
 }
 export const AdmissionPartnersRoute=()=> <StaticFeaturePage render={AdmissionPartnersPage} init={initAdmissionPartnersPage}/>;
 export const PartnerLoginRoute=()=> <StaticFeaturePage render={PartnerLoginPage} init={initPartnerLoginPage}/>;
 export const PartnerDashboardRoute=()=> <StaticFeaturePage render={AdmissionPartnerDashboardPage} init={initAdmissionPartnerDashboardPage}/>;
 export const PartnerAdminRoute=()=> <StaticFeaturePage render={AdmissionPartnerAdminPage} init={initAdmissionPartnerAdminPage}/>;
+
+export function RouteRoot({home}) {
+  const route=window.location.pathname;
+  if(route==='/admission-partners') return <AdmissionPartnersRoute/>;
+  if(route==='/partner-login') return <PartnerLoginRoute/>;
+  if(route==='/partner-dashboard') return <PartnerDashboardRoute/>;
+  if(route==='/admin/admission-partners') return <PartnerAdminRoute/>;
+  return home;
+}

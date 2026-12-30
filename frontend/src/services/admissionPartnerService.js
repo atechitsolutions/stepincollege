@@ -58,13 +58,13 @@ export const submitAuthenticatedPartnerReferral = (data) =>
         body: JSON.stringify(data),
         partnerSession: true,
     });
-export const getRecommendedColleges = () => request("/colleges/recommended");
+export const getRecommendedColleges = () => request("/v1/colleges?size=12&page=0&sort=name,asc");
 export const searchColleges = (query = "", page = 0, size = 12) =>
-    request(`/colleges?query=${encodeURIComponent(query)}&page=${page}&size=${size}`);
-export const getAdminCollegeCommissionPrices = () => request("/admin/colleges/commission-prices");
+    request(`/v1/colleges?query=${encodeURIComponent(query)}&page=${page}&size=${size}`);
+export const getAdminCollegeCommissionPrices = () => request("/v1/admin/colleges/commission-prices");
 export const updateAdminCollegeCommissionPrice = (id, commissionAmount) =>
-    request(`/admin/colleges/${id}/commission-price`, {
-        method: "PATCH",
+    request(`/v1/admin/colleges/${id}/commission-price`, {
+        method: "PUT",
         body: JSON.stringify({ commissionAmount }),
     });
 export const submitPartnerReferral = (code, data) =>

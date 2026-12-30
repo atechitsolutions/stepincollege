@@ -4,6 +4,7 @@ com\stepincollege\referral\dto\PartnerCommissionTermsRequest.class
 com\stepincollege\cms\CmsMediaRepository.class
 com\stepincollege\faculty\FacultyProfileRepository.class
 com\stepincollege\referral\dto\CommissionRequest.class
+com\stepincollege\college\CollegeAdminController$CommissionPriceRequest.class
 com\stepincollege\auth\AuthController.class
 com\stepincollege\enquiry\EnquiryAdminController$Filter.class
 com\stepincollege\referral\entity\ReferralLead.class
@@ -58,6 +59,7 @@ com\stepincollege\referral\service\AdmissionReferralService.class
 com\stepincollege\cms\CmsContentService$ContentDraft.class
 com\stepincollege\payment\SettlementController$ReviewDraft.class
 com\stepincollege\cms\CmsContentService$PublicCollection.class
+com\stepincollege\referral\controller\PartnerAuthController$PasswordRequest.class
 com\stepincollege\enquiry\EnquiryIntakeService.class
 com\stepincollege\referral\service\CommissionAllocation.class
 com\stepincollege\api\ApiController.class

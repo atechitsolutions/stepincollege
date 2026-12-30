@@ -5,6 +5,9 @@ import { newsArticles } from '../src/newsData.js';
 const siteUrl = 'https://www.stepincollege.com';
 const urls = [
   `${siteUrl}/`,
+  `${siteUrl}/admission-partners`,
+  `${siteUrl}/partner-login`,
+  `${siteUrl}/partner-dashboard`,
   ...newsArticles.map((article) => `${siteUrl}/?article=${encodeURIComponent(article.slug)}`),
 ];
 const entries = urls.map((url) => `  <url>\n    <loc>${url}</loc>\n  </url>`).join('\n');
