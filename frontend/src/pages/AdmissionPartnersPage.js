@@ -5,7 +5,7 @@ import {
     submitPartnerReferral,
     validatePartnerReferralCode,
 } from "../services/admissionPartnerService.js";
-import { CollegeSearch, getCollegeSelections, initCollegeSearch } from "../components/CollegeSearch.js";
+import { CollegeSearch, getCollegeSelection, getCollegeSelections, initCollegeSearch } from "../components/CollegeSearch.js";
 
 const escapeHtml = (value) =>
     String(value ?? "").replace(
@@ -45,7 +45,7 @@ export default function AdmissionPartnersPage() {
 
 
 
-            ${referralCode ? `<section class="ap-interest" id="student-referral" aria-labelledby="ap-student-referral-title"><div class="ap-interest-copy"><p class="ap-eyebrow">STUDENT ENQUIRY</p><h2 id="ap-student-referral-title">Explore an education pathway.</h2><p>You arrived through a partner referral. Share your details only if you agree to be contacted about your education enquiry.</p></div><form class="ap-form" id="ap-student-referral-form"><label>Full name<input name="studentName" autocomplete="name" maxlength="120" required></label><label>Email address<input name="studentEmail" type="email" autocomplete="email" maxlength="180" required></label><label>Phone number<input name="studentPhone" type="tel" autocomplete="tel" maxlength="40"></label><label>Institution interest<input name="institutionInterest" maxlength="180"></label><label class="ap-full-field">Course or programme interest<input name="courseInterest" maxlength="160"></label><label class="ap-consent ap-full-field"><input type="checkbox" name="consent" required><span>I consent to StepInStudents contacting me about this education enquiry and recording this partner referral. See <a href="/privacy-policy">privacy information</a>.</span></label><button class="ap-button ap-button-primary" type="submit">Send student enquiry <span aria-hidden="true">↗</span></button><p class="ap-form-status ap-full-field" id="ap-student-referral-status" role="status"></p></form></section>` : ``}
+            ${referralCode ? `<section class="ap-interest" id="student-referral" aria-labelledby="ap-student-referral-title"><div class="ap-interest-copy"><p class="ap-eyebrow">STUDENT ENQUIRY</p><h2 id="ap-student-referral-title">Explore an education pathway.</h2><p>You arrived through a partner referral. Share your details only if you agree to be contacted about your education enquiry.</p></div><form class="ap-form" id="ap-student-referral-form"><label>Full name<input name="studentName" autocomplete="name" maxlength="120" required></label><label>Email address<input name="studentEmail" type="email" autocomplete="email" maxlength="180" required></label><label>Phone number<input name="studentPhone" type="tel" autocomplete="tel" maxlength="40"></label><div class="ap-field-group ap-full-field"><span class="ap-field-label">College / University</span>${CollegeSearch({ name: "collegeSearch", label: "College or university", placeholder: "Search colleges and universities", required: true })}</div><label class="ap-full-field">Course or programme interest<input name="courseInterest" maxlength="160"></label><label class="ap-consent ap-full-field"><input type="checkbox" name="consent" required><span>I consent to StepInCollege contacting me about this education enquiry and recording this partner referral. See <a href="/privacy-policy">privacy information</a>.</span></label><button class="ap-button ap-button-primary" type="submit">Send student enquiry <span aria-hidden="true">↗</span></button><p class="ap-form-status ap-full-field" id="ap-student-referral-status" role="status"></p></form></section>` : ``}
 
             <section class="ap-interest" id="partner-interest" aria-labelledby="ap-interest-title">
                 <div class="ap-interest-copy"><p class="ap-eyebrow">SIMPLE PARTNER REGISTRATION</p><h2 id="ap-interest-title">Know a college? Join as a partner.</h2><p>Tell us who you are and which college you work with. If you are applying as a subpartner, select Subpartner and enter your super partner’s referral code. Subpartner requests may take 24 to 48 hours to review. Once approved, sign in with your registered email and your full phone number without its country code.</p><div class="ap-interest-aside"><span aria-hidden="true">✦</span><p>Partners work independently or manage an approved partner team. Subpartners join through an approved super partner.</p></div></div>
@@ -83,11 +83,13 @@ export function initAdmissionPartnersPage() {
             event.preventDefault();
             if (!studentForm.reportValidity()) return;
             const button = studentForm.querySelector("button");
+            const selectedCollege = getCollegeSelection(studentForm.querySelector("[data-college-search]"));
+            if (!selectedCollege?.id) { status.textContent = "Choose a college or university from the suggestions."; return; }
             button.disabled = true;
             status.textContent = "Submitting your enquiry…";
             try {
                 const values = Object.fromEntries(new FormData(studentForm));
-                const result = await submitPartnerReferral(code, { ...values, consent: true });
+                const result = await submitPartnerReferral(code, { studentName: values.studentName, studentEmail: values.studentEmail, studentPhone: values.studentPhone, institutionInterest: selectedCollege.name, collegeId: Number(selectedCollege.id), courseInterest: values.courseInterest, consent: true });
                 studentForm.reset();
                 status.textContent = result.message;
             } catch (error) {

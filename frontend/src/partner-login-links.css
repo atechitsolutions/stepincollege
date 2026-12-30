@@ -1,0 +1,4 @@
+.hero-login-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.hero-login-links a,.hero-login-links button{min-height:42px;padding:10px 16px;border:1px solid #d9e0f0;border-radius:10px;background:#fff;color:#172746;font-size:14px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.hero-login-links a:hover,.hero-login-links button:hover{border-color:#526ce5;color:#405bd8}
+@media(max-width:520px){.hero-login-links{gap:8px}.hero-login-links a,.hero-login-links button{font-size:13px;padding:9px 12px}}

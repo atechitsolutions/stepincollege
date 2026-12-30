@@ -345,10 +345,15 @@ public class AdmissionReferralService {
                     HttpStatus.CONFLICT, "This student is already attributed to this partner.");
         ReferralLead lead = new ReferralLead();
         lead.setPartner(partner);
+        if (request.collegeId() != null) {
+            College selectedCollege=colleges.findById(request.collegeId()).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,"College not found."));
+            lead.setCollege(selectedCollege);
+            lead.setInstitutionInterest(selectedCollege.getName());
+        }
         lead.setStudentName(request.studentName().trim());
         lead.setStudentEmail(email);
         lead.setStudentPhone(clean(request.studentPhone()));
-        lead.setInstitutionInterest(clean(request.institutionInterest()));
+        if (lead.getInstitutionInterest() == null) lead.setInstitutionInterest(clean(request.institutionInterest()));
         lead.setCourseInterest(clean(request.courseInterest()));
         lead.setConsentGiven(true);
         lead.setConsentAt(LocalDateTime.now());

@@ -60,7 +60,7 @@ export const submitAuthenticatedPartnerReferral = (data) =>
     });
 export const getRecommendedColleges = () => request("/v1/colleges?size=12&page=0&sort=name,asc");
 export const searchColleges = (query = "", page = 0, size = 12) =>
-    request(`/v1/colleges?query=${encodeURIComponent(query)}&page=${page}&size=${size}`);
+    request(`/v1/colleges?q=${encodeURIComponent(query)}&page=${page}&size=${size}&sort=name,asc`);
 export const getAdminCollegeCommissionPrices = () => request("/v1/admin/colleges/commission-prices");
 export const updateAdminCollegeCommissionPrice = (id, commissionAmount) =>
     request(`/v1/admin/colleges/${id}/commission-price`, {
