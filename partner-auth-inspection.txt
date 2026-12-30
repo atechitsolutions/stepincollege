@@ -1,0 +1,738 @@
+
+========== C:\Users\dell\IdeaProjects\stepincollege\backend\src\main\java\com\stepincollege\auth\AuthService.java ==========
+
+package com.stepincollege.auth;
+
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.Cookie;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.ResponseCookie;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+import org.springframework.http.HttpStatus;
+
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.SecureRandom;
+import java.util.Base64;
+import java.time.Duration;
+import java.time.Instant;
+import java.util.HexFormat;
+import java.util.Locale;
+import javax.crypto.SecretKeyFactory;
+import javax.crypto.spec.PBEKeySpec;
+import org.springframework.jdbc.core.JdbcTemplate;
+
+@Service
+public class AuthService {
+    private static final String COOKIE_NAME = "SIC_AUTH";
+    private static final Duration SESSION_LIFETIME = Duration.ofDays(30);
+    private final UserAccountRepository users;
+    private final AuthSessionRepository sessions;
+    private final StudentProfileRepository profiles;
+    private final JdbcTemplate jdbc;
+    private static final int PASSWORD_ITERATIONS = 210_000;
+    private static final int PASSWORD_KEY_BITS = 256;
+    private final SecureRandom random = new SecureRandom();
+
+    public AuthService(UserAccountRepository users, AuthSessionRepository sessions, StudentProfileRepository profiles, JdbcTemplate jdbc) {
+        this.users = users;
+        this.sessions = sessions;
+        this.profiles = profiles;
+        this.jdbc = jdbc;
+    }
+
+    @Transactional
+    public Long registerFaculty(String fullName, String email, String phone, String password,
+                                HttpServletRequest request, HttpServletResponse response) {
+        String normalizedEmail = normalizeEmail(email);
+        if (users.existsByEmail(normalizedEmail)) throw new ResponseStatusException(HttpStatus.CONFLICT, "email_already_registered");
+        UserAccount user = users.saveAndFlush(new UserAccount(normalizedEmail, hashPassword(password), fullName.trim()));
+        Integer roleId = jdbc.queryForObject("SELECT id FROM roles WHERE code='FACULTY'", Integer.class);
+        jdbc.update("INSERT INTO user_roles(user_id, role_id) VALUES (?, ?)", user.getId(), roleId);
+        issueSession(user, request, response);
+        return user.getId();
+    }
+
+    @Transactional(readOnly = true)
+    public Long requireUserId(HttpServletRequest request) { return userForCookie(request).getId(); }
+
+    @Transactional(readOnly = true)
+    public Long requireRole(HttpServletRequest request, String roleCode) {
+        Long userId = userForCookie(request).getId();
+        Integer assigned = jdbc.queryForObject("SELECT COUNT(*) FROM user_roles ur JOIN roles r ON r.id=ur.role_id WHERE ur.user_id=? AND r.code=?", Integer.class, userId, roleCode);
+        if (assigned == null || assigned == 0) throw new ResponseStatusException(HttpStatus.FORBIDDEN, "role_required");
+        return userId;
+    }
+
+    @Transactional
+    public AccountResponse register(String fullName, String email, String password, String goal,
+                                   HttpServletRequest request, HttpServletResponse response) {
+        String normalizedEmail = normalizeEmail(email);
+        if (users.existsByEmail(normalizedEmail)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "email_already_registered");
+        }
+        UserAccount user = users.saveAndFlush(new UserAccount(normalizedEmail, hashPassword(password), fullName.trim()));
+        Integer roleId = jdbc.queryForObject("SELECT id FROM roles WHERE code='STUDENT'", Integer.class);
+        jdbc.update("INSERT INTO user_roles(user_id, role_id) VALUES (?, ?)", user.getId(), roleId);
+        profiles.save(new StudentProfile(user.getId(), goal == null ? null : goal.trim()));
+        issueSession(user, request, response);
+        return account(user);
+    }
+
+    @Transactional
+    public AccountResponse login(String email, String password, HttpServletRequest request, HttpServletResponse response) {
+        String normalizedEmail = normalizeEmail(email);
+        UserAccount user = users.findByEmail(normalizedEmail).orElse(null);
+        if (user == null || !"ACTIVE".equals(user.getStatus()) || !passwordMatches(password, user.getPasswordHash())) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "invalid_email_or_password");
+        }
+        user.setLastLoginAt(Instant.now());
+        issueSession(user, request, response);
+        return account(user);
+    }
+
+    @Transactional(readOnly = true)
+    public AccountResponse currentAccount(HttpServletRequest request) {
+        UserAccount user = userForCookie(request);
+        return account(user);
+    }
+
+    @Transactional
+    public void logout(HttpServletRequest request, HttpServletResponse response) {
+        String rawToken = authCookie(request);
+        if (rawToken != null) {
+            sessions.findFirstByTokenHashAndRevokedAtIsNullAndExpiresAtAfter(hashToken(rawToken), Instant.now())
+                    .ifPresent(session -> session.revoke(Instant.now()));
+        }
+        response.addHeader(HttpHeaders.SET_COOKIE, expiredCookie(request).toString());
+    }
+
+    private UserAccount userForCookie(HttpServletRequest request) {
+        String rawToken = authCookie(request);
+        if (rawToken == null) throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "sign_in_required");
+        AuthSession session = sessions.findFirstByTokenHashAndRevokedAtIsNullAndExpiresAtAfter(hashToken(rawToken), Instant.now())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "session_expired"));
+        UserAccount user = users.findById(session.getUserId())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "session_expired"));
+        if (!"ACTIVE".equals(user.getStatus())) throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "account_inactive");
+        return user;
+    }
+
+    private AccountResponse account(UserAccount user) {
+        String goal = profiles.findById(user.getId()).map(StudentProfile::getPreferredFields).orElse("");
+        var roles = jdbc.queryForList("SELECT r.code FROM user_roles ur JOIN roles r ON r.id=ur.role_id WHERE ur.user_id=? ORDER BY r.code", String.class, user.getId());
+        return new AccountResponse(user.getId(), user.getFullName(), user.getEmail(), goal, roles);
+    }
+
+    private void issueSession(UserAccount user, HttpServletRequest request, HttpServletResponse response) {
+        byte[] bytes = new byte[32];
+        random.nextBytes(bytes);
+        String rawToken = HexFormat.of().formatHex(bytes);
+        Instant expiresAt = Instant.now().plus(SESSION_LIFETIME);
+        sessions.save(new AuthSession(user.getId(), hashToken(rawToken), expiresAt));
+        response.addHeader(HttpHeaders.SET_COOKIE, authCookie(rawToken, request).toString());
+    }
+
+    private ResponseCookie authCookie(String value, HttpServletRequest request) {
+        return ResponseCookie.from(COOKIE_NAME, value).httpOnly(true).secure(request.isSecure())
+                .sameSite("Lax").path("/api/v1").maxAge(SESSION_LIFETIME).build();
+    }
+
+    private ResponseCookie expiredCookie(HttpServletRequest request) {
+        return ResponseCookie.from(COOKIE_NAME, "").httpOnly(true).secure(request.isSecure())
+                .sameSite("Lax").path("/api/v1").maxAge(Duration.ZERO).build();
+    }
+
+    private static String authCookie(HttpServletRequest request) {
+        Cookie[] cookies = request.getCookies();
+        if (cookies == null) return null;
+        for (Cookie cookie : cookies) if (COOKIE_NAME.equals(cookie.getName())) return cookie.getValue();
+        return null;
+    }
+
+    private static String normalizeEmail(String email) { return email.trim().toLowerCase(Locale.ROOT); }
+
+    private static String hashToken(String token) {
+        try {
+            return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(token.getBytes(StandardCharsets.UTF_8)));
+        } catch (Exception e) {
+            throw new IllegalStateException("SHA-256 is unavailable", e);
+        }
+    }
+
+    private String hashPassword(String password) {
+        byte[] salt = new byte[16];
+        random.nextBytes(salt);
+        byte[] derived = derivePassword(password, salt, PASSWORD_ITERATIONS);
+        return "pbkdf2-sha256$" + PASSWORD_ITERATIONS + "$" + Base64.getUrlEncoder().withoutPadding().encodeToString(salt)
+                + "$" + Base64.getUrlEncoder().withoutPadding().encodeToString(derived);
+    }
+
+    private boolean passwordMatches(String password, String encoded) {
+        try {
+            String[] parts = encoded.split("\\$", -1);
+            if (parts.length != 4 || !parts[0].equals("pbkdf2-sha256")) return false;
+            int iterations = Integer.parseInt(parts[1]);
+            if (iterations < 100_000 || iterations > 1_000_000) return false;
+            byte[] salt = Base64.getUrlDecoder().decode(parts[2]);
+            byte[] expected = Base64.getUrlDecoder().decode(parts[3]);
+            return MessageDigest.isEqual(expected, derivePassword(password, salt, iterations));
+        } catch (RuntimeException e) {
+            return false;
+        }
+    }
+
+    private static byte[] derivePassword(String password, byte[] salt, int iterations) {
+        PBEKeySpec spec = new PBEKeySpec(password.toCharArray(), salt, iterations, PASSWORD_KEY_BITS);
+        try {
+            return SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256").generateSecret(spec).getEncoded();
+        } catch (Exception e) {
+            throw new IllegalStateException("Password hashing is unavailable", e);
+        } finally {
+            spec.clearPassword();
+        }
+    }
+
+    public record AccountResponse(Long id, String name, String email, String goal, java.util.List<String> roles) {}
+}
+
+========== C:\Users\dell\IdeaProjects\stepincollege\backend\src\main\java\com\stepincollege\auth\UserAccount.java ==========
+
+package com.stepincollege.auth;
+
+import jakarta.persistence.*;
+import java.time.Instant;
+
+@Entity
+@Table(name = "users")
+public class UserAccount {
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, unique = true, length = 254)
+    private String email;
+
+    @Column(name = "password_hash", nullable = false, length = 100)
+    private String passwordHash;
+
+    @Column(name = "full_name", nullable = false, length = 160)
+    private String fullName;
+
+    @Column(nullable = false, length = 20)
+    private String status = "ACTIVE";
+
+    @Column(name = "last_login_at")
+    private Instant lastLoginAt;
+
+    @Column(name = "created_at", insertable = false, updatable = false)
+    private Instant createdAt;
+
+    @Column(name = "updated_at", insertable = false, updatable = false)
+    private Instant updatedAt;
+
+    protected UserAccount() {}
+
+    public UserAccount(String email, String passwordHash, String fullName) {
+        this.email = email;
+        this.passwordHash = passwordHash;
+        this.fullName = fullName;
+        this.status = "ACTIVE";
+    }
+
+    public Long getId() { return id; }
+    public String getEmail() { return email; }
+    public String getPasswordHash() { return passwordHash; }
+    public String getFullName() { return fullName; }
+    public String getStatus() { return status; }
+    public void setLastLoginAt(Instant lastLoginAt) { this.lastLoginAt = lastLoginAt; }
+}
+
+========== C:\Users\dell\IdeaProjects\stepincollege\backend\src\main\java\com\stepincollege\auth\AuthController.java ==========
+
+package com.stepincollege.auth;
+
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
+import org.springframework.http.ResponseEntity;
+import java.util.Map;
+
+@RestController
+@RequestMapping("/api/v1/auth")
+public class AuthController {
+    private final AuthService auth;
+
+    public AuthController(AuthService auth) { this.auth = auth; }
+
+    @PostMapping("/register")
+    @ResponseStatus(HttpStatus.CREATED)
+    public AuthService.AccountResponse register(@Valid @RequestBody RegisterRequest body,
+                                                HttpServletRequest request, HttpServletResponse response) {
+        if (!body.password().equals(body.confirmPassword())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "passwords_do_not_match");
+        }
+        return auth.register(body.name(), body.email(), body.password(), body.goal(), request, response);
+    }
+
+    @PostMapping("/login")
+    public AuthService.AccountResponse login(@Valid @RequestBody LoginRequest body,
+                                              HttpServletRequest request, HttpServletResponse response) {
+        return auth.login(body.email(), body.password(), request, response);
+    }
+
+    @GetMapping("/me")
+    public ResponseEntity<?> currentAccount(HttpServletRequest request) {
+        try {
+            return ResponseEntity.ok(auth.currentAccount(request));
+        } catch (ResponseStatusException error) {
+            if (error.getStatusCode().value() == HttpStatus.UNAUTHORIZED.value()) {
+                return ResponseEntity.ok(Map.of("authenticated", false));
+            }
+            throw error;
+        }
+    }
+
+    @PostMapping("/logout")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void logout(HttpServletRequest request, HttpServletResponse response) {
+        auth.logout(request, response);
+    }
+
+    public record RegisterRequest(
+            @NotBlank @Size(max = 160) String name,
+            @NotBlank @Email @Size(max = 254) String email,
+            @NotBlank @Size(min = 10, max = 72) String password,
+            @NotBlank @Size(min = 10, max = 72) String confirmPassword,
+            @NotBlank @Size(max = 500) String goal) {}
+
+    public record LoginRequest(
+            @NotBlank @Email @Size(max = 254) String email,
+            @NotBlank @Size(min = 10, max = 72) String password) {}
+}
+
+========== C:\Users\dell\IdeaProjects\stepincollege\backend\src\main\java\com\stepincollege\college\CollegeRepository.java ==========
+
+package com.stepincollege.college;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+
+public interface CollegeRepository extends JpaRepository<College, Long> {
+    java.util.Optional<College> findBySlug(String slug);
+    @Query("select c from College c where c.deletedAt is null and (:q is null or lower(c.name) like lower(concat('%',:q,'%'))) and (:state is null or lower(c.state)=lower(:state)) and (:city is null or lower(c.city)=lower(:city)) and (:type is null or lower(c.institutionType)=lower(:type))")
+    Page<College> search(@Param("q") String q, @Param("state") String state, @Param("city") String city, @Param("type") String type, Pageable pageable);
+}
+
+========== C:\Users\dell\IdeaProjects\stepincollege\backend\src\main\java\com\stepincollege\referral\entity\AdmissionPartner.java ==========
+
+package com.stepincollege.referral.entity;
+
+import com.ALL_in_one.entity.User;
+import jakarta.persistence.*;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+import lombok.Getter;
+import lombok.Setter;
+
+@Entity
+@Table(
+    name = "admission_partner",
+    uniqueConstraints = {
+      @UniqueConstraint(name = "uk_admission_partner_email", columnNames = "email"),
+      @UniqueConstraint(name = "uk_admission_partner_user", columnNames = "user_id"),
+      @UniqueConstraint(name = "uk_admission_partner_code", columnNames = "referral_code")
+    },
+    indexes = @Index(name = "ix_admission_partner_parent_status", columnList = "parent_id,status"))
+@Getter
+@Setter
+public class AdmissionPartner {
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  private Long id;
+
+  @Column(nullable = false, length = 120)
+  private String fullName;
+
+  @Column(nullable = false, length = 180)
+  private String email;
+
+  @Column(length = 40)
+  private String phone;
+
+  @Column(nullable = false, length = 80)
+  private String experience;
+
+  @Column(name = "college_name", length = 180)
+  private String collegeName;
+
+  @ElementCollection
+  @CollectionTable(
+      name = "admission_partner_colleges",
+      joinColumns = @JoinColumn(name = "partner_id"))
+  @OrderColumn(name = "college_order")
+  @Column(name = "college_name", nullable = false, length = 300)
+  private List<String> collegeNames = new ArrayList<>();
+
+  @Column(name = "consulting_amount", precision = 14, scale = 2)
+  private java.math.BigDecimal consultingAmount;
+
+  @Column(name = "partner_share_percent", precision = 5, scale = 2)
+  private java.math.BigDecimal partnerSharePercent;
+
+  @Column(name = "direct_partner_share_percent", precision = 5, scale = 2)
+  private java.math.BigDecimal directPartnerSharePercent;
+
+  @Column(nullable = false, length = 24)
+  private String status = "PENDING";
+
+  @Column(name = "referral_code", length = 32)
+  private String referralCode;
+
+  @Column(name = "subpartners_allowed", nullable = false)
+  private boolean subpartnersAllowed;
+
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "user_id", unique = true)
+  private User user;
+
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "parent_id")
+  private AdmissionPartner parent;
+
+  @Column(nullable = false)
+  private LocalDateTime consentAt;
+
+  @Column(nullable = false)
+  private LocalDateTime createdAt;
+
+  @Column(nullable = false)
+  private LocalDateTime updatedAt;
+
+  @PrePersist
+  void created() {
+    createdAt = updatedAt = LocalDateTime.now();
+  }
+
+  @PreUpdate
+  void updated() {
+    updatedAt = LocalDateTime.now();
+  }
+}
+
+
+========== C:\Users\dell\IdeaProjects\stepincollege\backend\src\main\java\com\stepincollege\referral\entity\ReferralLead.java ==========
+
+package com.stepincollege.referral.entity;
+
+import com.ALL_in_one.collegecatalog.entity.College;
+import jakarta.persistence.*;
+import java.time.LocalDateTime;
+import lombok.Getter;
+import lombok.Setter;
+
+@Entity
+@Table(
+    name = "referral_lead",
+    uniqueConstraints =
+        @UniqueConstraint(
+            name = "uk_referral_lead_attribution_key",
+            columnNames = "attribution_key"),
+    indexes = {
+      @Index(name = "ix_referral_lead_partner_date", columnList = "partner_id,created_at"),
+      @Index(name = "ix_referral_lead_email", columnList = "student_email")
+    })
+@Getter
+@Setter
+public class ReferralLead {
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  private Long id;
+
+  @ManyToOne(fetch = FetchType.LAZY, optional = false)
+  @JoinColumn(name = "partner_id", nullable = false)
+  private AdmissionPartner partner;
+
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "college_id")
+  private College college;
+
+  @Column(name = "student_name", nullable = false, length = 120)
+  private String studentName;
+
+  @Column(name = "student_email", nullable = false, length = 180)
+  private String studentEmail;
+
+  @Column(name = "student_phone", length = 40)
+  private String studentPhone;
+
+  @Column(length = 180)
+  private String institutionInterest;
+
+  @Column(length = 160)
+  private String courseInterest;
+
+  @Column(name = "consent_given", nullable = false)
+  private boolean consentGiven;
+
+  @Column(name = "consent_at", nullable = false)
+  private LocalDateTime consentAt;
+
+  @Column(name = "attribution_key", nullable = false, length = 36)
+  private String attributionKey;
+
+  @Column(nullable = false, length = 24)
+  private String status = "REFERRED";
+
+  @Column(name = "admission_confirmed_at")
+  private LocalDateTime admissionConfirmedAt;
+
+  @Column(nullable = false)
+  private LocalDateTime createdAt;
+
+  @Column(nullable = false)
+  private LocalDateTime updatedAt;
+
+  @PrePersist
+  void created() {
+    createdAt = updatedAt = LocalDateTime.now();
+  }
+
+  @PreUpdate
+  void updated() {
+    updatedAt = LocalDateTime.now();
+  }
+}
+
+
+========== C:\Users\dell\IdeaProjects\stepincollege\backend\src\main\java\com\stepincollege\referral\entity\ReferralCommission.java ==========
+
+package com.stepincollege.referral.entity;
+
+import jakarta.persistence.*;
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import lombok.Getter;
+import lombok.Setter;
+
+@Entity
+@Table(
+    name = "referral_commission",
+    uniqueConstraints =
+        @UniqueConstraint(
+            name = "uk_referral_commission_idempotency",
+            columnNames = "idempotency_key"),
+    indexes =
+        @Index(name = "ix_referral_commission_partner_status", columnList = "partner_id,status"))
+@Getter
+@Setter
+public class ReferralCommission {
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  private Long id;
+
+  @ManyToOne(fetch = FetchType.LAZY, optional = false)
+  @JoinColumn(name = "partner_id", nullable = false)
+  private AdmissionPartner partner;
+
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "direct_partner_id")
+  private AdmissionPartner directPartner;
+
+  @ManyToOne(fetch = FetchType.LAZY, optional = false)
+  @JoinColumn(name = "lead_id", nullable = false)
+  private ReferralLead lead;
+
+  @Column(name = "institutional_amount", nullable = false, precision = 14, scale = 2)
+  private BigDecimal institutionalAmount;
+
+  @Column(name = "partner_share_percent", nullable = false, precision = 5, scale = 2)
+  private BigDecimal partnerSharePercent;
+
+  @Column(name = "partner_amount", nullable = false, precision = 14, scale = 2)
+  private BigDecimal partnerAmount;
+
+  @Column(name = "direct_partner_share_percent", nullable = false, precision = 5, scale = 2)
+  private BigDecimal directPartnerSharePercent = BigDecimal.ZERO;
+
+  @Column(name = "direct_partner_amount", nullable = false, precision = 14, scale = 2)
+  private BigDecimal directPartnerAmount = BigDecimal.ZERO;
+
+  @Column(name = "platform_amount", nullable = false, precision = 14, scale = 2)
+  private BigDecimal platformAmount;
+
+  @Column(nullable = false, length = 24)
+  private String status = "PENDING_REMITTANCE";
+
+  @Column(name = "idempotency_key", nullable = false, length = 80)
+  private String idempotencyKey;
+
+  @Column(name = "institution_reference", length = 120)
+  private String institutionReference;
+
+  @Column(name = "remittance_reference", length = 120)
+  private String remittanceReference;
+
+  @Column(name = "reconciled_at")
+  private LocalDateTime reconciledAt;
+
+  @Column(name = "created_by", nullable = false, length = 150)
+  private String createdBy;
+
+  @Column(nullable = false)
+  private LocalDateTime createdAt;
+
+  @PrePersist
+  void created() {
+    createdAt = LocalDateTime.now();
+  }
+}
+
+
+========== C:\Users\dell\IdeaProjects\stepincollege\backend\src\main\java\com\stepincollege\referral\controller\PartnerAuthController.java ==========
+
+package com.stepincollege.referral.controller;
+
+import com.stepincollege.referral.dto.PartnerLoginRequest;
+import com.stepincollege.referral.dto.PartnerSession;
+import com.stepincollege.referral.service.PartnerAuthService;
+import jakarta.validation.Valid;
+import jakarta.servlet.http.HttpServletRequest;
+import java.time.Duration;
+import java.util.Map;
+import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.ResponseCookie;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequiredArgsConstructor
+public class PartnerAuthController {
+  private static final String COOKIE_NAME = "PARTNER_SESSION";
+  private final PartnerAuthService service;
+
+  @Value("${app.jwt.expiration}")
+  private long tokenExpirationMillis;
+
+  @Value("${app.security.cookie-secure:false}")
+  private boolean secureCookie;
+
+  @PostMapping("/api/partners/login")
+  public ResponseEntity<Map<String, Object>> login(
+      @Valid @RequestBody PartnerLoginRequest request, HttpServletRequest httpRequest) {
+    PartnerSession session = service.login(request);
+    ResponseCookie cookie =
+        ResponseCookie.from(COOKIE_NAME, session.token())
+            .httpOnly(true)
+            .secure(secureCookie || isSecureRequest(httpRequest))
+            .sameSite("Lax")
+            .path("/api")
+            .maxAge(Duration.ofMillis(tokenExpirationMillis))
+            .build();
+    return ResponseEntity.ok()
+        .header(HttpHeaders.SET_COOKIE, cookie.toString())
+        .body(
+            Map.of(
+                "authenticated",
+                true,
+                "fullName",
+                session.fullName(),
+                "email",
+                session.email(),
+                "role",
+                session.role()));
+  }
+
+  @PostMapping("/api/partners/logout")
+  public ResponseEntity<Void> logout(HttpServletRequest httpRequest) {
+    ResponseCookie cookie =
+        ResponseCookie.from(COOKIE_NAME, "")
+            .httpOnly(true)
+            .secure(secureCookie || isSecureRequest(httpRequest))
+            .sameSite("Lax")
+            .path("/api")
+            .maxAge(Duration.ZERO)
+            .build();
+    return ResponseEntity.noContent().header(HttpHeaders.SET_COOKIE, cookie.toString()).build();
+  }
+
+  private boolean isSecureRequest(HttpServletRequest request) {
+    return request.isSecure()
+        || "https".equalsIgnoreCase(request.getHeader("X-Forwarded-Proto"));
+  }
+}
+
+
+========== C:\Users\dell\IdeaProjects\stepincollege\backend\src\main\java\com\stepincollege\referral\service\PartnerAuthService.java ==========
+
+package com.stepincollege.referral.service;
+
+import com.stepincollege.referral.dto.PartnerLoginRequest;
+import com.stepincollege.referral.dto.PartnerSession;
+import com.stepincollege.referral.entity.AdmissionPartner;
+import com.stepincollege.referral.repository.AdmissionPartnerRepository;
+import com.ALL_in_one.service.JwtService;
+import java.util.Locale;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+
+@Service
+@RequiredArgsConstructor
+public class PartnerAuthService {
+  private final AdmissionPartnerRepository partners;
+  private final PasswordEncoder passwordEncoder;
+  private final JwtService jwtService;
+
+  @Transactional(readOnly = true)
+  public PartnerSession login(PartnerLoginRequest request) {
+    AdmissionPartner partner =
+        partners
+            .findByEmailIgnoreCase(request.email().trim().toLowerCase(Locale.ROOT))
+            .orElseThrow(() ->
+                new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Incorrect email or password."));
+
+    if ("PENDING".equals(partner.getStatus()))
+      throw new ResponseStatusException(
+          HttpStatus.FORBIDDEN, "Your partner application is pending review. Sign in after approval.");
+    if ("REJECTED".equals(partner.getStatus()))
+      throw new ResponseStatusException(
+          HttpStatus.FORBIDDEN, "Your partner application was rejected. Please contact support.");
+    if (!"APPROVED".equals(partner.getStatus()))
+      throw new ResponseStatusException(
+          HttpStatus.FORBIDDEN, "Partner access is not active.");
+
+    var user = partner.getUser();
+    if (user == null
+        || user.getPassword() == null
+        || !("DIRECT_PARTNER".equals(user.getRole()) || "SUBPARTNER".equals(user.getRole()))
+        || !passwordEncoder.matches(request.password(), user.getPassword()))
+      throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Incorrect email or password.");
+
+    return new PartnerSession(
+        jwtService.generateToken(user.getEmail()),
+        partner.getFullName(),
+        partner.getEmail(),
+        user.getRole());
+  }
+}
+

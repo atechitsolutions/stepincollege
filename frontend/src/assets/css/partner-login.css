@@ -1,0 +1,14 @@
+.partner-login-page{min-height:65vh;display:grid;place-items:center;padding:56px 20px;background:#fff;color:#20242b}
+.partner-login-card{width:min(480px,100%);box-sizing:border-box;padding:38px;border:1px solid rgba(34,39,49,.14);border-radius:18px;background:linear-gradient(145deg,#fff,#f8f9fb);box-shadow:0 18px 52px rgba(28,38,58,.08)}
+.partner-login-card h1{margin:0 0 10px;color:#20242b;font:500 38px Georgia,serif}
+.partner-login-card>p:not(.ap-eyebrow){color:#646a74;line-height:1.6}
+.partner-login-card form{display:grid;gap:16px;margin:24px 0}
+.partner-login-card label{display:grid;gap:7px;color:#343943;font-size:13px;font-weight:600}
+.partner-login-card input{width:100%;min-height:46px;box-sizing:border-box;padding:11px 13px;border:1px solid rgba(34,39,49,.19);border-radius:9px;background:#fff;color:#20242b;font:inherit}
+.partner-login-card label small{color:#646a74;font-size:12px;font-weight:400}
+.partner-login-card button{width:100%}
+#partner-login-status{min-height:20px;margin:0;color:#344c98}
+#partner-login-status.is-error{color:#aa312b}
+.partner-login-card>a{color:#354f9b}
+.partner-login-card :focus-visible{outline:3px solid rgba(167,122,34,.65);outline-offset:2px}
+@media(max-width:600px){.partner-login-card{padding:26px}.partner-login-card h1{font-size:32px}}

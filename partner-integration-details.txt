@@ -1,0 +1,497 @@
+
+========== C:\Users\dell\IdeaProjects\stepincollege\backend\src\main\java\com\stepincollege\referral\dto\PartnerSession.java ==========
+
+package com.stepincollege.referral.dto;
+
+public record PartnerSession(String token, String fullName, String email, String role) {}
+
+
+========== C:\Users\dell\IdeaProjects\stepincollege\backend\src\main\java\com\stepincollege\referral\controller\AdmissionReferralController.java ==========
+
+package com.stepincollege.referral.controller;
+
+import com.stepincollege.referral.dto.*;
+import com.stepincollege.referral.service.AdmissionReferralService;
+import jakarta.validation.Valid;
+import java.util.List;
+import java.util.Map;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequiredArgsConstructor
+public class AdmissionReferralController {
+  private final AdmissionReferralService service;
+
+  @PostMapping({"/api/admission-partners/register", "/api/partners/register"})
+  @ResponseStatus(HttpStatus.CREATED)
+  public Map<String, Object> register(@Valid @RequestBody PartnerInterestRequest request) {
+    return service.register(request);
+  }
+
+  @GetMapping("/api/admission-partners/referrals/validate")
+  public Map<String, Object> validate(@RequestParam String code) {
+    return service.validateCode(code);
+  }
+
+  @PostMapping("/api/admission-partners/referrals")
+  @ResponseStatus(HttpStatus.CREATED)
+  public Map<String, Object> referral(
+      @RequestParam String code, @Valid @RequestBody ReferralLeadRequest request) {
+    return service.submitLead(code, request);
+  }
+
+  @PostMapping("/api/referrals")
+  @PreAuthorize("hasAnyRole('DIRECT_PARTNER','SUBPARTNER')")
+  @ResponseStatus(HttpStatus.CREATED)
+  public Map<String, Object> authenticatedReferral(
+      @Valid @RequestBody PartnerReferralRequest request, Authentication auth) {
+    return service.submitAuthenticatedLead(auth.getName(), request);
+  }
+
+  @GetMapping("/api/admission-partners/me")
+  @PreAuthorize("hasAnyRole('DIRECT_PARTNER','SUBPARTNER')")
+  public Map<String, Object> dashboard(Authentication auth) {
+    return service.dashboard(auth.getName());
+  }
+
+  @PostMapping("/api/admission-partners/me/subpartners")
+  @PreAuthorize("hasRole('DIRECT_PARTNER')")
+  @ResponseStatus(HttpStatus.CREATED)
+  public Map<String, Object> invite(
+      @RequestBody @Valid PartnerInterestRequest request, Authentication auth) {
+    var dashboard = service.dashboard(auth.getName());
+    return service.invite(((Number) dashboard.get("id")).longValue(), auth.getName(), request);
+  }
+
+  @GetMapping("/api/admin/admission-partners")
+  @PreAuthorize("hasRole('ADMIN')")
+  public List<Map<String, Object>> partners() {
+    return service.adminList();
+  }
+
+  @GetMapping("/api/admin/admission-partners/leads")
+  @PreAuthorize("hasRole('ADMIN')")
+  public List<Map<String, Object>> leads() {
+    return service.adminLeads();
+  }
+
+  @GetMapping("/api/admin/admission-partners/audit")
+  @PreAuthorize("hasRole('ADMIN')")
+  public List<Map<String, Object>> audit() {
+    return service.adminAudit();
+  }
+
+  @PatchMapping("/api/admin/admission-partners/{id}")
+  @PreAuthorize("hasRole('ADMIN')")
+  public Map<String, Object> decide(
+      @PathVariable Long id,
+      @Valid @RequestBody PartnerDecisionRequest request,
+      Authentication auth) {
+    return service.decide(id, request, auth.getName());
+  }
+
+  @PatchMapping("/api/admin/admission-partners/{id}/commission-terms")
+  @PreAuthorize("hasRole('ADMIN')")
+  public Map<String, Object> commissionTerms(
+      @PathVariable Long id,
+      @RequestBody @Valid PartnerCommissionTermsRequest request,
+      Authentication auth) {
+    return service.setPartnerCommissionTerms(id, request, auth.getName());
+  }
+
+  @PatchMapping("/api/admin/admission-partners/leads/{id}/admission")
+  @PreAuthorize("hasRole('ADMIN')")
+  public Map<String, Object> admission(
+      @PathVariable Long id,
+      @Valid @RequestBody AdmissionStatusRequest request,
+      Authentication auth) {
+    return service.admission(id, request, auth.getName());
+  }
+
+  @PostMapping("/api/admin/admission-partners/commissions")
+  @PreAuthorize("hasRole('ADMIN')")
+  @ResponseStatus(HttpStatus.CREATED)
+  public Map<String, Object> commission(
+      @Valid @RequestBody CommissionRequest request, Authentication auth) {
+    return service.postCommission(request, auth.getName());
+  }
+
+  @GetMapping("/api/admin/admission-partners/commissions")
+  @PreAuthorize("hasRole('ADMIN')")
+  public List<Map<String, Object>> ledger() {
+    return service.adminLedger();
+  }
+
+  @PatchMapping("/api/admin/admission-partners/commissions/{id}")
+  @PreAuthorize("hasRole('ADMIN')")
+  public Map<String, Object> reconcile(
+      @PathVariable Long id, @RequestBody Map<String, String> body, Authentication auth) {
+    return service.reconcile(
+        id, body.getOrDefault("status", ""), body.get("remittanceReference"), auth.getName());
+  }
+}
+
+
+========== C:\Users\dell\IdeaProjects\stepincollege\backend\src\main\java\com\stepincollege\referral\entity\ReferralAuditLog.java ==========
+
+package com.stepincollege.referral.entity;
+
+import jakarta.persistence.*;
+import java.time.LocalDateTime;
+import lombok.Getter;
+import lombok.Setter;
+
+@Entity
+@Table(
+    name = "referral_audit_log",
+    indexes =
+        @Index(
+            name = "ix_referral_audit_entity_time",
+            columnList = "entity_type,entity_id,created_at"))
+@Getter
+@Setter
+public class ReferralAuditLog {
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  private Long id;
+
+  @Column(name = "entity_type", nullable = false, length = 32)
+  private String entityType;
+
+  @Column(name = "entity_id", nullable = false)
+  private Long entityId;
+
+  @Column(nullable = false, length = 64)
+  private String action;
+
+  @Column(nullable = false, length = 180)
+  private String actor;
+
+  @Column(columnDefinition = "TEXT")
+  private String details;
+
+  @Column(nullable = false)
+  private LocalDateTime createdAt;
+
+  @PrePersist
+  void created() {
+    createdAt = LocalDateTime.now();
+  }
+}
+
+
+========== C:\Users\dell\IdeaProjects\stepincollege\backend\src\main\java\com\stepincollege\referral\entity\ReferralCommission.java ==========
+
+package com.stepincollege.referral.entity;
+
+import jakarta.persistence.*;
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import lombok.Getter;
+import lombok.Setter;
+
+@Entity
+@Table(
+    name = "referral_commission",
+    uniqueConstraints =
+        @UniqueConstraint(
+            name = "uk_referral_commission_idempotency",
+            columnNames = "idempotency_key"),
+    indexes =
+        @Index(name = "ix_referral_commission_partner_status", columnList = "partner_id,status"))
+@Getter
+@Setter
+public class ReferralCommission {
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  private Long id;
+
+  @ManyToOne(fetch = FetchType.LAZY, optional = false)
+  @JoinColumn(name = "partner_id", nullable = false)
+  private AdmissionPartner partner;
+
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "direct_partner_id")
+  private AdmissionPartner directPartner;
+
+  @ManyToOne(fetch = FetchType.LAZY, optional = false)
+  @JoinColumn(name = "lead_id", nullable = false)
+  private ReferralLead lead;
+
+  @Column(name = "institutional_amount", nullable = false, precision = 14, scale = 2)
+  private BigDecimal institutionalAmount;
+
+  @Column(name = "partner_share_percent", nullable = false, precision = 5, scale = 2)
+  private BigDecimal partnerSharePercent;
+
+  @Column(name = "partner_amount", nullable = false, precision = 14, scale = 2)
+  private BigDecimal partnerAmount;
+
+  @Column(name = "direct_partner_share_percent", nullable = false, precision = 5, scale = 2)
+  private BigDecimal directPartnerSharePercent = BigDecimal.ZERO;
+
+  @Column(name = "direct_partner_amount", nullable = false, precision = 14, scale = 2)
+  private BigDecimal directPartnerAmount = BigDecimal.ZERO;
+
+  @Column(name = "platform_amount", nullable = false, precision = 14, scale = 2)
+  private BigDecimal platformAmount;
+
+  @Column(nullable = false, length = 24)
+  private String status = "PENDING_REMITTANCE";
+
+  @Column(name = "idempotency_key", nullable = false, length = 80)
+  private String idempotencyKey;
+
+  @Column(name = "institution_reference", length = 120)
+  private String institutionReference;
+
+  @Column(name = "remittance_reference", length = 120)
+  private String remittanceReference;
+
+  @Column(name = "reconciled_at")
+  private LocalDateTime reconciledAt;
+
+  @Column(name = "created_by", nullable = false, length = 150)
+  private String createdBy;
+
+  @Column(nullable = false)
+  private LocalDateTime createdAt;
+
+  @PrePersist
+  void created() {
+    createdAt = LocalDateTime.now();
+  }
+}
+
+
+========== C:\Users\dell\IdeaProjects\stepincollege\backend\src\main\java\com\stepincollege\referral\entity\AdmissionPartner.java ==========
+
+package com.stepincollege.referral.entity;
+
+import com.ALL_in_one.entity.User;
+import jakarta.persistence.*;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+import lombok.Getter;
+import lombok.Setter;
+
+@Entity
+@Table(
+    name = "admission_partner",
+    uniqueConstraints = {
+      @UniqueConstraint(name = "uk_admission_partner_email", columnNames = "email"),
+      @UniqueConstraint(name = "uk_admission_partner_user", columnNames = "user_id"),
+      @UniqueConstraint(name = "uk_admission_partner_code", columnNames = "referral_code")
+    },
+    indexes = @Index(name = "ix_admission_partner_parent_status", columnList = "parent_id,status"))
+@Getter
+@Setter
+public class AdmissionPartner {
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  private Long id;
+
+  @Column(nullable = false, length = 120)
+  private String fullName;
+
+  @Column(nullable = false, length = 180)
+  private String email;
+
+  @Column(length = 40)
+  private String phone;
+
+  @Column(nullable = false, length = 80)
+  private String experience;
+
+  @Column(name = "college_name", length = 180)
+  private String collegeName;
+
+  @ElementCollection
+  @CollectionTable(
+      name = "admission_partner_colleges",
+      joinColumns = @JoinColumn(name = "partner_id"))
+  @OrderColumn(name = "college_order")
+  @Column(name = "college_name", nullable = false, length = 300)
+  private List<String> collegeNames = new ArrayList<>();
+
+  @Column(name = "consulting_amount", precision = 14, scale = 2)
+  private java.math.BigDecimal consultingAmount;
+
+  @Column(name = "partner_share_percent", precision = 5, scale = 2)
+  private java.math.BigDecimal partnerSharePercent;
+
+  @Column(name = "direct_partner_share_percent", precision = 5, scale = 2)
+  private java.math.BigDecimal directPartnerSharePercent;
+
+  @Column(nullable = false, length = 24)
+  private String status = "PENDING";
+
+  @Column(name = "referral_code", length = 32)
+  private String referralCode;
+
+  @Column(name = "subpartners_allowed", nullable = false)
+  private boolean subpartnersAllowed;
+
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "user_id", unique = true)
+  private User user;
+
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "parent_id")
+  private AdmissionPartner parent;
+
+  @Column(nullable = false)
+  private LocalDateTime consentAt;
+
+  @Column(nullable = false)
+  private LocalDateTime createdAt;
+
+  @Column(nullable = false)
+  private LocalDateTime updatedAt;
+
+  @PrePersist
+  void created() {
+    createdAt = updatedAt = LocalDateTime.now();
+  }
+
+  @PreUpdate
+  void updated() {
+    updatedAt = LocalDateTime.now();
+  }
+}
+
+
+========== C:\Users\dell\IdeaProjects\stepincollege\backend\src\main\java\com\stepincollege\referral\entity\ReferralLead.java ==========
+
+package com.stepincollege.referral.entity;
+
+import com.ALL_in_one.collegecatalog.entity.College;
+import jakarta.persistence.*;
+import java.time.LocalDateTime;
+import lombok.Getter;
+import lombok.Setter;
+
+@Entity
+@Table(
+    name = "referral_lead",
+    uniqueConstraints =
+        @UniqueConstraint(
+            name = "uk_referral_lead_attribution_key",
+            columnNames = "attribution_key"),
+    indexes = {
+      @Index(name = "ix_referral_lead_partner_date", columnList = "partner_id,created_at"),
+      @Index(name = "ix_referral_lead_email", columnList = "student_email")
+    })
+@Getter
+@Setter
+public class ReferralLead {
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  private Long id;
+
+  @ManyToOne(fetch = FetchType.LAZY, optional = false)
+  @JoinColumn(name = "partner_id", nullable = false)
+  private AdmissionPartner partner;
+
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "college_id")
+  private College college;
+
+  @Column(name = "student_name", nullable = false, length = 120)
+  private String studentName;
+
+  @Column(name = "student_email", nullable = false, length = 180)
+  private String studentEmail;
+
+  @Column(name = "student_phone", length = 40)
+  private String studentPhone;
+
+  @Column(length = 180)
+  private String institutionInterest;
+
+  @Column(length = 160)
+  private String courseInterest;
+
+  @Column(name = "consent_given", nullable = false)
+  private boolean consentGiven;
+
+  @Column(name = "consent_at", nullable = false)
+  private LocalDateTime consentAt;
+
+  @Column(name = "attribution_key", nullable = false, length = 36)
+  private String attributionKey;
+
+  @Column(nullable = false, length = 24)
+  private String status = "REFERRED";
+
+  @Column(name = "admission_confirmed_at")
+  private LocalDateTime admissionConfirmedAt;
+
+  @Column(nullable = false)
+  private LocalDateTime createdAt;
+
+  @Column(nullable = false)
+  private LocalDateTime updatedAt;
+
+  @PrePersist
+  void created() {
+    createdAt = updatedAt = LocalDateTime.now();
+  }
+
+  @PreUpdate
+  void updated() {
+    updatedAt = LocalDateTime.now();
+  }
+}
+
+
+IdeaProjects\stepincollege\backend\src\main\java\com\stepincollege\auth\AuthController.java:16:@RequestMapping("/api/v1/auth")
+IdeaProjects\stepincollege\backend\src\main\java\com\stepincollege\auth\AuthService.java:5:import jakarta.servlet.http.Cookie;
+IdeaProjects\stepincollege\backend\src\main\java\com\stepincollege\auth\AuthService.java:7:import 
+org.springframework.http.ResponseCookie;
+IdeaProjects\stepincollege\backend\src\main\java\com\stepincollege\auth\AuthService.java:27:    private static final String 
+COOKIE_NAME = "SIC_AUTH";
+IdeaProjects\stepincollege\backend\src\main\java\com\stepincollege\auth\AuthService.java:57:    public Long 
+requireUserId(HttpServletRequest request) { return userForCookie(request).getId(); }
+IdeaProjects\stepincollege\backend\src\main\java\com\stepincollege\auth\AuthService.java:61:        Long userId = 
+userForCookie(request).getId();
+IdeaProjects\stepincollege\backend\src\main\java\com\stepincollege\auth\AuthService.java:96:        UserAccount user = 
+userForCookie(request);
+IdeaProjects\stepincollege\backend\src\main\java\com\stepincollege\auth\AuthService.java:102:        String rawToken = 
+authCookie(request);
+IdeaProjects\stepincollege\backend\src\main\java\com\stepincollege\auth\AuthService.java:107:        
+response.addHeader(HttpHeaders.SET_COOKIE, expiredCookie(request).toString());
+IdeaProjects\stepincollege\backend\src\main\java\com\stepincollege\auth\AuthService.java:110:    private UserAccount 
+userForCookie(HttpServletRequest request) {
+IdeaProjects\stepincollege\backend\src\main\java\com\stepincollege\auth\AuthService.java:111:        String rawToken = 
+authCookie(request);
+IdeaProjects\stepincollege\backend\src\main\java\com\stepincollege\auth\AuthService.java:133:        
+response.addHeader(HttpHeaders.SET_COOKIE, authCookie(rawToken, request).toString());
+IdeaProjects\stepincollege\backend\src\main\java\com\stepincollege\auth\AuthService.java:136:    private ResponseCookie 
+authCookie(String value, HttpServletRequest request) {
+IdeaProjects\stepincollege\backend\src\main\java\com\stepincollege\auth\AuthService.java:137:        return 
+ResponseCookie.from(COOKIE_NAME, value).httpOnly(true).secure(request.isSecure())
+IdeaProjects\stepincollege\backend\src\main\java\com\stepincollege\auth\AuthService.java:138:                
+.sameSite("Lax").path("/api/v1").maxAge(SESSION_LIFETIME).build();
+IdeaProjects\stepincollege\backend\src\main\java\com\stepincollege\auth\AuthService.java:141:    private ResponseCookie 
+expiredCookie(HttpServletRequest request) {
+IdeaProjects\stepincollege\backend\src\main\java\com\stepincollege\auth\AuthService.java:142:        return 
+ResponseCookie.from(COOKIE_NAME, "").httpOnly(true).secure(request.isSecure())
+IdeaProjects\stepincollege\backend\src\main\java\com\stepincollege\auth\AuthService.java:143:                
+.sameSite("Lax").path("/api/v1").maxAge(Duration.ZERO).build();
+IdeaProjects\stepincollege\backend\src\main\java\com\stepincollege\auth\AuthService.java:146:    private static String 
+authCookie(HttpServletRequest request) {
+IdeaProjects\stepincollege\backend\src\main\java\com\stepincollege\auth\AuthService.java:147:        Cookie[] cookies = 
+request.getCookies();
+IdeaProjects\stepincollege\backend\src\main\java\com\stepincollege\auth\AuthService.java:148:        if (cookies == null) return 
+null;
+IdeaProjects\stepincollege\backend\src\main\java\com\stepincollege\auth\AuthService.java:149:        for (Cookie cookie : cookies) 
+if (COOKIE_NAME.equals(cookie.getName())) return cookie.getValue();
+
+
+
