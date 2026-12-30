@@ -7,7 +7,7 @@ import jakarta.validation.Valid;
 import jakarta.servlet.http.HttpServletRequest;
 import java.time.Duration;
 import java.util.Map;
-import lombok.RequiredArgsConstructor;
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseCookie;
@@ -17,31 +17,22 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequiredArgsConstructor
 public class PartnerAuthController {
   private static final String COOKIE_NAME = "PARTNER_SESSION";
   private final PartnerAuthService service;
+  private final com.stepincollege.auth.AuthService authService;
 
-  @Value("${app.jwt.expiration}")
-  private long tokenExpirationMillis;
+  public PartnerAuthController(PartnerAuthService service, com.stepincollege.auth.AuthService authService) { this.service=service; this.authService=authService; }
 
   @Value("${app.security.cookie-secure:false}")
   private boolean secureCookie;
 
   @PostMapping("/api/partners/login")
   public ResponseEntity<Map<String, Object>> login(
-      @Valid @RequestBody PartnerLoginRequest request, HttpServletRequest httpRequest) {
+      @Valid @RequestBody PartnerLoginRequest request, HttpServletRequest httpRequest, HttpServletResponse response) {
     PartnerSession session = service.login(request);
-    ResponseCookie cookie =
-        ResponseCookie.from(COOKIE_NAME, session.token())
-            .httpOnly(true)
-            .secure(secureCookie || isSecureRequest(httpRequest))
-            .sameSite("Lax")
-            .path("/api")
-            .maxAge(Duration.ofMillis(tokenExpirationMillis))
-            .build();
+    authService.login(request.email(), request.password(), httpRequest, response);
     return ResponseEntity.ok()
-        .header(HttpHeaders.SET_COOKIE, cookie.toString())
         .body(
             Map.of(
                 "authenticated",
@@ -56,15 +47,7 @@ public class PartnerAuthController {
 
   @PostMapping("/api/partners/logout")
   public ResponseEntity<Void> logout(HttpServletRequest httpRequest) {
-    ResponseCookie cookie =
-        ResponseCookie.from(COOKIE_NAME, "")
-            .httpOnly(true)
-            .secure(secureCookie || isSecureRequest(httpRequest))
-            .sameSite("Lax")
-            .path("/api")
-            .maxAge(Duration.ZERO)
-            .build();
-    return ResponseEntity.noContent().header(HttpHeaders.SET_COOKIE, cookie.toString()).build();
+    return ResponseEntity.noContent().build();
   }
 
   private boolean isSecureRequest(HttpServletRequest request) {

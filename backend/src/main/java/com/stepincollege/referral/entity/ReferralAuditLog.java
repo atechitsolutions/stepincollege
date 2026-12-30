@@ -2,8 +2,6 @@ package com.stepincollege.referral.entity;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
-import lombok.Getter;
-import lombok.Setter;
 
 @Entity
 @Table(
@@ -12,8 +10,6 @@ import lombok.Setter;
         @Index(
             name = "ix_referral_audit_entity_time",
             columnList = "entity_type,entity_id,created_at"))
-@Getter
-@Setter
 public class ReferralAuditLog {
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -41,5 +37,7 @@ public class ReferralAuditLog {
   void created() {
     createdAt = LocalDateTime.now();
   }
+  public void setEntityType(String v){entityType=v;} public void setEntityId(Long v){entityId=v;} public void setAction(String v){action=v;} public void setActor(String v){actor=v;} public void setDetails(String v){details=v;}
+  public Long getId(){return id;} public String getEntityType(){return entityType;} public Long getEntityId(){return entityId;} public String getAction(){return action;} public String getActor(){return actor;} public String getDetails(){return details;} public LocalDateTime getCreatedAt(){return createdAt;}
 }
 

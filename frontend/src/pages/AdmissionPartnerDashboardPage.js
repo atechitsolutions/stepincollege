@@ -59,7 +59,7 @@ export function initAdmissionPartnerDashboardPage() {
                 `Good to see you, ${d.name || "Partner"}`;
             document.querySelector("#ap-referral-code").textContent =
                 referralCode || "Not assigned";
-            const isSuper = d.role === "SUPER_PARTNER";
+            const isSuper = d.role === "DIRECT_PARTNER" || d.role === "SUPER_PARTNER";
             document
                 .querySelector("#ap-subpartners-body")
                 ?.closest("section")

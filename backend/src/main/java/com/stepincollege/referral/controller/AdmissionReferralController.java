@@ -5,16 +5,14 @@ import com.stepincollege.referral.service.AdmissionReferralService;
 import jakarta.validation.Valid;
 import java.util.List;
 import java.util.Map;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
-import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequiredArgsConstructor
 public class AdmissionReferralController {
   private final AdmissionReferralService service;
+  private final com.stepincollege.auth.AuthService auth;
+  public AdmissionReferralController(AdmissionReferralService service, com.stepincollege.auth.AuthService auth) { this.service=service; this.auth=auth; }
 
   @PostMapping({"/api/admission-partners/register", "/api/partners/register"})
   @ResponseStatus(HttpStatus.CREATED)
@@ -35,93 +33,84 @@ public class AdmissionReferralController {
   }
 
   @PostMapping("/api/referrals")
-  @PreAuthorize("hasAnyRole('DIRECT_PARTNER','SUBPARTNER')")
   @ResponseStatus(HttpStatus.CREATED)
   public Map<String, Object> authenticatedReferral(
-      @Valid @RequestBody PartnerReferralRequest request, Authentication auth) {
-    return service.submitAuthenticatedLead(auth.getName(), request);
+      @Valid @RequestBody PartnerReferralRequest request, jakarta.servlet.http.HttpServletRequest requestContext) {
+    Long userId=auth.requireUserId(requestContext); if(!auth.hasRole(userId,"DIRECT_PARTNER")&&!auth.hasRole(userId,"SUBPARTNER")) throw new org.springframework.web.server.ResponseStatusException(HttpStatus.FORBIDDEN,"partner_role_required");
+    return service.submitAuthenticatedLead(auth.currentEmail(userId), request);
   }
 
   @GetMapping("/api/admission-partners/me")
-  @PreAuthorize("hasAnyRole('DIRECT_PARTNER','SUBPARTNER')")
-  public Map<String, Object> dashboard(Authentication auth) {
-    return service.dashboard(auth.getName());
+  public Map<String, Object> dashboard(jakarta.servlet.http.HttpServletRequest request) {
+    Long userId=auth.requireUserId(request); return service.dashboard(auth.currentEmail(userId));
   }
 
   @PostMapping("/api/admission-partners/me/subpartners")
-  @PreAuthorize("hasRole('DIRECT_PARTNER')")
   @ResponseStatus(HttpStatus.CREATED)
   public Map<String, Object> invite(
-      @RequestBody @Valid PartnerInterestRequest request, Authentication auth) {
-    var dashboard = service.dashboard(auth.getName());
-    return service.invite(((Number) dashboard.get("id")).longValue(), auth.getName(), request);
+      @RequestBody @Valid PartnerInterestRequest request, jakarta.servlet.http.HttpServletRequest context) {
+    Long uid=auth.requireRole(context,"DIRECT_PARTNER"); String email=auth.currentEmail(uid); var dashboard=service.dashboard(email);
+    return service.invite(((Number)dashboard.get("id")).longValue(), email, request);
   }
 
   @GetMapping("/api/admin/admission-partners")
-  @PreAuthorize("hasRole('ADMIN')")
-  public List<Map<String, Object>> partners() {
+  public List<Map<String, Object>> partners(jakarta.servlet.http.HttpServletRequest context) { admin(context);
     return service.adminList();
   }
 
   @GetMapping("/api/admin/admission-partners/leads")
-  @PreAuthorize("hasRole('ADMIN')")
-  public List<Map<String, Object>> leads() {
+  public List<Map<String, Object>> leads(jakarta.servlet.http.HttpServletRequest context) { admin(context);
     return service.adminLeads();
   }
 
   @GetMapping("/api/admin/admission-partners/audit")
-  @PreAuthorize("hasRole('ADMIN')")
-  public List<Map<String, Object>> audit() {
+  public List<Map<String, Object>> audit(jakarta.servlet.http.HttpServletRequest context) { admin(context);
     return service.adminAudit();
   }
 
   @PatchMapping("/api/admin/admission-partners/{id}")
-  @PreAuthorize("hasRole('ADMIN')")
   public Map<String, Object> decide(
       @PathVariable Long id,
       @Valid @RequestBody PartnerDecisionRequest request,
-      Authentication auth) {
-    return service.decide(id, request, auth.getName());
+      jakarta.servlet.http.HttpServletRequest context) {
+    return service.decide(id, request, administrator(context));
   }
 
   @PatchMapping("/api/admin/admission-partners/{id}/commission-terms")
-  @PreAuthorize("hasRole('ADMIN')")
   public Map<String, Object> commissionTerms(
       @PathVariable Long id,
       @RequestBody @Valid PartnerCommissionTermsRequest request,
-      Authentication auth) {
-    return service.setPartnerCommissionTerms(id, request, auth.getName());
+      jakarta.servlet.http.HttpServletRequest context) {
+    return service.setPartnerCommissionTerms(id, request, administrator(context));
   }
 
   @PatchMapping("/api/admin/admission-partners/leads/{id}/admission")
-  @PreAuthorize("hasRole('ADMIN')")
   public Map<String, Object> admission(
       @PathVariable Long id,
       @Valid @RequestBody AdmissionStatusRequest request,
-      Authentication auth) {
-    return service.admission(id, request, auth.getName());
+      jakarta.servlet.http.HttpServletRequest context) {
+    return service.admission(id, request, administrator(context));
   }
 
   @PostMapping("/api/admin/admission-partners/commissions")
-  @PreAuthorize("hasRole('ADMIN')")
   @ResponseStatus(HttpStatus.CREATED)
   public Map<String, Object> commission(
-      @Valid @RequestBody CommissionRequest request, Authentication auth) {
-    return service.postCommission(request, auth.getName());
+      @Valid @RequestBody CommissionRequest request, jakarta.servlet.http.HttpServletRequest context) {
+    return service.postCommission(request, administrator(context));
   }
 
   @GetMapping("/api/admin/admission-partners/commissions")
-  @PreAuthorize("hasRole('ADMIN')")
-  public List<Map<String, Object>> ledger() {
+  public List<Map<String, Object>> ledger(jakarta.servlet.http.HttpServletRequest context) { admin(context);
     return service.adminLedger();
   }
 
   @PatchMapping("/api/admin/admission-partners/commissions/{id}")
-  @PreAuthorize("hasRole('ADMIN')")
   public Map<String, Object> reconcile(
-      @PathVariable Long id, @RequestBody Map<String, String> body, Authentication auth) {
+      @PathVariable Long id, @RequestBody Map<String, String> body, jakarta.servlet.http.HttpServletRequest context) {
     return service.reconcile(
-        id, body.getOrDefault("status", ""), body.get("remittanceReference"), auth.getName());
+        id, body.getOrDefault("status", ""), body.get("remittanceReference"), administrator(context));
   }
+  private void admin(jakarta.servlet.http.HttpServletRequest request){auth.requireRole(request,"ADMIN");}
+  private String administrator(jakarta.servlet.http.HttpServletRequest request){Long id=auth.requireRole(request,"ADMIN"); return auth.currentEmail(id);}
 }
 

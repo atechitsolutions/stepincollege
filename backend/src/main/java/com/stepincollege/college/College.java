@@ -30,10 +30,11 @@ public class College {
     @Column(name="data_note", length=1000) private String dataNote;
     @Column(name="campus_image_url", length=1000) private String campusImageUrl;
     @Column(name="image_source_url", length=1000) private String imageSourceUrl;
+    @Column(name="commission_amount", precision=14, scale=2) private java.math.BigDecimal commissionAmount;
     @Column(name="deleted_at") private Instant deletedAt;
     public College(){}
     public void setName(String v){name=v;} public void setSlug(String v){slug=v;} public void setInstitutionType(String v){institutionType=v;} public void setOwnership(String v){ownership=v;} public void setCity(String v){city=v;} public void setDistrict(String v){district=v;} public void setState(String v){state=v;} public void setAddress(String v){address=v;} public void setDescription(String v){description=v;} public void setOfficialWebsite(String v){officialWebsite=v;} public void setSourceUrl(String v){sourceUrl=v;} public void setVerificationStatus(String v){verificationStatus=v;} public void setAdmissionStatus(String v){admissionStatus=v;} public void setCollegeCategory(String v){collegeCategory=v;} public void setPlaceArea(String v){placeArea=v;} public void setRankNote(String v){rankNote=v;} public void setEntranceExam(String v){entranceExam=v;} public void setMainCourses(String v){mainCourses=v;} public void setDataNote(String v){dataNote=v;} public void setCampusImageUrl(String v){campusImageUrl=v;} public void setImageSourceUrl(String v){imageSourceUrl=v;} public void setDeletedAt(Instant v){deletedAt=v;}
-    public Long getId(){return id;} public String getName(){return name;} public String getSlug(){return slug;}
+    public Long getId(){return id;} public String getName(){return name;} public String getSlug(){return slug;} public java.math.BigDecimal getCommissionAmount(){return commissionAmount;} public void setCommissionAmount(java.math.BigDecimal value){commissionAmount=value;}
     public String getInstitutionType(){return institutionType;} public String getOwnership(){return ownership;}
     public String getCity(){return city;} public String getDistrict(){return district;} public String getState(){return state;} public String getAddress(){return address;} public String getDescription(){return description;}
     public String getOfficialWebsite(){return officialWebsite;} public String getSourceUrl(){return sourceUrl;}

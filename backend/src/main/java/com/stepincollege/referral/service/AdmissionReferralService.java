@@ -1,36 +1,41 @@
 package com.stepincollege.referral.service;
 
-import com.ALL_in_one.collegecatalog.entity.College;
-import com.ALL_in_one.collegecatalog.repository.CollegeRepository;
-import com.ALL_in_one.entity.User;
+import com.stepincollege.auth.AuthService;
+import com.stepincollege.auth.UserAccount;
+import com.stepincollege.auth.UserAccountRepository;
+import com.stepincollege.college.College;
+import com.stepincollege.college.CollegeRepository;
 import com.stepincollege.referral.dto.*;
 import com.stepincollege.referral.entity.*;
 import com.stepincollege.referral.repository.*;
 import com.stepincollege.referral.repository.ReferralAuditLogRepository;
-import com.ALL_in_one.repository.UserRepository;
-import com.ALL_in_one.notification.EmailNotificationService;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDateTime;
 import java.util.*;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
-import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.mail.SimpleMailMessage;
+import org.springframework.mail.javamail.JavaMailSender;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 @Service
-@RequiredArgsConstructor
 public class AdmissionReferralService {
     private final AdmissionPartnerRepository partners;
     private final ReferralLeadRepository leads;
     private final ReferralCommissionRepository commissions;
     private final ReferralAuditLogRepository auditLogs;
-    private final UserRepository users;
+    private final UserAccountRepository users;
     private final CollegeRepository colleges;
-    private final PasswordEncoder passwordEncoder;
-    private final EmailNotificationService emailNotifications;
+    private final AuthService authService;
+    private final JavaMailSender mailSender;
+    @Value("${app.mail.admin-email:}") private String adminEmail;
+
+    public AdmissionReferralService(AdmissionPartnerRepository partners, ReferralLeadRepository leads, ReferralCommissionRepository commissions, ReferralAuditLogRepository auditLogs, UserAccountRepository users, CollegeRepository colleges, AuthService authService, JavaMailSender mailSender) {
+        this.partners=partners; this.leads=leads; this.commissions=commissions; this.auditLogs=auditLogs; this.users=users; this.colleges=colleges; this.authService=authService; this.mailSender=mailSender;
+    }
 
     @Transactional
     public Map<String, Object> register(PartnerInterestRequest request) {
@@ -81,9 +86,7 @@ public class AdmissionReferralService {
         partner.setParent(parent);
         partner.setConsentAt(LocalDateTime.now());
         partners.save(partner);
-        emailNotifications.enqueue("Admission partner registration", "Admission partners page", Map.of(
-                "Name", partner.getFullName(), "Email", partner.getEmail(), "Phone", Objects.toString(partner.getPhone(), ""),
-                "College", String.join(", ", collegeNames), "Request type", subpartnerRequest ? "Subpartner" : "Partner"));
+        notifyEmail(adminEmail, "New admission partner application", partner.getFullName()+" <"+partner.getEmail()+"> requested "+(subpartnerRequest?"subpartner":"direct partner")+" access for "+String.join(", ",collegeNames));
         String action =
                 subpartnerRequest ? "SUBPARTNER_REQUEST_SUBMITTED" : "PARTNER_INTEREST_SUBMITTED";
         String details =
@@ -119,23 +122,7 @@ public class AdmissionReferralService {
                         HttpStatus.BAD_REQUEST, "The partner account email must match the applicant email.");
             String initialPassword = phoneNumberWithoutCountryCode(partner.getPhone());
             String expectedRole = partner.getParent() == null ? "DIRECT_PARTNER" : "SUBPARTNER";
-            Optional<User> existing = users.findByEmail(accountEmail);
-            User user;
-            if (existing.isPresent()) {
-                user = existing.get();
-            } else {
-                user = new User();
-                user.setFullName(partner.getFullName());
-                user.setEmail(accountEmail);
-                user.setRole(expectedRole);
-                user.setCreatedAt(LocalDateTime.now());
-            }
-
-            if (!"STUDENT".equals(user.getRole()) && !expectedRole.equals(user.getRole())) {
-                throw new ResponseStatusException(
-                        HttpStatus.BAD_REQUEST,
-                        "That account has a role that cannot be assigned to this partner relationship.");
-            }
+            Optional<UserAccount> existing = users.findByEmail(accountEmail);
 
             if (partner.getParent() != null
                     && (!"APPROVED".equals(partner.getParent().getStatus())
@@ -145,14 +132,7 @@ public class AdmissionReferralService {
                         "The direct partner is not authorised to manage this subpartner relationship.");
             }
 
-            if ("STUDENT".equals(user.getRole())) {
-                user.setRole(expectedRole);
-            }
-
-            // The users.password column is NOT NULL, so set the encoded password
-            // before saving a newly-created user.
-            user.setPassword(passwordEncoder.encode(initialPassword));
-            user = users.save(user);
+            UserAccount user = authService.provisionPartnerAccount(accountEmail, partner.getFullName(), initialPassword, expectedRole);
             partner.setUser(user);
             partner.setReferralCode(
                     partner.getReferralCode() == null ? newCode() : partner.getReferralCode());
@@ -200,9 +180,7 @@ public class AdmissionReferralService {
         sub.setConsentAt(LocalDateTime.now());
         sub.setParent(parent);
         partners.save(sub);
-        emailNotifications.enqueue("Admission subpartner request", "Admission partner dashboard", Map.of(
-                "Submission ID", sub.getId(), "Name", sub.getFullName(), "Email", sub.getEmail(),
-                "Phone", Objects.toString(sub.getPhone(), ""), "Parent partner", parent.getFullName()));
+        notifyEmail(adminEmail, "New admission subpartner application", sub.getFullName()+" <"+sub.getEmail()+"> applied under "+parent.getFullName());
         audit(
                 "SUBPARTNER_INVITED",
                 "PARTNER",
@@ -372,11 +350,7 @@ public class AdmissionReferralService {
         lead.setConsentAt(LocalDateTime.now());
         lead.setAttributionKey(UUID.randomUUID().toString());
         leads.save(lead);
-        emailNotifications.enqueue("Admission student referral", "Partner referral form", Map.of(
-                "Submission ID", lead.getId(), "Student name", lead.getStudentName(),
-                "Student email", lead.getStudentEmail(), "Phone", Objects.toString(lead.getStudentPhone(), ""),
-                "Institution", Objects.toString(lead.getInstitutionInterest(), ""),
-                "Course", Objects.toString(lead.getCourseInterest(), ""), "Partner", partner.getFullName()));
+        notifyEmail(adminEmail, "New admission student referral", lead.getStudentName()+" was referred by "+partner.getFullName()+" for "+Objects.toString(lead.getInstitutionInterest(), ""));
         audit(
                 "REFERRAL_SUBMITTED",
                 "LEAD",
@@ -420,24 +394,7 @@ public class AdmissionReferralService {
         lead.setAttributionKey(UUID.randomUUID().toString());
         lead.setStatus("SUBMITTED");
         leads.save(lead);
-        emailNotifications.enqueue(
-                "Admission student referral",
-                "Partner dashboard",
-                Map.of(
-                        "Submission ID",
-                        lead.getId(),
-                        "Student name",
-                        lead.getStudentName(),
-                        "Student email",
-                        lead.getStudentEmail(),
-                        "Phone",
-                        lead.getStudentPhone(),
-                        "College",
-                        college.getName(),
-                        "Course",
-                        lead.getCourseInterest(),
-                        "Partner",
-                        partner.getFullName()));
+        notifyEmail(adminEmail, "New admission student referral", lead.getStudentName()+" was referred by "+partner.getFullName()+" to "+college.getName());
         audit(
                 "REFERRAL_SUBMITTED",
                 "LEAD",
@@ -502,9 +459,8 @@ public class AdmissionReferralService {
                     "Set this approved partner's commission terms before recording a commission.");
         BigDecimal agreedAmount =
                 lead.getCollege() == null ? null : lead.getCollege().getCommissionAmount();
-        BigDecimal total =
-                (agreedAmount == null ? new BigDecimal("1000.00") : agreedAmount)
-                        .setScale(2, RoundingMode.HALF_UP);
+        if (agreedAmount == null || agreedAmount.signum() <= 0) throw new ResponseStatusException(HttpStatus.CONFLICT, "Configure a positive institutional commission amount for the selected college before recording a commission.");
+        BigDecimal total = agreedAmount.setScale(2, RoundingMode.HALF_UP);
         BigDecimal pct = lead.getPartner().getPartnerSharePercent().setScale(2, RoundingMode.HALF_UP);
         BigDecimal directPct =
                 (lead.getPartner().getParent() == null
@@ -700,6 +656,12 @@ public class AdmissionReferralService {
         row.setActor(actor);
         row.setDetails(details);
         auditLogs.save(row);
+    }
+
+    private void notifyEmail(String recipient, String subject, String message) {
+        if (recipient == null || recipient.isBlank()) return;
+        try { SimpleMailMessage mail = new SimpleMailMessage(); mail.setTo(recipient); mail.setSubject(subject); mail.setText(message); mailSender.send(mail); }
+        catch (RuntimeException error) { org.slf4j.LoggerFactory.getLogger(getClass()).warn("Admission partner email notification failed: {}", error.toString()); }
     }
 
     private Map<String, Object> partnerView(AdmissionPartner p) {

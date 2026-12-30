@@ -1,10 +1,8 @@
 package com.stepincollege.referral.entity;
 
-import com.ALL_in_one.collegecatalog.entity.College;
+import com.stepincollege.college.College;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
-import lombok.Getter;
-import lombok.Setter;
 
 @Entity
 @Table(
@@ -17,8 +15,6 @@ import lombok.Setter;
       @Index(name = "ix_referral_lead_partner_date", columnList = "partner_id,created_at"),
       @Index(name = "ix_referral_lead_email", columnList = "student_email")
     })
-@Getter
-@Setter
 public class ReferralLead {
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -77,5 +73,12 @@ public class ReferralLead {
   void updated() {
     updatedAt = LocalDateTime.now();
   }
+  public Long getId(){return id;} public AdmissionPartner getPartner(){return partner;} public void setPartner(AdmissionPartner v){partner=v;}
+  public College getCollege(){return college;} public void setCollege(College v){college=v;} public String getStudentName(){return studentName;} public void setStudentName(String v){studentName=v;}
+  public String getStudentEmail(){return studentEmail;} public void setStudentEmail(String v){studentEmail=v;} public String getStudentPhone(){return studentPhone;} public void setStudentPhone(String v){studentPhone=v;}
+  public String getInstitutionInterest(){return institutionInterest;} public void setInstitutionInterest(String v){institutionInterest=v;} public String getCourseInterest(){return courseInterest;} public void setCourseInterest(String v){courseInterest=v;}
+  public boolean isConsentGiven(){return consentGiven;} public void setConsentGiven(boolean v){consentGiven=v;} public void setConsentAt(LocalDateTime v){consentAt=v;}
+  public String getAttributionKey(){return attributionKey;} public void setAttributionKey(String v){attributionKey=v;} public String getStatus(){return status;} public void setStatus(String v){status=v;}
+  public void setAdmissionConfirmedAt(LocalDateTime v){admissionConfirmedAt=v;} public LocalDateTime getCreatedAt(){return createdAt;}
 }
 

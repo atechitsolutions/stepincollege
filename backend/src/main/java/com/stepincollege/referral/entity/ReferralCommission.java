@@ -3,8 +3,6 @@ package com.stepincollege.referral.entity;
 import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
-import lombok.Getter;
-import lombok.Setter;
 
 @Entity
 @Table(
@@ -15,8 +13,6 @@ import lombok.Setter;
             columnNames = "idempotency_key"),
     indexes =
         @Index(name = "ix_referral_commission_partner_status", columnList = "partner_id,status"))
-@Getter
-@Setter
 public class ReferralCommission {
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -77,5 +73,13 @@ public class ReferralCommission {
   void created() {
     createdAt = LocalDateTime.now();
   }
+  public Long getId(){return id;} public AdmissionPartner getPartner(){return partner;} public void setPartner(AdmissionPartner v){partner=v;}
+  public AdmissionPartner getDirectPartner(){return directPartner;} public void setDirectPartner(AdmissionPartner v){directPartner=v;} public ReferralLead getLead(){return lead;} public void setLead(ReferralLead v){lead=v;}
+  public BigDecimal getInstitutionalAmount(){return institutionalAmount;} public void setInstitutionalAmount(BigDecimal v){institutionalAmount=v;}
+  public BigDecimal getPartnerSharePercent(){return partnerSharePercent;} public void setPartnerSharePercent(BigDecimal v){partnerSharePercent=v;} public BigDecimal getPartnerAmount(){return partnerAmount;} public void setPartnerAmount(BigDecimal v){partnerAmount=v;}
+  public BigDecimal getDirectPartnerSharePercent(){return directPartnerSharePercent;} public void setDirectPartnerSharePercent(BigDecimal v){directPartnerSharePercent=v;} public BigDecimal getDirectPartnerAmount(){return directPartnerAmount;} public void setDirectPartnerAmount(BigDecimal v){directPartnerAmount=v;}
+  public BigDecimal getPlatformAmount(){return platformAmount;} public void setPlatformAmount(BigDecimal v){platformAmount=v;} public String getStatus(){return status;} public void setStatus(String v){status=v;}
+  public String getIdempotencyKey(){return idempotencyKey;} public void setIdempotencyKey(String v){idempotencyKey=v;} public String getInstitutionReference(){return institutionReference;} public void setInstitutionReference(String v){institutionReference=v;}
+  public String getRemittanceReference(){return remittanceReference;} public void setRemittanceReference(String v){remittanceReference=v;} public void setReconciledAt(LocalDateTime v){reconciledAt=v;} public LocalDateTime getCreatedAt(){return createdAt;} public void setCreatedBy(String v){createdBy=v;}
 }
 

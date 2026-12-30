@@ -47,7 +47,7 @@ public class CollegeAdminController {
         if (colleges.findBySlug(draft.slug().trim()).isPresent()) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "A college with this slug already exists");
         }
-        return colleges.save(apply(new College(), draft));
+        College college=apply(new College(), draft); return colleges.save(college);
     }
 
     @PutMapping("/{id}")

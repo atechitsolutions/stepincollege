@@ -13,6 +13,7 @@ import { CollegeMatch } from './CollegeMatch.jsx';
 import collegeCourseEligibility from './data/collegeCourseEligibility.json';
 import { initializeSeoIntegrations, trackConversion } from './seo.js';
 import { SeoFaq } from './SeoFaq.jsx';
+import { AdmissionPartnersRoute, PartnerLoginRoute, PartnerDashboardRoute, PartnerAdminRoute } from './pages/AdmissionPartnerReactPages.jsx';
 import './styles.css';
 import './footer.css';
 
@@ -67,6 +68,11 @@ const matchesCollege = (college, value) => {const tokens=searchTokens(value);con
 const collegeMatchScore = (college, value) => {const q=value.toLowerCase().trim(),name=(college.name||'').toLowerCase();if(name===q)return 100;if(name.startsWith(q))return 80;if(name.includes(q))return 70;if([college.mainCourses,college.entranceExam].filter(Boolean).join(' ').toLowerCase().includes(q))return 50;if(`${college.city} ${college.state}`.toLowerCase().includes(q))return 40;return 10};
 
 function App(){
+ const route=window.location.pathname;
+ if(route==='/admission-partners') return <AdmissionPartnersRoute/>;
+ if(route==='/partner-login') return <PartnerLoginRoute/>;
+ if(route==='/partner-dashboard') return <PartnerDashboardRoute/>;
+ if(route==='/admin/admission-partners') return <PartnerAdminRoute/>;
  useEffect(()=>{initializeSeoIntegrations()},[]);
  const [menu,setMenu]=useState(false), [query,setQuery]=useState(''), [searchOpen,setSearchOpen]=useState(false), [visibleCount,setVisibleCount]=useState(4), [active,setActive]=useState('All'), [saved,setSaved]=useState([]), [notice,setNotice]=useState(''), [colleges,setColleges]=useState([]), [apiState,setApiState]=useState('Loading college directory…'), [selectedCollege,setSelectedCollege]=useState(null), [enquiry,setEnquiry]=useState(null), [submitting,setSubmitting]=useState(false);
  const api=import.meta.env.VITE_API_BASE_URL||`http://${window.location.hostname==='127.0.0.1'?'127.0.0.1':'localhost'}:8080/api/v1`;
@@ -87,7 +93,7 @@ function App(){
  const toast=(s)=>{setNotice(s);window.setTimeout(()=>setNotice(''),2600)};
  return <>
   <header className="header"><a className="brand brand--image" href="#home" aria-label="Step In College home"><img src="/brand/step-in-college-logo.png" alt=""/></a>
-   <nav className={menu?'nav nav-open':'nav'}><a href="#explore" onClick={()=>setMenu(false)}>Explore colleges</a><a href="#professional-paths" onClick={()=>setMenu(false)}>Courses</a><a href="#news" onClick={()=>setMenu(false)}>News &amp; Articles</a><a href="#experts" onClick={()=>setMenu(false)}>Career guidance</a><a href="#how" onClick={()=>setMenu(false)}>How it works</a><button className="menu-profile" onClick={()=>{setMenu(false);window.dispatchEvent(new Event('stepin-open-login'))}}>Student profile</button><button className="menu-profile" onClick={()=>{setMenu(false);window.dispatchEvent(new Event('stepin-open-admin'))}}>Admin</button></nav>
+   <nav className={menu?'nav nav-open':'nav'}><a href="#explore" onClick={()=>setMenu(false)}>Explore colleges</a><a href="#professional-paths" onClick={()=>setMenu(false)}>Courses</a><a href="#news" onClick={()=>setMenu(false)}>News &amp; Articles</a><a href="#experts" onClick={()=>setMenu(false)}>Career guidance</a><a href="/admission-partners" onClick={()=>setMenu(false)}>Admission partners</a><a href="#how" onClick={()=>setMenu(false)}>How it works</a><button className="menu-profile" onClick={()=>{setMenu(false);window.dispatchEvent(new Event('stepin-open-login'))}}>Student profile</button><button className="menu-profile" onClick={()=>{setMenu(false);window.dispatchEvent(new Event('stepin-open-admin'))}}>Admin</button></nav>
    <div className="header-actions"><button className="login" onClick={()=>window.dispatchEvent(new Event('stepin-open-login'))}>Log in</button><button className="login" onClick={()=>window.dispatchEvent(new Event("stepin-open-admin"))}>Admin</button><button className="button button-dark header-cta" onClick={()=>document.getElementById('explore').scrollIntoView({behavior:'smooth'})}>Find your future <ArrowRight size={15}/></button></div>
    <button className="mobile-toggle" onClick={()=>setMenu(!menu)} aria-label="Toggle menu">{menu?<X/>:<Menu/>}</button>
   </header>

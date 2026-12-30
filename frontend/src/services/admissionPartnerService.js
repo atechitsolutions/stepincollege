@@ -1,11 +1,8 @@
 import { API_BASE_URL } from "../config/api.js";
-import { getToken } from "./authService.js";
 
 async function request(path, options = {}) {
     const { partnerSession = false, ...fetchOptions } = options;
     const headers = { "Content-Type": "application/json", ...(fetchOptions.headers || {}) };
-    const token = partnerSession ? null : getToken();
-    if (token) headers.Authorization = `Bearer ${token}`;
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 15000);
     let response;
@@ -22,7 +19,7 @@ async function request(path, options = {}) {
                 ? "The server took too long to respond. " +
                       "Check that the StepInStudents backend " +
                       "and database are running, then retry."
-                : "Could not reach the StepInStudents " +
+                : "Could not reach the StepInCollege " +
                       "server. Check that the backend is " +
                       "running, then retry.",
         );

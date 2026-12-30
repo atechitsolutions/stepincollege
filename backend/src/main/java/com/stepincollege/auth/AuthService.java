@@ -34,6 +34,37 @@ public class AuthService {
     private static final int PASSWORD_KEY_BITS = 256;
     private final SecureRandom random = new SecureRandom();
 
+    public String createPasswordHash(String password) { return hashPassword(password); }
+
+    public boolean passwordMatchesHash(String password, String encoded) { return passwordMatches(password, encoded); }
+
+    @Transactional
+    public UserAccount provisionPartnerAccount(String email, String fullName, String initialPassword, String roleCode) {
+        String normalizedEmail = normalizeEmail(email);
+        UserAccount user = users.findByEmail(normalizedEmail).orElseGet(() -> {
+            UserAccount created=users.saveAndFlush(new UserAccount(normalizedEmail, hashPassword(initialPassword), fullName.trim()));
+            jdbc.update("UPDATE users SET status='ACTIVE' WHERE id=?",created.getId());
+            return users.findById(created.getId()).orElseThrow();
+        });
+        Integer roleId = jdbc.queryForObject("SELECT id FROM roles WHERE code=?", Integer.class, roleCode);
+        jdbc.update("INSERT IGNORE INTO user_roles(user_id, role_id) VALUES (?, ?)", user.getId(), roleId);
+        return user;
+    }
+
+    @Transactional
+    public String loginPartner(String email, String password) {
+        String normalizedEmail = normalizeEmail(email);
+        UserAccount user = users.findByEmail(normalizedEmail).orElse(null);
+        if (user == null || !"ACTIVE".equals(user.getStatus()) || !passwordMatches(password, user.getPasswordHash()))
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "invalid_email_or_password");
+        Integer assigned = jdbc.queryForObject("SELECT COUNT(*) FROM user_roles ur JOIN roles r ON r.id=ur.role_id WHERE ur.user_id=? AND r.code IN ('DIRECT_PARTNER','SUBPARTNER')", Integer.class, user.getId());
+        if (assigned == null || assigned == 0) throw new ResponseStatusException(HttpStatus.FORBIDDEN, "partner_role_required");
+        return user.getEmail();
+    }
+
+    @Transactional(readOnly = true)
+    public String currentEmail(Long userId) { return users.findById(userId).orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "session_expired")).getEmail(); }
+
     public AuthService(UserAccountRepository users, AuthSessionRepository sessions, StudentProfileRepository profiles, JdbcTemplate jdbc) {
         this.users = users;
         this.sessions = sessions;
@@ -62,6 +93,12 @@ public class AuthService {
         Integer assigned = jdbc.queryForObject("SELECT COUNT(*) FROM user_roles ur JOIN roles r ON r.id=ur.role_id WHERE ur.user_id=? AND r.code=?", Integer.class, userId, roleCode);
         if (assigned == null || assigned == 0) throw new ResponseStatusException(HttpStatus.FORBIDDEN, "role_required");
         return userId;
+    }
+
+    @Transactional(readOnly = true)
+    public boolean hasRole(Long userId, String roleCode) {
+        Integer assigned=jdbc.queryForObject("SELECT COUNT(*) FROM user_roles ur JOIN roles r ON r.id=ur.role_id WHERE ur.user_id=? AND r.code=?",Integer.class,userId,roleCode);
+        return assigned != null && assigned > 0;
     }
 
     @Transactional
@@ -135,12 +172,12 @@ public class AuthService {
 
     private ResponseCookie authCookie(String value, HttpServletRequest request) {
         return ResponseCookie.from(COOKIE_NAME, value).httpOnly(true).secure(request.isSecure())
-                .sameSite("Lax").path("/api/v1").maxAge(SESSION_LIFETIME).build();
+                .sameSite("Lax").path("/api").maxAge(SESSION_LIFETIME).build();
     }
 
     private ResponseCookie expiredCookie(HttpServletRequest request) {
         return ResponseCookie.from(COOKIE_NAME, "").httpOnly(true).secure(request.isSecure())
-                .sameSite("Lax").path("/api/v1").maxAge(Duration.ZERO).build();
+                .sameSite("Lax").path("/api").maxAge(Duration.ZERO).build();
     }
 
     private static String authCookie(HttpServletRequest request) {
