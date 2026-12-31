@@ -8,7 +8,12 @@ const cards = [
   { icon: Activity, title: 'Access Control and Activity Monitoring', line: 'Manage staff permissions and review activity related to admissions records.' },
   { icon: Bug, title: 'Security Bug Detection and Reporting', line: 'Record reported software issues, assign fixes and follow their status.' },
 ];
-const steps = ['Audit', 'Find weak points', 'Fix', 'Monitor'];
+const steps = [
+  'Review',
+  'Configure',
+  'Protect',
+  'Monitor',
+];
 
 export function BugsCatcherSection({ api }) {
   const [open, setOpen] = useState(false);
@@ -66,9 +71,9 @@ export function BugsCatcherSection({ api }) {
     <div className="bugs-catcher-shell">
       <figure className="bugs-catcher-photo"><img src="https://i.pinimg.com/736x/f6/99/89/f69989d362798d0294e25a31bf58f6e9.jpg" alt="Image provided for the Bugs Catcher college software section." onError={event => { event.currentTarget.onerror = null; event.currentTarget.src = '/campuses/aligarh-muslim-university.jpg'; }}/></figure>
       <div className="bugs-catcher-content">
-        <header className="bugs-catcher-heading"><span className="bugs-catcher-kicker"><ShieldCheck size={15}/> COLLEGE ADMISSION LEAD MANAGEMENT SOFTWARE</span><h2 id="bugs-catcher-title">Bugs Catcher</h2><h3>Protect your college leads and student data</h3><p>Bugs Catcher is college admission lead management and student data security software. Manage admission enquiries in one place, organise follow-ups, control staff access to student information and review activity across your admissions workflow. We’ll learn how your college handles enquiries and help configure the software to fit your process.</p></header>
+        <header className="bugs-catcher-heading"><span className="bugs-catcher-kicker"><ShieldCheck size={15}/> COLLEGE ADMISSION LEAD MANAGEMENT SOFTWARE</span><h2 id="bugs-catcher-title">Bugs Catcher</h2><h3>Protect your college leads and student data</h3><p</p></header>
         <div className="bugs-catcher-cards">{cards.map(({ icon: Icon, title, line }) => <article className="bugs-catcher-card" key={title}><span className="bugs-catcher-icon"><Icon size={18}/></span><div><h4>{title}</h4><p>{line}</p></div></article>)}</div>
-        <div className="bugs-catcher-how"><h4>How it works</h4><ol>{steps.map((step, index) => <li key={step}><span>{String(index + 1).padStart(2, '0')}</span><b>{index === 0 ? 'Audit your workflow' : index === 1 ? 'Find weak points' : index === 2 ? 'Configure fixes' : 'Monitor activity'}</b>{index < steps.length - 1 && <i aria-hidden="true">→</i>}</li>)}</ol></div>
+        <div className="bugs-catcher-how"><h4>How it works</h4><div className="bugs-catcher-how-window" aria-label="Review, configure, protect, monitor"><div className="bugs-catcher-how-track">{[0, 1].map(copy => <ol className="bugs-catcher-how-sequence" key={copy} aria-hidden={copy === 1}>{steps.map((step, index) => <li key={step}><span>{String(index + 1).padStart(2, '0')}</span><b>{step}</b>{index < steps.length - 1 && <i aria-hidden="true">→</i>}</li>)}</ol>)}</div></div></div>
         <div className="bugs-catcher-cta"><button type="button" onClick={event => { opener.current = event.currentTarget; setMessage(null); setOpen(true); }}>Contact Us for More Information</button><span>Tell us what your college needs.</span></div>
       </div>
     </div>
