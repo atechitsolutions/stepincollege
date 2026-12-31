@@ -3,10 +3,10 @@ import { Activity, Bug, Database, LockKeyhole, ShieldCheck, X } from 'lucide-rea
 import './bugs-catcher.css';
 
 const cards = [
-  { icon: ShieldCheck, title: 'Lead Leak Protection', line: 'Track admission enquiries and follow-ups so your team can see which leads need attention.' },
-  { icon: Database, title: 'Student Data Security', line: 'Set access rules for student information and manage records through your college workflow.' },
-  { icon: Activity, title: 'Access Control and Activity Monitoring', line: 'Manage staff permissions and review activity related to admissions records.' },
-  { icon: Bug, title: 'Security Bug Detection and Reporting', line: 'Record reported software issues, assign fixes and follow their status.' },
+  { icon: ShieldCheck, title: 'Admission Follow-up Tracking', line: 'See which student enquiries are pending, who is handling them and when to follow up.' },
+  { icon: Database, title: 'Student Information Protection', line: 'Keep enquiry details in one secure place instead of scattered sheets and personal phones.' },
+  { icon: Activity, title: 'Staff Access and Activity Monitoring', line: 'Choose who can view or update records, and review what your team does with them.' },
+  { icon: Bug, title: 'Security Issue Reporting', line: 'Report software security issues, assign them for fixing and track their progress.' },
 ];
 const steps = [
   'Review',
