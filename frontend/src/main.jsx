@@ -5,6 +5,7 @@ import localColleges from './data/colleges.json';
 import { PlatformExperience } from './PlatformExperience.jsx';
 import { NewsInsights } from './NewsInsights.jsx';
 import { BrandingSection } from './BrandingSection.jsx';
+import { BugsCatcherSection } from './BugsCatcherSection.jsx';
 import { SiteFooter } from './SiteFooter.jsx';
 import { cmsDefaults, cmsSections } from './cmsDefaults.js';
 import { useCmsCollection } from './cms.js';
@@ -89,7 +90,7 @@ function App(){
  const toast=(s)=>{setNotice(s);window.setTimeout(()=>setNotice(''),2600)};
  return <>
   <header className="header"><a className="brand brand--image" href="#home" aria-label="Step In College home"><img src="/brand/step-in-college-logo.png" alt=""/></a>
-   <nav className={menu?'nav nav-open':'nav'}><a href="#explore" onClick={()=>setMenu(false)}>Explore colleges</a><a href="#professional-paths" onClick={()=>setMenu(false)}>Courses</a><a href="#news" onClick={()=>setMenu(false)}>News &amp; Articles</a><a href="#experts" onClick={()=>setMenu(false)}>Career guidance</a><a href="/admission-partners" onClick={()=>setMenu(false)}>Admission partners</a><a href="/partner-login" onClick={()=>setMenu(false)}>Partner login</a><button className="menu-profile" onClick={()=>{setMenu(false);window.dispatchEvent(new Event('stepin-open-login'))}}>Admission login</button><button className="menu-profile" onClick={()=>{setMenu(false);window.dispatchEvent(new Event('stepin-open-admin'))}}>Admin</button></nav>
+   <nav className={menu?'nav nav-open':'nav'}><a href="#explore" onClick={()=>setMenu(false)}>Explore colleges</a><a href="#professional-paths" onClick={()=>setMenu(false)}>Courses</a><a href="#news" onClick={()=>setMenu(false)}>News &amp; Articles</a><a href="#experts" onClick={()=>setMenu(false)}>Career guidance</a><a href="#bugs-catcher" onClick={()=>setMenu(false)}>Bugs Catcher</a><a href="/admission-partners" onClick={()=>setMenu(false)}>Admission partners</a><a href="/partner-login" onClick={()=>setMenu(false)}>Partner login</a><button className="menu-profile" onClick={()=>{setMenu(false);window.dispatchEvent(new Event('stepin-open-login'))}}>Admission login</button><button className="menu-profile" onClick={()=>{setMenu(false);window.dispatchEvent(new Event('stepin-open-admin'))}}>Admin</button></nav>
    <div className="header-actions"><button className="login" onClick={()=>window.dispatchEvent(new Event('stepin-open-login'))}>Admission login</button><button className="login" onClick={()=>window.dispatchEvent(new Event("stepin-open-admin"))}>Admin</button><button className="button button-dark header-cta" onClick={()=>document.getElementById('explore').scrollIntoView({behavior:'smooth'})}>Find your future <ArrowRight size={15}/></button></div>
    <button className="mobile-toggle" onClick={()=>setMenu(!menu)} aria-label="Toggle menu">{menu?<X/>:<Menu/>}</button>
   </header>
@@ -111,6 +112,7 @@ function App(){
 
    <CollegeMatch api={api} imageUrl={locationCopy.imageUrl} imageAlt={locationCopy.imageAlt}/>
      <PlatformExperience api={api} colleges={colleges} setColleges={setColleges} toast={toast} cmsDefaults={cmsDefaults} cmsSections={cmsSections} copy={{faculty:facultyCopy,guidance:guidanceCopy}}/><section className="expert-band" id="experts"><div className="expert-copy"><div className="eyebrow">{expertCopy.eyebrow}</div><h2>{expertCopy.heading}<br/><em>{expertCopy.highlight}</em></h2><p>{expertCopy.description}</p><button className="button button-dark" onClick={()=>window.dispatchEvent(new Event('stepin-open-faculty'))}>{expertCopy.buttonLabel} <ArrowRight size={16}/></button></div><div className="expert-side"><div className="expert-title"><span>INDIAN CAREER GUIDES</span><span>PUBLIC PROFILES</span></div><div className="demo-guides">{expertProfiles.map(expert=><article className="demo-guide" key={expert.slug}><img src={expert.imageUrl} alt={expert.name} onError={e=>e.currentTarget.style.display="none"}/><div><b>{expert.name}</b><span>{expert.role} · {expert.city}</span><small>{expert.description}</small><a href={expert.profileUrl} target="_blank" rel="noreferrer">View public profile <ArrowUpRight size={12}/></a><button type="button" className="expert-appointment" onClick={()=>window.dispatchEvent(new CustomEvent('stepin-request-appointment',{detail:expert.name}))}>Request appointment</button></div><span className="demo-badge">PUBLIC</span></article>)}</div><p className="demo-disclaimer">Profile details link to public sites. Step In College has not verified or partnered with these counsellors.</p></div></section>
+   <BugsCatcherSection api={api}/>
    <BrandingSection api={api} toast={toast}/>
       </main>
   <SeoFaq/>
